@@ -1,0 +1,6 @@
+{
+  "name": "ProjectForge AI",
+  "description": "Helps developers turn their coding projects into portfolio-ready showcase content.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
