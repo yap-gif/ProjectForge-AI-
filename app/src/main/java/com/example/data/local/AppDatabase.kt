@@ -9,7 +9,7 @@ import androidx.sqlite.db.SupportSQLiteDatabase
 import com.example.data.model.ProjectEntity
 import com.example.data.model.GeneratedContentEntity
 
-@Database(entities = [ProjectEntity::class, GeneratedContentEntity::class], version = 3, exportSchema = false)
+@Database(entities = [ProjectEntity::class, GeneratedContentEntity::class], version = 5, exportSchema = false)
 abstract class AppDatabase : RoomDatabase() {
     abstract fun projectDao(): ProjectDao
     abstract fun generatedContentDao(): GeneratedContentDao
@@ -35,6 +35,19 @@ abstract class AppDatabase : RoomDatabase() {
             }
         }
 
+        val MIGRATION_3_4 = object : Migration(3, 4) {
+            override fun migrate(database: SupportSQLiteDatabase) {
+                database.execSQL("ALTER TABLE `generated_contents` ADD COLUMN `status` TEXT NOT NULL DEFAULT 'Draft'")
+            }
+        }
+
+        val MIGRATION_4_5 = object : Migration(4, 5) {
+            override fun migrate(database: SupportSQLiteDatabase) {
+                database.execSQL("ALTER TABLE `projects` ADD COLUMN `publishStatus` TEXT NOT NULL DEFAULT 'Draft'")
+                database.execSQL("ALTER TABLE `projects` ADD COLUMN `checklistItems` TEXT NOT NULL DEFAULT ''")
+            }
+        }
+
         fun getDatabase(context: Context): AppDatabase {
             return INSTANCE ?: synchronized(this) {
                 val instance = Room.databaseBuilder(
@@ -42,7 +55,7 @@ abstract class AppDatabase : RoomDatabase() {
                     AppDatabase::class.java,
                     "project_forge_database"
                 )
-                    .addMigrations(MIGRATION_2_3)
+                    .addMigrations(MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5)
                     .fallbackToDestructiveMigration()
                     .build()
                 INSTANCE = instance

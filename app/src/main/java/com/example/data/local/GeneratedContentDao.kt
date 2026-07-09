@@ -16,6 +16,9 @@ interface GeneratedContentDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertGeneratedContent(content: GeneratedContentEntity): Long
 
+    @androidx.room.Update
+    suspend fun updateGeneratedContent(content: GeneratedContentEntity)
+
     @Delete
     suspend fun deleteGeneratedContent(content: GeneratedContentEntity)
 }

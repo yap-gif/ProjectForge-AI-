@@ -24,5 +24,6 @@ data class GeneratedContentEntity(
     val contentType: String,
     val title: String,
     val content: String,
-    val createdAt: Long = System.currentTimeMillis()
+    val createdAt: Long = System.currentTimeMillis(),
+    val status: String = "Draft"
 )

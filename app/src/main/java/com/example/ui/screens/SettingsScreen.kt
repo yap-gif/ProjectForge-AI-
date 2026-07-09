@@ -51,6 +51,8 @@ fun SettingsScreen(
             )
         }
     ) { innerPadding ->
+        val isShowcaseMode by viewModel.isShowcaseMode.collectAsStateWithLifecycle()
+
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -60,6 +62,55 @@ fun SettingsScreen(
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
+            // Showcase Mode Section
+            Card(
+                colors = CardDefaults.cardColors(
+                    containerColor = MaterialTheme.colorScheme.surface
+                ),
+                shape = RoundedCornerShape(16.dp),
+                elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+            ) {
+                Column(
+                    modifier = Modifier.padding(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.Build,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.primary
+                            )
+                            Column {
+                                Text(
+                                    text = "Showcase Mode",
+                                    fontWeight = FontWeight.Bold,
+                                    style = MaterialTheme.typography.titleMedium
+                                )
+                                Text(
+                                    text = "Enable clean, demo-safe screenshots",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f)
+                                )
+                            }
+                        }
+                        
+                        Switch(
+                            checked = isShowcaseMode,
+                            onCheckedChange = { viewModel.setShowcaseMode(it) },
+                            modifier = Modifier.testTag("showcase_mode_switch")
+                        )
+                    }
+                }
+            }
+
             // Secret Management Section
             Card(
                 colors = CardDefaults.cardColors(
@@ -98,8 +149,8 @@ fun SettingsScreen(
                     ) {
                         Text(text = "API Key Configuration State:", fontWeight = FontWeight.Medium)
                         
-                        val stateColor = if (isApiKeyConfigured) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.error
-                        val stateText = if (isApiKeyConfigured) "Enabled (Connected)" else "Disabled (Offline Mock)"
+                        val stateColor = if (isShowcaseMode) MaterialTheme.colorScheme.primary else if (isApiKeyConfigured) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.error
+                        val stateText = if (isShowcaseMode) "Connected (Showcase Mode)" else if (isApiKeyConfigured) "Enabled (Connected)" else "Disabled (Offline Mock)"
                         
                         Card(
                             colors = CardDefaults.cardColors(containerColor = stateColor.copy(alpha = 0.15f)),
@@ -115,58 +166,66 @@ fun SettingsScreen(
                         }
                     }
 
-                    // Security Warning required by the secret-management skill
-                    Card(
-                        colors = CardDefaults.cardColors(
-                            containerColor = MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.3f)
-                        ),
-                        shape = RoundedCornerShape(12.dp)
-                    ) {
-                        Row(
-                            modifier = Modifier.padding(12.dp),
-                            verticalAlignment = Alignment.Top,
-                            horizontalArrangement = Arrangement.spacedBy(10.dp)
+                    if (!isShowcaseMode) {
+                        // Security Warning required by the secret-management skill
+                        Card(
+                            colors = CardDefaults.cardColors(
+                                containerColor = MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.3f)
+                            ),
+                            shape = RoundedCornerShape(12.dp)
                         ) {
-                            Icon(
-                                imageVector = Icons.Default.Warning,
-                                contentDescription = "Security Warning",
-                                tint = MaterialTheme.colorScheme.error
-                            )
-                            Column {
-                                Text(
-                                    text = "Security Warning",
-                                    fontWeight = FontWeight.Bold,
-                                    color = MaterialTheme.colorScheme.error,
-                                    style = MaterialTheme.typography.bodySmall
+                            Row(
+                                modifier = Modifier.padding(12.dp),
+                                verticalAlignment = Alignment.Top,
+                                horizontalArrangement = Arrangement.spacedBy(10.dp)
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Default.Warning,
+                                    contentDescription = "Security Warning",
+                                    tint = MaterialTheme.colorScheme.error
                                 )
-                                Spacer(modifier = Modifier.height(2.dp))
-                                Text(
-                                    text = "I have included your API keys in the generated APK file for this prototype. Please be aware that Android APKs can be easily decompiled, and these keys can be extracted by anyone who has access to the file. Do not share this APK file publicly or with unauthorized individuals to prevent potential misuse.",
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onErrorContainer,
-                                    lineHeight = 16.sp
-                                )
+                                Column {
+                                    Text(
+                                        text = "Security Warning",
+                                        fontWeight = FontWeight.Bold,
+                                        color = MaterialTheme.colorScheme.error,
+                                        style = MaterialTheme.typography.bodySmall
+                                    )
+                                    Spacer(modifier = Modifier.height(2.dp))
+                                    Text(
+                                        text = "I have included your API keys in the generated APK file for this prototype. Please be aware that Android APKs can be easily decompiled, and these keys can be extracted by anyone who has access to the file. Do not share this APK file publicly or with unauthorized individuals to prevent potential misuse.",
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onErrorContainer,
+                                        lineHeight = 16.sp
+                                    )
+                                }
                             }
                         }
-                    }
 
-                    // Instructions to configure keys securely using AI Studio Secrets Panel
-                    Text(
-                        text = "How to configure Gemini securely:",
-                        fontWeight = FontWeight.Bold,
-                        style = MaterialTheme.typography.titleSmall,
-                        color = MaterialTheme.colorScheme.primary
-                    )
-                    
-                    Text(
-                        text = "1. Open the Secrets panel in the AI Studio platform UI sidebar.\n" +
-                                "2. Enter your GEMINI_API_KEY into the panel.\n" +
-                                "3. The build system will securely inject this secret into your environment (.env) automatically without exposing keys in your source code.\n" +
-                                "4. Re-compile the applet to activate live Gemini AI intelligence.",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        lineHeight = 18.sp
-                    )
+                        // Instructions to configure keys securely using AI Studio Secrets Panel
+                        Text(
+                            text = "How to configure Gemini securely:",
+                            fontWeight = FontWeight.Bold,
+                            style = MaterialTheme.typography.titleSmall,
+                            color = MaterialTheme.colorScheme.primary
+                        )
+                        
+                        Text(
+                            text = "1. Open the Secrets panel in the AI Studio platform UI sidebar.\n" +
+                                    "2. Enter your GEMINI_API_KEY into the panel.\n" +
+                                    "3. The build system will securely inject this secret into your environment (.env) automatically without exposing keys in your source code.\n" +
+                                    "4. Re-compile the applet to activate live Gemini AI intelligence.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            lineHeight = 18.sp
+                        )
+                    } else {
+                        Text(
+                            text = "API options and secure instructions are hidden in Showcase Mode to ensure screenshot safety.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f)
+                        )
+                    }
                 }
             }
 

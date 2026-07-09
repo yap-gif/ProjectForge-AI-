@@ -29,6 +29,9 @@ class ProjectRepository(
     suspend fun insertGeneratedContent(content: GeneratedContentEntity): Long =
         generatedContentDao.insertGeneratedContent(content)
 
+    suspend fun updateGeneratedContent(content: GeneratedContentEntity) =
+        generatedContentDao.updateGeneratedContent(content)
+
     suspend fun deleteGeneratedContent(content: GeneratedContentEntity) =
         generatedContentDao.deleteGeneratedContent(content)
 }

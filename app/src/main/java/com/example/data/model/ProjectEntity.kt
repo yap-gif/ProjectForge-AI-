@@ -17,6 +17,8 @@ data class ProjectEntity(
     val version: String,
     val portfolioNotes: String,
     val status: String = "Draft",
+    val publishStatus: String = "Draft",
+    val checklistItems: String = "",
     val createdAt: Long = System.currentTimeMillis(),
     val updatedAt: Long = System.currentTimeMillis()
 )

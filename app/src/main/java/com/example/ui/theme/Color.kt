@@ -39,3 +39,13 @@ fun getStatusColors(status: String): Triple<Color, Color, Color> {
     }
 }
 
+fun getPublishStatusColors(publishStatus: String): Triple<Color, Color, Color> {
+    return when (publishStatus) {
+        "Draft" -> Triple(StatusDraftBg, StatusDraftText, StatusDraftBorder)
+        "Docs Ready" -> Triple(Color(0xFF1E2F40), Color(0xFF90CAF9), Color(0x3D90CAF9))
+        "Release Pack Ready" -> Triple(Color(0xFF3E2D1E), Color(0xFFFFB74D), Color(0x3DFFB74D))
+        "Published" -> Triple(StatusCompletedBg, StatusCompletedText, Color(0x3DB5CCBA))
+        else -> Triple(StatusDraftBg, StatusDraftText, StatusDraftBorder)
+    }
+}
+

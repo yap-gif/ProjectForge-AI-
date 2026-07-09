@@ -8,6 +8,7 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -40,7 +41,7 @@ import com.example.ui.viewmodel.GenerationState
 import com.example.ui.viewmodel.ProjectViewModel
 import com.example.ui.theme.getStatusColors
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Composable
 fun GenerateContentScreen(
     viewModel: ProjectViewModel,
@@ -52,7 +53,13 @@ fun GenerateContentScreen(
     val generationState by viewModel.generationState.collectAsStateWithLifecycle()
     val isApiKeyConfigured by viewModel.isApiKeyConfigured.collectAsStateWithLifecycle()
     
+    val selectedTemplate by viewModel.selectedTemplate.collectAsStateWithLifecycle()
+    val selectedTone by viewModel.selectedTone.collectAsStateWithLifecycle()
+    val selectedSections by viewModel.selectedSections.collectAsStateWithLifecycle()
+    
     var selectedType by remember { mutableStateOf(GeneratedContentType.GITHUB_README) }
+    var optionsExpanded by remember { mutableStateOf(false) }
+    var showPromptPreviewDialog by remember { mutableStateOf(false) }
     val resultScrollState = rememberScrollState()
 
     LaunchedEffect(projectId) {
@@ -262,6 +269,152 @@ fun GenerateContentScreen(
                     }
                 }
 
+                // Template Studio & Options Card
+                Card(
+                    colors = CardDefaults.cardColors(
+                        containerColor = MaterialTheme.colorScheme.surface
+                    ),
+                    shape = RoundedCornerShape(16.dp),
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.3f)),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Column(
+                        modifier = Modifier.padding(12.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clickable { optionsExpanded = !optionsExpanded }
+                                .padding(vertical = 4.dp),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Default.AutoAwesome,
+                                    contentDescription = null,
+                                    tint = MaterialTheme.colorScheme.primary,
+                                    modifier = Modifier.size(18.dp)
+                                )
+                                Text(
+                                    text = "Template Studio & Tone",
+                                    fontWeight = FontWeight.Bold,
+                                    style = MaterialTheme.typography.titleSmall
+                                )
+                            }
+                            Text(
+                                text = if (optionsExpanded) "Hide Options ▲" else "Customize Options ▼",
+                                style = MaterialTheme.typography.labelSmall,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.primary,
+                                modifier = Modifier.testTag("toggle_options_button")
+                            )
+                        }
+
+                        if (optionsExpanded) {
+                            Divider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.15f), modifier = Modifier.padding(vertical = 4.dp))
+                            
+                            // 1. Template selection
+                            Text(
+                                text = "Select Template Structure:",
+                                style = MaterialTheme.typography.labelMedium,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.primary
+                            )
+                            val templates = listOf("GitHub Standard", "Portfolio Case Study", "Recruiter Friendly", "Technical Deep Dive", "Startup Pitch")
+                            androidx.compose.foundation.lazy.LazyRow(
+                                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)
+                            ) {
+                                items(templates.size) { index ->
+                                    val template = templates[index]
+                                    val isSelected = selectedTemplate == template
+                                    FilterChip(
+                                        selected = isSelected,
+                                        onClick = { viewModel.updateTemplate(template) },
+                                        label = { Text(template, style = MaterialTheme.typography.labelSmall) },
+                                        modifier = Modifier.testTag("chip_template_${template.replace(" ", "_")}")
+                                    )
+                                }
+                            }
+
+                            Spacer(modifier = Modifier.height(4.dp))
+
+                            // 2. Tone selection
+                            Text(
+                                text = "Select Writing Tone:",
+                                style = MaterialTheme.typography.labelMedium,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.primary
+                            )
+                            val tones = listOf("Professional", "Concise", "Technical", "Beginner Friendly", "Product-focused")
+                            androidx.compose.foundation.lazy.LazyRow(
+                                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)
+                            ) {
+                                items(tones.size) { index ->
+                                    val tone = tones[index]
+                                    val isSelected = selectedTone == tone
+                                    FilterChip(
+                                        selected = isSelected,
+                                        onClick = { viewModel.updateTone(tone) },
+                                        label = { Text(tone, style = MaterialTheme.typography.labelSmall) },
+                                        modifier = Modifier.testTag("chip_tone_${tone.replace(" ", "_")}")
+                                    )
+                                }
+                            }
+
+                            Spacer(modifier = Modifier.height(4.dp))
+
+                            // 3. Section Toggles
+                            Text(
+                                text = "Choose Sections to Include:",
+                                style = MaterialTheme.typography.labelMedium,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.primary
+                            )
+                            val sections = listOf("Overview", "Problem", "Solution", "Features", "Tech Stack", "Architecture", "Challenges", "Fixes", "Testing Notes", "Version", "Portfolio Notes")
+                            androidx.compose.foundation.layout.FlowRow(
+                                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                verticalArrangement = Arrangement.spacedBy(2.dp),
+                                modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)
+                            ) {
+                                sections.forEach { section ->
+                                    val isSelected = selectedSections.contains(section)
+                                    FilterChip(
+                                        selected = isSelected,
+                                        onClick = { viewModel.toggleSection(section) },
+                                        label = { Text(section, style = MaterialTheme.typography.labelSmall) },
+                                        leadingIcon = if (isSelected) {
+                                            { Icon(Icons.Default.Check, contentDescription = null, modifier = Modifier.size(12.dp)) }
+                                        } else null,
+                                        modifier = Modifier.testTag("chip_section_${section.replace(" ", "_")}")
+                                    )
+                                }
+                            }
+
+                            Spacer(modifier = Modifier.height(4.dp))
+                            OutlinedButton(
+                                onClick = { showPromptPreviewDialog = true },
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .height(36.dp)
+                                    .testTag("button_preview_prompt"),
+                                shape = RoundedCornerShape(8.dp),
+                                border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.5f))
+                            ) {
+                                Icon(Icons.Default.AutoAwesome, contentDescription = null, modifier = Modifier.size(14.dp))
+                                Spacer(modifier = Modifier.width(6.dp))
+                                Text("Preview AI Prompt", fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                            }
+                        }
+                    }
+                }
+
                 // Generate Button
                 Button(
                     onClick = { viewModel.generateAiContent(selectedType, project) },
@@ -343,6 +496,9 @@ fun GenerateContentScreen(
                         }
 
                         is GenerationState.Success -> {
+                            var draftContent by remember(state.content) { mutableStateOf(state.content) }
+                            var isPreviewMode by remember { mutableStateOf(false) }
+
                             Column(
                                 modifier = Modifier.fillMaxSize()
                             ) {
@@ -363,12 +519,12 @@ fun GenerateContentScreen(
                                         horizontalArrangement = Arrangement.spacedBy(4.dp),
                                         verticalAlignment = Alignment.CenterVertically
                                     ) {
-                                        val tempEntity = remember(state.content) {
+                                        val tempEntity = remember(draftContent) {
                                             com.example.data.model.GeneratedContentEntity(
                                                 projectId = projectId,
                                                 contentType = state.contentType.name,
                                                 title = state.contentType.displayName,
-                                                content = state.content,
+                                                content = draftContent,
                                                 createdAt = System.currentTimeMillis()
                                             )
                                         }
@@ -377,7 +533,7 @@ fun GenerateContentScreen(
                                         IconButton(
                                             onClick = {
                                                 val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-                                                val clip = ClipData.newPlainText("ProjectForge Output", state.content)
+                                                val clip = ClipData.newPlainText("ProjectForge Output", draftContent)
                                                 clipboard.setPrimaryClip(clip)
                                                 Toast.makeText(context, "Copied as Markdown!", Toast.LENGTH_SHORT).show()
                                             },
@@ -391,14 +547,14 @@ fun GenerateContentScreen(
                                         }
                                         
                                         // Save Action
-                                        var hasSaved by remember(state.content) { mutableStateOf(false) }
+                                        var hasSaved by remember(draftContent) { mutableStateOf(false) }
                                         IconButton(
                                             onClick = {
                                                 viewModel.saveGeneratedContent(
                                                     projectId = projectId,
                                                     contentType = state.contentType,
                                                     title = state.contentType.displayName,
-                                                    content = state.content
+                                                    content = draftContent
                                                 )
                                                 hasSaved = true
                                                 Toast.makeText(context, "Saved to local history!", Toast.LENGTH_SHORT).show()
@@ -461,6 +617,103 @@ fun GenerateContentScreen(
                                         }
                                     }
                                 }
+
+                                // Mode Tabs
+                                Row(
+                                    modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                                ) {
+                                    FilledTonalButton(
+                                        onClick = { isPreviewMode = false },
+                                        colors = ButtonDefaults.filledTonalButtonColors(
+                                            containerColor = if (!isPreviewMode) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceVariant,
+                                            contentColor = if (!isPreviewMode) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant
+                                        ),
+                                        shape = RoundedCornerShape(8.dp),
+                                        modifier = Modifier.weight(1f).height(36.dp).testTag("tab_raw_markdown")
+                                    ) {
+                                        Text("Raw Markdown", fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                                    }
+                                    
+                                    FilledTonalButton(
+                                        onClick = { isPreviewMode = true },
+                                        colors = ButtonDefaults.filledTonalButtonColors(
+                                            containerColor = if (isPreviewMode) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceVariant,
+                                            contentColor = if (isPreviewMode) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant
+                                        ),
+                                        shape = RoundedCornerShape(8.dp),
+                                        modifier = Modifier.weight(1f).height(36.dp).testTag("tab_preview")
+                                    ) {
+                                        Text("Preview", fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                                    }
+                                }
+
+                                // Quality Checker Card
+                                val qualityResult = remember(draftContent) {
+                                    com.example.data.service.DocumentationQualityChecker.check(draftContent)
+                                }
+                                
+                                Card(
+                                    colors = CardDefaults.cardColors(
+                                        containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.15f)
+                                    ),
+                                    shape = RoundedCornerShape(12.dp),
+                                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.25f)),
+                                    modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp)
+                                ) {
+                                    Column(modifier = Modifier.padding(12.dp)) {
+                                        Row(
+                                            modifier = Modifier.fillMaxWidth(),
+                                            horizontalArrangement = Arrangement.SpaceBetween,
+                                            verticalAlignment = Alignment.CenterVertically
+                                        ) {
+                                            Text(
+                                                text = "📊 Documentation Quality: ${qualityResult.score}%",
+                                                style = MaterialTheme.typography.bodyMedium,
+                                                fontWeight = FontWeight.Bold,
+                                                color = MaterialTheme.colorScheme.primary
+                                            )
+                                            
+                                            val badgeColor = when {
+                                                qualityResult.score >= 80 -> MaterialTheme.colorScheme.tertiary
+                                                qualityResult.score >= 50 -> MaterialTheme.colorScheme.secondary
+                                                else -> MaterialTheme.colorScheme.error
+                                            }
+                                            Text(
+                                                text = when {
+                                                    qualityResult.score >= 80 -> "Excellent"
+                                                    qualityResult.score >= 50 -> "Needs Polish"
+                                                    else -> "Incomplete"
+                                                },
+                                                style = MaterialTheme.typography.labelSmall,
+                                                fontWeight = FontWeight.Bold,
+                                                color = badgeColor,
+                                                modifier = Modifier
+                                                    .clip(RoundedCornerShape(4.dp))
+                                                    .background(badgeColor.copy(alpha = 0.1f))
+                                                    .padding(horizontal = 6.dp, vertical = 2.dp)
+                                            )
+                                        }
+                                        
+                                        if (qualityResult.suggestions.isNotEmpty()) {
+                                            Spacer(modifier = Modifier.height(6.dp))
+                                            Text(
+                                                text = "Suggestions to improve:",
+                                                style = MaterialTheme.typography.labelSmall,
+                                                fontWeight = FontWeight.Bold,
+                                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                                            )
+                                            qualityResult.suggestions.take(2).forEach { suggestion ->
+                                                Text(
+                                                    text = "• $suggestion",
+                                                    style = MaterialTheme.typography.bodySmall,
+                                                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.8f),
+                                                    modifier = Modifier.padding(start = 4.dp, top = 2.dp)
+                                                )
+                                            }
+                                        }
+                                    }
+                                }
                                 
                                 Divider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.2f), modifier = Modifier.padding(vertical = 4.dp))
                                 
@@ -468,17 +721,39 @@ fun GenerateContentScreen(
                                     modifier = Modifier
                                         .weight(1f)
                                         .fillMaxWidth()
-                                        .verticalScroll(resultScrollState)
-                                        .padding(top = 8.dp)
+                                        .padding(top = 4.dp)
                                 ) {
-                                    Text(
-                                        text = state.content,
-                                        style = MaterialTheme.typography.bodyMedium.copy(
-                                            fontFamily = FontFamily.Monospace,
-                                            lineHeight = 20.sp
-                                        ),
-                                        color = MaterialTheme.colorScheme.onSurface
-                                    )
+                                    if (!isPreviewMode) {
+                                        OutlinedTextField(
+                                            value = draftContent,
+                                            onValueChange = { draftContent = it },
+                                            modifier = Modifier
+                                                .fillMaxSize()
+                                                .testTag("draft_raw_input"),
+                                            textStyle = MaterialTheme.typography.bodyMedium.copy(
+                                                fontFamily = FontFamily.Monospace,
+                                                lineHeight = 18.sp
+                                            ),
+                                            colors = OutlinedTextFieldDefaults.colors(
+                                                focusedBorderColor = Color.Transparent,
+                                                unfocusedBorderColor = Color.Transparent,
+                                                focusedContainerColor = MaterialTheme.colorScheme.surface,
+                                                unfocusedContainerColor = MaterialTheme.colorScheme.surface
+                                            ),
+                                            shape = RoundedCornerShape(8.dp)
+                                        )
+                                    } else {
+                                        Box(
+                                            modifier = Modifier
+                                                .fillMaxSize()
+                                                .verticalScroll(resultScrollState)
+                                                .testTag("draft_preview_container")
+                                        ) {
+                                            com.example.ui.components.MarkdownPreview(
+                                                markdown = draftContent
+                                            )
+                                        }
+                                    }
                                 }
                             }
                         }
@@ -522,5 +797,59 @@ fun GenerateContentScreen(
                 }
             }
         }
+    }
+
+    if (showPromptPreviewDialog) {
+        AlertDialog(
+            onDismissRequest = { showPromptPreviewDialog = false },
+            title = {
+                Text(
+                    text = "🔍 AI Prompt Preview",
+                    fontWeight = FontWeight.Bold,
+                    style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.primary
+                )
+            },
+            text = {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(max = 350.dp)
+                        .verticalScroll(rememberScrollState()),
+                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    Text(
+                        text = "This is the exact structured prompt sent to Gemini based on your active selections:",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(8.dp))
+                            .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f))
+                            .padding(12.dp)
+                    ) {
+                        Text(
+                            text = project?.let { viewModel.previewPrompt(it, selectedType) } ?: "",
+                            style = MaterialTheme.typography.bodySmall.copy(
+                                fontFamily = FontFamily.Monospace,
+                                lineHeight = 16.sp
+                            ),
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                }
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = { showPromptPreviewDialog = false }
+                ) {
+                    Text("Dismiss")
+                }
+            },
+            shape = RoundedCornerShape(16.dp)
+        )
     }
 }

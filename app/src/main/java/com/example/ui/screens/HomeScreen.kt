@@ -36,6 +36,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.data.model.ProjectEntity
 import com.example.ui.viewmodel.ProjectViewModel
 import com.example.ui.theme.getStatusColors
+import com.example.ui.theme.getPublishStatusColors
 import java.text.SimpleDateFormat
 import java.util.*
 
@@ -335,26 +336,52 @@ fun ProjectCard(
                     )
                 }
                 
-                // Status Badge
-                val statusColors = getStatusColors(project.status)
-                val badgeBg = statusColors.first
-                val badgeColor = statusColors.second
-                val badgeBorder = statusColors.third
-                val borderStroke = if (badgeBorder != Color.Transparent) BorderStroke(1.dp, badgeBorder) else null
-                
-                Card(
-                    colors = CardDefaults.cardColors(containerColor = badgeBg),
-                    shape = RoundedCornerShape(8.dp),
-                    border = borderStroke,
-                    modifier = Modifier.testTag("status_badge_${project.status}")
+                // Status Badges (Dev Status & Publish Status)
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Text(
-                        text = project.status,
-                        style = MaterialTheme.typography.labelSmall,
-                        fontWeight = FontWeight.Bold,
-                        color = badgeColor,
-                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
-                    )
+                    val statusColors = getStatusColors(project.status)
+                    val badgeBg = statusColors.first
+                    val badgeColor = statusColors.second
+                    val badgeBorder = statusColors.third
+                    val borderStroke = if (badgeBorder != Color.Transparent) BorderStroke(1.dp, badgeBorder) else null
+                    
+                    Card(
+                        colors = CardDefaults.cardColors(containerColor = badgeBg),
+                        shape = RoundedCornerShape(8.dp),
+                        border = borderStroke,
+                        modifier = Modifier.testTag("status_badge_${project.status}")
+                    ) {
+                        Text(
+                            text = project.status,
+                            style = MaterialTheme.typography.labelSmall,
+                            fontWeight = FontWeight.Bold,
+                            color = badgeColor,
+                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+                        )
+                    }
+
+                    val pubColors = getPublishStatusColors(project.publishStatus)
+                    val pubBg = pubColors.first
+                    val pubTextCol = pubColors.second
+                    val pubBorderCol = pubColors.third
+                    val pubBorderStroke = if (pubBorderCol != Color.Transparent) BorderStroke(1.dp, pubBorderCol) else null
+
+                    Card(
+                        colors = CardDefaults.cardColors(containerColor = pubBg),
+                        shape = RoundedCornerShape(8.dp),
+                        border = pubBorderStroke,
+                        modifier = Modifier.testTag("publish_status_badge_${project.publishStatus}")
+                    ) {
+                        Text(
+                            text = project.publishStatus,
+                            style = MaterialTheme.typography.labelSmall,
+                            fontWeight = FontWeight.Bold,
+                            color = pubTextCol,
+                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+                        )
+                    }
                 }
             }
 
