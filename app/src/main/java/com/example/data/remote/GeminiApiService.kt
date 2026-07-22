@@ -60,3 +60,13 @@ object RetrofitClient {
             .create(GeminiApiService::class.java)
     }
 }
+
+interface GeminiRemoteDataSource {
+    suspend fun generateContent(apiKey: String, request: GenerateContentRequest): GenerateContentResponse
+}
+
+class RetrofitGeminiRemoteDataSource : GeminiRemoteDataSource {
+    override suspend fun generateContent(apiKey: String, request: GenerateContentRequest): GenerateContentResponse {
+        return RetrofitClient.service.generateContent(apiKey, request)
+    }
+}

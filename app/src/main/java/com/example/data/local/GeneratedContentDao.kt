@@ -13,6 +13,9 @@ interface GeneratedContentDao {
     @Query("SELECT * FROM generated_contents WHERE projectId = :projectId ORDER BY createdAt DESC")
     fun getGeneratedContentForProject(projectId: Int): Flow<List<GeneratedContentEntity>>
 
+    @Query("SELECT * FROM generated_contents ORDER BY createdAt DESC")
+    fun getAllGeneratedContents(): Flow<List<GeneratedContentEntity>>
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertGeneratedContent(content: GeneratedContentEntity): Long
 

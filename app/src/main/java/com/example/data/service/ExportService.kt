@@ -56,7 +56,8 @@ class ExportService(private val context: Context) {
             FileProvider.getUriForFile(context, authority, file)
         } catch (e: Exception) {
             e.printStackTrace()
-            Toast.makeText(context, "Error compiling sharing file: ${e.localizedMessage}", Toast.LENGTH_LONG).show()
+            val errMsg = context.getString(com.example.R.string.toast_err_sharing_file, e.localizedMessage ?: "")
+            Toast.makeText(context, errMsg, Toast.LENGTH_LONG).show()
             null
         }
     }
@@ -76,7 +77,8 @@ class ExportService(private val context: Context) {
             file
         } catch (e: Exception) {
             e.printStackTrace()
-            Toast.makeText(context, "Error exporting file: ${e.localizedMessage}", Toast.LENGTH_LONG).show()
+            val errMsg = context.getString(com.example.R.string.toast_err_exporting_file, e.localizedMessage ?: "")
+            Toast.makeText(context, errMsg, Toast.LENGTH_LONG).show()
             null
         }
     }
@@ -168,7 +170,7 @@ class ExportService(private val context: Context) {
             context.startActivity(chooser)
         } catch (e: Exception) {
             e.printStackTrace()
-            Toast.makeText(context, "Unable to launch share interface.", Toast.LENGTH_LONG).show()
+            Toast.makeText(context, context.getString(com.example.R.string.toast_err_share_interface), Toast.LENGTH_LONG).show()
         }
     }
 
@@ -187,7 +189,7 @@ class ExportService(private val context: Context) {
             context.startActivity(chooser)
         } catch (e: Exception) {
             e.printStackTrace()
-            Toast.makeText(context, "Unable to launch share interface.", Toast.LENGTH_LONG).show()
+            Toast.makeText(context, context.getString(com.example.R.string.toast_err_share_interface), Toast.LENGTH_LONG).show()
         }
     }
 }

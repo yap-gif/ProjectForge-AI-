@@ -22,7 +22,7 @@ class GreetingScreenshotTest {
 
   @Test
   fun greeting_screenshot() {
-    composeTestRule.setContent { MyApplicationTheme { Text("ProjectForge AI - Workspace v1.7.0") } }
+    composeTestRule.setContent { MyApplicationTheme { Text("ProjectForge AI - Workspace v2.5.0") } }
 
     composeTestRule.onRoot().captureRoboImage(filePath = "src/test/screenshots/greeting.png")
   }

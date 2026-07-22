@@ -23,6 +23,7 @@ import androidx.compose.material.icons.filled.Save
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.Download
+import androidx.compose.material.icons.filled.Help
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -36,6 +37,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.compose.ui.res.stringResource
+import com.example.R
 import com.example.data.service.GeneratedContentType
 import com.example.ui.viewmodel.GenerationState
 import com.example.ui.viewmodel.ProjectViewModel
@@ -56,10 +59,18 @@ fun GenerateContentScreen(
     val selectedTemplate by viewModel.selectedTemplate.collectAsStateWithLifecycle()
     val selectedTone by viewModel.selectedTone.collectAsStateWithLifecycle()
     val selectedSections by viewModel.selectedSections.collectAsStateWithLifecycle()
+    val selectedOutputLanguage by viewModel.selectedOutputLanguage.collectAsStateWithLifecycle()
+    val currentAppLang by viewModel.appLanguage.collectAsStateWithLifecycle()
+    val isGeminiDisclosureAccepted by viewModel.isGeminiDisclosureAccepted.collectAsStateWithLifecycle()
     
     var selectedType by remember { mutableStateOf(GeneratedContentType.GITHUB_README) }
+    var useOfflineMode by remember { mutableStateOf(false) }
     var optionsExpanded by remember { mutableStateOf(false) }
     var showPromptPreviewDialog by remember { mutableStateOf(false) }
+    var showGeminiDisclosureDialog by remember { mutableStateOf(false) }
+    var pendingGenerationAction by remember { mutableStateOf<(() -> Unit)?>(null) }
+    var showTemplateHelp by remember { mutableStateOf(false) }
+    var showQualityHelp by remember { mutableStateOf(false) }
     val resultScrollState = rememberScrollState()
 
     LaunchedEffect(projectId) {
@@ -226,7 +237,7 @@ fun GenerateContentScreen(
                                     contentAlignment = Alignment.Center
                                 ) {
                                     Text(
-                                        text = type1.displayName,
+                                        text = stringResource(type1.displayNameRes),
                                         style = MaterialTheme.typography.bodySmall,
                                         fontWeight = FontWeight.Bold,
                                         color = if (isSelected1) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface
@@ -255,7 +266,7 @@ fun GenerateContentScreen(
                                         contentAlignment = Alignment.Center
                                     ) {
                                         Text(
-                                            text = type2.displayName,
+                                            text = stringResource(type2.displayNameRes),
                                             style = MaterialTheme.typography.bodySmall,
                                             fontWeight = FontWeight.Bold,
                                             color = if (isSelected2) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface
@@ -305,6 +316,65 @@ fun GenerateContentScreen(
                                     fontWeight = FontWeight.Bold,
                                     style = MaterialTheme.typography.titleSmall
                                 )
+                                IconButton(
+                                    onClick = { showTemplateHelp = true },
+                                    modifier = Modifier.testTag("template_help_icon")
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Default.Help,
+                                        contentDescription = "Help",
+                                        tint = MaterialTheme.colorScheme.primary.copy(alpha = 0.7f),
+                                        modifier = Modifier.size(24.dp)
+                                    )
+                                }
+                            }
+                            
+                            if (showTemplateHelp) {
+                                AlertDialog(
+                                    onDismissRequest = { showTemplateHelp = false },
+                                    title = { Text("Template Studio Help", fontWeight = FontWeight.Bold) },
+                                    text = {
+                                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                            Text(
+                                                text = "What it does:",
+                                                fontWeight = FontWeight.Bold,
+                                                style = MaterialTheme.typography.bodyMedium,
+                                                color = MaterialTheme.colorScheme.primary
+                                            )
+                                            Text(
+                                                text = "Template Studio structures your portfolio cards dynamically into markdown outputs tailored for specific audiences (e.g. Recruiters, Technical Leads, or Startup VCs).",
+                                                style = MaterialTheme.typography.bodySmall
+                                            )
+                                            Text(
+                                                text = "When to use it:",
+                                                fontWeight = FontWeight.Bold,
+                                                style = MaterialTheme.typography.bodyMedium,
+                                                color = MaterialTheme.colorScheme.primary
+                                            )
+                                            Text(
+                                                text = "Use this before drafting documentation to align headings, density, and terminology with your presentation goals.",
+                                                style = MaterialTheme.typography.bodySmall
+                                            )
+                                            Text(
+                                                text = "Next Action:",
+                                                fontWeight = FontWeight.Bold,
+                                                style = MaterialTheme.typography.bodyMedium,
+                                                color = MaterialTheme.colorScheme.primary
+                                            )
+                                            Text(
+                                                text = "Select 'Technical Deep Dive' or 'Recruiter Friendly', adjust tone settings, and tap 'Generate'.",
+                                                style = MaterialTheme.typography.bodySmall
+                                            )
+                                        }
+                                    },
+                                    confirmButton = {
+                                        TextButton(onClick = { showTemplateHelp = false }) {
+                                            Text("Got It")
+                                        }
+                                    },
+                                    containerColor = MaterialTheme.colorScheme.surface,
+                                    shape = RoundedCornerShape(16.dp)
+                                )
                             }
                             Text(
                                 text = if (optionsExpanded) "Hide Options ▲" else "Customize Options ▼",
@@ -316,7 +386,7 @@ fun GenerateContentScreen(
                         }
 
                         if (optionsExpanded) {
-                            Divider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.15f), modifier = Modifier.padding(vertical = 4.dp))
+                            HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.15f), modifier = Modifier.padding(vertical = 4.dp))
                             
                             // 1. Template selection
                             Text(
@@ -398,11 +468,50 @@ fun GenerateContentScreen(
                             }
 
                             Spacer(modifier = Modifier.height(4.dp))
+
+                            // 4. Output Language Selector
+                            Text(
+                                text = when (currentAppLang) {
+                                    "zh" -> "选择输出语言："
+                                    "ms" -> "Pilih Bahasa Output:"
+                                    else -> "Select Output Language:"
+                                },
+                                style = MaterialTheme.typography.labelMedium,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.primary
+                            )
+                            val langOptions = listOf(
+                                "follow_app" to when (currentAppLang) {
+                                    "zh" -> "跟随应用语言"
+                                    "ms" -> "Ikut Bahasa"
+                                    else -> "Follow App"
+                                },
+                                "en" to "English",
+                                "zh" to "中文",
+                                "ms" to "Melayu"
+                            )
+                            androidx.compose.foundation.lazy.LazyRow(
+                                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)
+                            ) {
+                                items(langOptions.size) { index ->
+                                    val (langCode, langLabel) = langOptions[index]
+                                    val isSelected = selectedOutputLanguage == langCode
+                                    FilterChip(
+                                        selected = isSelected,
+                                        onClick = { viewModel.updateOutputLanguage(langCode) },
+                                        label = { Text(langLabel, style = MaterialTheme.typography.labelSmall) },
+                                        modifier = Modifier.testTag("chip_output_lang_$langCode")
+                                    )
+                                }
+                            }
+
+                            Spacer(modifier = Modifier.height(4.dp))
                             OutlinedButton(
                                 onClick = { showPromptPreviewDialog = true },
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .height(36.dp)
+                                    .heightIn(min = 48.dp)
                                     .testTag("button_preview_prompt"),
                                 shape = RoundedCornerShape(8.dp),
                                 border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.5f))
@@ -415,9 +524,53 @@ fun GenerateContentScreen(
                     }
                 }
 
+                // Local Offline Mode Toggle
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(vertical = 8.dp)
+                        .testTag("offline_mode_row"),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = when (currentAppLang) {
+                                "zh" -> "强制离线本地生成"
+                                "ms" -> "Paksa Penjanaan Luar Talian"
+                                else -> "Force Local Offline Generation"
+                            },
+                            style = MaterialTheme.typography.bodyMedium,
+                            fontWeight = FontWeight.Bold
+                        )
+                        Text(
+                            text = when (currentAppLang) {
+                                "zh" -> "即使已配置 API 密钥，也仅使用离线模拟生成。"
+                                "ms" -> "Guna penjanaan luar talian sahaja walaupun kunci API dikonfigurasikan."
+                                else -> "Use local mock generation even if an API key is configured."
+                            },
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                    Switch(
+                        checked = useOfflineMode,
+                        onCheckedChange = { useOfflineMode = it },
+                        modifier = Modifier.testTag("offline_mode_switch")
+                    )
+                }
+
                 // Generate Button
                 Button(
-                    onClick = { viewModel.generateAiContent(selectedType, project) },
+                    onClick = {
+                        val action = { viewModel.generateAiContent(selectedType, project, forceOffline = useOfflineMode) }
+                        if (isApiKeyConfigured && !isGeminiDisclosureAccepted && !useOfflineMode) {
+                            pendingGenerationAction = action
+                            showGeminiDisclosureDialog = true
+                        } else {
+                            action()
+                        }
+                    },
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(50.dp)
@@ -431,7 +584,7 @@ fun GenerateContentScreen(
                     Text("Generate Content", fontWeight = FontWeight.Bold, fontSize = 15.sp)
                 }
 
-                Divider(color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f))
+                HorizontalDivider(color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f))
 
                 // Result Area
                 Box(
@@ -482,7 +635,7 @@ fun GenerateContentScreen(
                                 CircularProgressIndicator(color = MaterialTheme.colorScheme.primary)
                                 Spacer(modifier = Modifier.height(16.dp))
                                 Text(
-                                    text = "Generating ${selectedType.displayName}...",
+                                    text = "Generating " + stringResource(selectedType.displayNameRes) + "...",
                                     fontWeight = FontWeight.Bold,
                                     style = MaterialTheme.typography.titleMedium
                                 )
@@ -508,7 +661,7 @@ fun GenerateContentScreen(
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
                                     Text(
-                                        text = state.contentType.displayName,
+                                        text = stringResource(state.contentType.displayNameRes),
                                         fontWeight = FontWeight.Bold,
                                         style = MaterialTheme.typography.titleSmall,
                                         color = MaterialTheme.colorScheme.primary,
@@ -523,7 +676,7 @@ fun GenerateContentScreen(
                                             com.example.data.model.GeneratedContentEntity(
                                                 projectId = projectId,
                                                 contentType = state.contentType.name,
-                                                title = state.contentType.displayName,
+                                                title = context.getString(state.contentType.displayNameRes),
                                                 content = draftContent,
                                                 createdAt = System.currentTimeMillis()
                                             )
@@ -553,7 +706,7 @@ fun GenerateContentScreen(
                                                 viewModel.saveGeneratedContent(
                                                     projectId = projectId,
                                                     contentType = state.contentType,
-                                                    title = state.contentType.displayName,
+                                                    title = context.getString(state.contentType.displayNameRes),
                                                     content = draftContent
                                                 )
                                                 hasSaved = true
@@ -605,7 +758,13 @@ fun GenerateContentScreen(
                                         // Regenerate Action
                                         IconButton(
                                             onClick = {
-                                                viewModel.generateAiContent(selectedType, project)
+                                                val action = { viewModel.generateAiContent(selectedType, project, forceOffline = useOfflineMode) }
+                                                if (isApiKeyConfigured && !isGeminiDisclosureAccepted && !useOfflineMode) {
+                                                    pendingGenerationAction = action
+                                                    showGeminiDisclosureDialog = true
+                                                } else {
+                                                    action()
+                                                }
                                             },
                                             modifier = Modifier.testTag("action_regenerate")
                                         ) {
@@ -630,7 +789,7 @@ fun GenerateContentScreen(
                                             contentColor = if (!isPreviewMode) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant
                                         ),
                                         shape = RoundedCornerShape(8.dp),
-                                        modifier = Modifier.weight(1f).height(36.dp).testTag("tab_raw_markdown")
+                                        modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("tab_raw_markdown")
                                     ) {
                                         Text("Raw Markdown", fontSize = 12.sp, fontWeight = FontWeight.Bold)
                                     }
@@ -642,7 +801,7 @@ fun GenerateContentScreen(
                                             contentColor = if (isPreviewMode) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant
                                         ),
                                         shape = RoundedCornerShape(8.dp),
-                                        modifier = Modifier.weight(1f).height(36.dp).testTag("tab_preview")
+                                        modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("tab_preview")
                                     ) {
                                         Text("Preview", fontSize = 12.sp, fontWeight = FontWeight.Bold)
                                     }
@@ -667,12 +826,76 @@ fun GenerateContentScreen(
                                             horizontalArrangement = Arrangement.SpaceBetween,
                                             verticalAlignment = Alignment.CenterVertically
                                         ) {
-                                            Text(
-                                                text = "📊 Documentation Quality: ${qualityResult.score}%",
-                                                style = MaterialTheme.typography.bodyMedium,
-                                                fontWeight = FontWeight.Bold,
-                                                color = MaterialTheme.colorScheme.primary
-                                            )
+                                            Row(
+                                                verticalAlignment = Alignment.CenterVertically,
+                                                horizontalArrangement = Arrangement.spacedBy(4.dp)
+                                            ) {
+                                                Text(
+                                                    text = "📊 Documentation Quality: ${qualityResult.score}%",
+                                                    style = MaterialTheme.typography.bodyMedium,
+                                                    fontWeight = FontWeight.Bold,
+                                                    color = MaterialTheme.colorScheme.primary
+                                                )
+                                                IconButton(
+                                                    onClick = { showQualityHelp = true },
+                                                    modifier = Modifier.testTag("quality_help_icon")
+                                                ) {
+                                                    Icon(
+                                                        imageVector = Icons.Default.Help,
+                                                        contentDescription = "Help",
+                                                        tint = MaterialTheme.colorScheme.primary.copy(alpha = 0.7f),
+                                                        modifier = Modifier.size(24.dp)
+                                                    )
+                                                }
+                                            }
+                                            
+                                            if (showQualityHelp) {
+                                                AlertDialog(
+                                                    onDismissRequest = { showQualityHelp = false },
+                                                    title = { Text("Quality Checker Help", fontWeight = FontWeight.Bold) },
+                                                    text = {
+                                                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                                            Text(
+                                                                text = "What it does:",
+                                                                fontWeight = FontWeight.Bold,
+                                                                style = MaterialTheme.typography.bodyMedium,
+                                                                color = MaterialTheme.colorScheme.primary
+                                                            )
+                                                            Text(
+                                                                text = "It evaluates your documentation structure, length, readability, and key engineering sections (like installation, Stack, and architecture) to assign a percentage score.",
+                                                                style = MaterialTheme.typography.bodySmall
+                                                            )
+                                                            Text(
+                                                                text = "When to use it:",
+                                                                fontWeight = FontWeight.Bold,
+                                                                style = MaterialTheme.typography.bodyMedium,
+                                                                color = MaterialTheme.colorScheme.primary
+                                                            )
+                                                            Text(
+                                                                text = "Check this before finalizing a draft or publishing to ensure recruiters get a comprehensive and readable guide.",
+                                                                style = MaterialTheme.typography.bodySmall
+                                                            )
+                                                            Text(
+                                                                text = "Next Action:",
+                                                                fontWeight = FontWeight.Bold,
+                                                                style = MaterialTheme.typography.bodyMedium,
+                                                                color = MaterialTheme.colorScheme.primary
+                                                            )
+                                                            Text(
+                                                                text = "Review the 'Suggestions to improve' listed below, edit your draft accordingly, and watch your score increase!",
+                                                                style = MaterialTheme.typography.bodySmall
+                                                            )
+                                                        }
+                                                    },
+                                                    confirmButton = {
+                                                        TextButton(onClick = { showQualityHelp = false }) {
+                                                            Text("Got It")
+                                                        }
+                                                    },
+                                                    containerColor = MaterialTheme.colorScheme.surface,
+                                                    shape = RoundedCornerShape(16.dp)
+                                                )
+                                            }
                                             
                                             val badgeColor = when {
                                                 qualityResult.score >= 80 -> MaterialTheme.colorScheme.tertiary
@@ -715,7 +938,7 @@ fun GenerateContentScreen(
                                     }
                                 }
                                 
-                                Divider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.2f), modifier = Modifier.padding(vertical = 4.dp))
+                                HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.2f), modifier = Modifier.padding(vertical = 4.dp))
                                 
                                 Box(
                                     modifier = Modifier
@@ -778,15 +1001,28 @@ fun GenerateContentScreen(
                                     color = MaterialTheme.colorScheme.error
                                 )
                                 Spacer(modifier = Modifier.height(4.dp))
+                                val errorMessage = if (state.messageRes != null) {
+                                    androidx.compose.ui.platform.LocalContext.current.getString(state.messageRes)
+                                } else {
+                                    state.message
+                                }
                                 Text(
-                                    text = state.message,
+                                    text = errorMessage,
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                     textAlign = androidx.compose.ui.text.style.TextAlign.Center
                                 )
                                 Spacer(modifier = Modifier.height(16.dp))
                                 Button(
-                                    onClick = { viewModel.generateAiContent(selectedType, project) },
+                                    onClick = {
+                                        val action = { viewModel.generateAiContent(selectedType, project, forceOffline = useOfflineMode) }
+                                        if (isApiKeyConfigured && !isGeminiDisclosureAccepted && !useOfflineMode) {
+                                            pendingGenerationAction = action
+                                            showGeminiDisclosureDialog = true
+                                        } else {
+                                            action()
+                                        }
+                                    },
                                     colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.errorContainer, contentColor = MaterialTheme.colorScheme.onErrorContainer)
                                 ) {
                                     Text("Retry")
@@ -847,6 +1083,65 @@ fun GenerateContentScreen(
                     onClick = { showPromptPreviewDialog = false }
                 ) {
                     Text("Dismiss")
+                }
+            },
+            shape = RoundedCornerShape(16.dp)
+        )
+    }
+
+    if (showGeminiDisclosureDialog) {
+        AlertDialog(
+            onDismissRequest = {
+                showGeminiDisclosureDialog = false
+                pendingGenerationAction = null
+            },
+            title = {
+                Text(
+                    text = stringResource(R.string.gemini_disclosure_title),
+                    fontWeight = FontWeight.Bold,
+                    style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.primary
+                )
+            },
+            text = {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(max = 350.dp)
+                        .verticalScroll(rememberScrollState()),
+                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    Text(
+                        text = stringResource(R.string.gemini_disclosure_message),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        lineHeight = 16.sp
+                    )
+                }
+            },
+            confirmButton = {
+                Button(
+                    onClick = {
+                        viewModel.setGeminiDisclosureAccepted(true)
+                        showGeminiDisclosureDialog = false
+                        pendingGenerationAction?.invoke()
+                        pendingGenerationAction = null
+                    },
+                    modifier = Modifier.testTag("gemini_disclosure_accept_button")
+                ) {
+                    Text(stringResource(R.string.gemini_disclosure_accept))
+                }
+            },
+            dismissButton = {
+                TextButton(
+                    onClick = {
+                        showGeminiDisclosureDialog = false
+                        project?.let { viewModel.generateAiContent(selectedType, it, forceOffline = true) }
+                        pendingGenerationAction = null
+                    },
+                    modifier = Modifier.testTag("gemini_disclosure_cancel_button")
+                ) {
+                    Text(stringResource(R.string.gemini_disclosure_cancel))
                 }
             },
             shape = RoundedCornerShape(16.dp)

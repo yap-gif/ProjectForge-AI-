@@ -21,7 +21,18 @@ ProjectForge AI guides developers through a structured project-building question
   - App Store / Google Play Descriptions
   - Social Media Captioning
   - Demo Video Script Drafts
-- **High-Fidelity Offline Fallback:** If no Gemini API Key is provided or there is no network connection, the application activates an advanced mock content generator loaded with rich contextual response templates.
+- **Secure Backup & Integrity Studio:** Enterprise-grade password-based backup export and dry-run restoration preview:
+  - **AES-GCM Authenticated Encryption** protecting the exported payload.
+  - **PBKDF2-HMAC-SHA256 Key Derivation** hardened to **250,000 iterations** to secure your backup password. Full backward compatibility is maintained to restore older **10,000-iteration** legacy backups.
+  - **SHA-256 Backup Integrity Verification** ensuring your data hasn't been modified or corrupted.
+  - **No Password Storage**—passwords reside only in transient memory during encryption/decryption.
+  - **Restore Dry-Run Preview** allowing you to preview projects, contents, and logs before committing restoration.
+  - **FileProvider-Backed Backup Sharing** via the Android Native Share Sheet.
+- **High-Fidelity Offline Fallback & Consent Gateways:** Strict data privacy controls protecting user transmission:
+  - **Versioned Gemini Privacy Disclosure** requiring explicit user consent before remote transmission is initiated.
+  - **Settings-Driven Consent Controls** to review current privacy disclosures or reset consent at any time.
+  - **Force Local Offline Generation** switch allowing users with a configured API key to explicitly bypass all remote network calls and run entirely local generation.
+  - **High-Fidelity Mock Generator Fallback:** If consent is declined or no API key is provided, the application safely activates localized mock templates with zero network overhead.
 - **Unified Markdown Exports:** Build and compile entire projects, including full generation history, into a unified Project Pack.
 - **Native FileProvider Integration:** Share files securely through the Android Native Share Sheet using secure temporary URIs.
 - **Interactive Showcase & Search:** Real-time search, filter chips, and interactive cards in a responsive interface.
@@ -74,12 +85,12 @@ The AI documentation engine implements an interface-based architecture (`AiConte
 
 ## 🔒 Security Notes & API Keys
 ProjectForge AI is designed with strict security guidelines:
-- **No Hardcoded Keys:** Gemini API integrations resolve keys dynamically through `BuildConfig.GEMINI_API_KEY`.
-- **Zero Configuration Run:** No local keys are required to explore all features. Mock generator fallbacks initiate immediately.
-- **Secure File Sharing:** No raw storage paths are shared. All generated files are compiled into private application caches and exposed temporarily via an Android `FileProvider` with read-only URI permission grants.
+- **BuildConfig Key Integration**: Gemini API keys are resolved via `BuildConfig.GEMINI_API_KEY`. While this avoids hardcoding in source files, please note that keys compiled in APKs can still be extracted by decompilation tools.
+- **Zero Configuration Run**: No local keys are required to explore all features. Mock generator fallbacks initiate immediately.
+- **Secure File Sharing**: No raw storage paths are shared. All generated files are compiled into private application caches and exposed temporarily via an Android `FileProvider` with read-only URI permission grants.
 
 ---
 
 ## 📦 Version Information
-- **Current Version:** `1.4.0` (Portfolio Release)
+- **Current Version:** `2.5.0` (Accessibility & UI Quality Release)
 - **Build Status:** Compiling cleanly

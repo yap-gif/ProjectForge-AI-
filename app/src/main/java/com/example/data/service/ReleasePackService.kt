@@ -251,12 +251,12 @@ class ReleasePackService(private val context: Context) {
             // 1. README.md
             val readmeContent = history.find { it.contentType == "GITHUB_README" && it.status == "Final" }?.content
                 ?: history.find { it.contentType == "GITHUB_README" }?.content
-                ?: mockGenerator.generateContent(project, GeneratedContentType.GITHUB_README, GenerationOptions())
+                ?: mockGenerator.generateContentRaw(project, GeneratedContentType.GITHUB_README, GenerationOptions())
 
             // 2. RELEASE_NOTES.md
             val releaseNotesContent = history.find { it.contentType == "RELEASE_NOTES" && it.status == "Final" }?.content
                 ?: history.find { it.contentType == "RELEASE_NOTES" }?.content
-                ?: mockGenerator.generateContent(project, GeneratedContentType.RELEASE_NOTES, GenerationOptions())
+                ?: mockGenerator.generateContentRaw(project, GeneratedContentType.RELEASE_NOTES, GenerationOptions())
 
             // 3. CHANGELOG.md
             val changelogContent = history.find { it.contentType == "RELEASE_NOTES" && it.title.contains("Changelog", ignoreCase = true) }?.content
@@ -265,12 +265,12 @@ class ReleasePackService(private val context: Context) {
             // 4. PORTFOLIO_CASE_STUDY.md
             val portfolioContent = history.find { it.contentType == "PORTFOLIO_SUMMARY" && it.status == "Final" }?.content
                 ?: history.find { it.contentType == "PORTFOLIO_SUMMARY" }?.content
-                ?: mockGenerator.generateContent(project, GeneratedContentType.PORTFOLIO_SUMMARY, GenerationOptions())
+                ?: mockGenerator.generateContentRaw(project, GeneratedContentType.PORTFOLIO_SUMMARY, GenerationOptions())
 
             // 5. DEMO_SCRIPT.md
             val demoScriptContent = history.find { it.contentType == "DEMO_VIDEO_SCRIPT" && it.status == "Final" }?.content
                 ?: history.find { it.contentType == "DEMO_VIDEO_SCRIPT" }?.content
-                ?: mockGenerator.generateContent(project, GeneratedContentType.DEMO_VIDEO_SCRIPT, GenerationOptions())
+                ?: mockGenerator.generateContentRaw(project, GeneratedContentType.DEMO_VIDEO_SCRIPT, GenerationOptions())
 
             // 6. SOCIAL_POST.md
             val linkedinPost = SocialPostGenerator.generateLinkedInPost(project, highlights)

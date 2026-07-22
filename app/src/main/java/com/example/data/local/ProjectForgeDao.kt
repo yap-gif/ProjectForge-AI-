@@ -10,7 +10,7 @@ import com.example.data.model.ProjectEntity
 import kotlinx.coroutines.flow.Flow
 
 @Dao
-interface ProjectDao {
+interface ProjectForgeDao {
     @Query("SELECT * FROM projects ORDER BY updatedAt DESC")
     fun getAllProjects(): Flow<List<ProjectEntity>>
 
@@ -22,6 +22,9 @@ interface ProjectDao {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertProject(project: ProjectEntity): Long
+
+    @Query("DELETE FROM projects")
+    suspend fun deleteAllProjects()
 
     @Update
     suspend fun updateProject(project: ProjectEntity)

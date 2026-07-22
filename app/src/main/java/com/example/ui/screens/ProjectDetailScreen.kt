@@ -14,6 +14,8 @@ import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.outlined.Edit
+import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -33,16 +35,27 @@ import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.Compare
 import androidx.compose.material.icons.filled.History
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import kotlinx.coroutines.launch
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.ui.viewmodel.ProjectViewModel
+import com.example.R
 import com.example.ui.theme.getStatusColors
 import com.example.ui.theme.getPublishStatusColors
+import androidx.compose.ui.graphics.Color
+import androidx.compose.material.icons.filled.Warning
+import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Help
+import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Build
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.foundation.clickable
+import com.example.ui.components.*
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
@@ -56,16 +69,23 @@ fun ProjectDetailScreen(
     val context = LocalContext.current
     val projectState by viewModel.currentProject.collectAsStateWithLifecycle()
     val projectHistory by viewModel.projectHistory.collectAsStateWithLifecycle()
+    val activityLogs by viewModel.projectActivityLogs.collectAsStateWithLifecycle()
+    val isDemoWalkthrough by viewModel.isDemoWalkthrough.collectAsStateWithLifecycle()
     val scrollState = rememberScrollState()
     val coroutineScope = rememberCoroutineScope()
     
+    var isOverviewExpanded by remember { mutableStateOf(true) }
+    var isReadinessExpanded by remember { mutableStateOf(true) }
     var isFinalSetExpanded by remember { mutableStateOf(true) }
-    var isTimelineExpanded by remember { mutableStateOf(true) }
+    var isTimelineExpanded by remember { mutableStateOf(false) }
     var isReleasePackExpanded by remember { mutableStateOf(true) }
+    var isAnalyticsExpanded by remember { mutableStateOf(false) }
+    var isActivityTimelineExpanded by remember { mutableStateOf(false) }
     var selectedTimelineFilter by remember { mutableStateOf<String?>(null) }
     
     // Compare versions dialog state
     var showCompareDialog by remember { mutableStateOf(false) }
+    var showDiffHelp by remember { mutableStateOf(false) }
     var compareOlderItem by remember { mutableStateOf<com.example.data.model.GeneratedContentEntity?>(null) }
     var compareNewerItem by remember { mutableStateOf<com.example.data.model.GeneratedContentEntity?>(null) }
     
@@ -82,19 +102,21 @@ fun ProjectDetailScreen(
     }
 
     val project = projectState
+    val snackbarHostState = remember { SnackbarHostState() }
 
     Scaffold(
+        snackbarHost = { SnackbarHost(snackbarHostState) },
         topBar = {
             TopAppBar(
                 title = {
                     Text(
-                        text = "Showcase Case Study",
+                        text = stringResource(R.string.title_showcase_case_study),
                         fontWeight = FontWeight.Bold
                     )
                 },
                 navigationIcon = {
                     IconButton(onClick = onNavigateBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.desc_back_action))
                     }
                 },
                 actions = {
@@ -103,7 +125,7 @@ fun ProjectDetailScreen(
                             onClick = { onNavigateToEdit(project.id) },
                             modifier = Modifier.testTag("edit_project_button")
                         ) {
-                            Icon(Icons.Outlined.Edit, contentDescription = "Edit Project")
+                            Icon(Icons.Outlined.Edit, contentDescription = stringResource(R.string.desc_edit_project))
                         }
                     }
                 },
@@ -132,206 +154,83 @@ fun ProjectDetailScreen(
                     .padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
-                // Header Card
-                Card(
-                    colors = CardDefaults.cardColors(
-                        containerColor = MaterialTheme.colorScheme.surface
-                    ),
-                    shape = RoundedCornerShape(24.dp),
-                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
-                    elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
-                ) {
-                    Column(
-                        modifier = Modifier.padding(20.dp)
-                    ) {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Card(
-                                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.15f)),
-                                shape = RoundedCornerShape(8.dp),
-                                border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.3f))
-                            ) {
-                                Text(
-                                    text = "Version ${project.version.ifBlank { "1.0.0" }}",
-                                    style = MaterialTheme.typography.labelMedium,
-                                    fontWeight = FontWeight.Bold,
-                                    color = MaterialTheme.colorScheme.primary,
-                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
-                                )
-                            }
-                            
-                            val statusColors = getStatusColors(project.status)
-                            val badgeBg = statusColors.first
-                            val badgeColor = statusColors.second
-                            val badgeBorder = statusColors.third
-                            val borderStroke = if (badgeBorder != androidx.compose.ui.graphics.Color.Transparent) BorderStroke(1.dp, badgeBorder) else null
-                            
-                            Card(
-                                colors = CardDefaults.cardColors(containerColor = badgeBg),
-                                shape = RoundedCornerShape(8.dp),
-                                border = borderStroke
-                            ) {
-                                Text(
-                                    text = project.status,
-                                    style = MaterialTheme.typography.labelMedium,
-                                    fontWeight = FontWeight.Bold,
-                                    color = badgeColor,
-                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
-                                )
-                            }
-
-                            // Publish Status Badge (v1.8.0)
-                            val pubColors = getPublishStatusColors(project.publishStatus)
-                            val pubBg = pubColors.first
-                            val pubColor = pubColors.second
-                            val pubBorder = pubColors.third
-                            val pubBorderStroke = if (pubBorder != androidx.compose.ui.graphics.Color.Transparent) BorderStroke(1.dp, pubBorder) else null
-
-                            Card(
-                                colors = CardDefaults.cardColors(containerColor = pubBg),
-                                shape = RoundedCornerShape(8.dp),
-                                border = pubBorderStroke,
-                                modifier = Modifier.testTag("publish_status_badge_${project.publishStatus}")
-                            ) {
-                                Text(
-                                    text = project.publishStatus,
-                                    style = MaterialTheme.typography.labelMedium,
-                                    fontWeight = FontWeight.Bold,
-                                    color = pubColor,
-                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
-                                )
-                            }
-                        }
-
-                        Spacer(modifier = Modifier.height(12.dp))
-
-                        Text(
-                            text = project.name,
-                            style = MaterialTheme.typography.headlineMedium,
-                            fontWeight = FontWeight.ExtraBold,
-                            color = MaterialTheme.colorScheme.primary
-                        )
-
-                        Spacer(modifier = Modifier.height(8.dp))
-
-                        Text(
-                            text = project.description,
-                            style = MaterialTheme.typography.bodyLarge,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            lineHeight = 24.sp
-                        )
-
-                        Spacer(modifier = Modifier.height(16.dp))
-
-                        if (project.techStack.isNotBlank()) {
-                            Text(
-                                text = "CORE TECH STACK",
-                                style = MaterialTheme.typography.labelSmall,
-                                fontWeight = FontWeight.Bold,
-                                color = MaterialTheme.colorScheme.primary.copy(alpha = 0.8f)
-                            )
-                            Spacer(modifier = Modifier.height(6.dp))
-                            androidx.compose.foundation.layout.FlowRow(
-                                horizontalArrangement = Arrangement.spacedBy(6.dp),
-                                verticalArrangement = Arrangement.spacedBy(6.dp),
-                                modifier = Modifier.fillMaxWidth()
-                            ) {
-                                project.techStack.split(",").forEach { tech ->
-                                    if (tech.isNotBlank()) {
-                                        Box(
-                                            modifier = Modifier
-                                                .clip(RoundedCornerShape(6.dp))
-                                                .background(MaterialTheme.colorScheme.surfaceVariant)
-                                                .padding(horizontal = 8.dp, vertical = 4.dp)
-                                        ) {
-                                            Text(
-                                                text = tech.trim(),
-                                                style = MaterialTheme.typography.labelSmall,
-                                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                                fontWeight = FontWeight.Medium
-                                            )
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-
-                // Portfolio Readiness Score Card
                 val (score, suggestion) = remember(project, projectHistory) {
                     viewModel.calculatePortfolioReadiness(project)
                 }
+                val healthScore = remember(project, projectHistory) {
+                    viewModel.calculateProjectHealth(project, projectHistory)
+                }
+                val insights = remember(project, projectHistory) {
+                    viewModel.getProjectInsights(project, projectHistory)
+                }
 
-                Card(
-                    colors = CardDefaults.cardColors(
-                        containerColor = MaterialTheme.colorScheme.surface
-                    ),
-                    shape = RoundedCornerShape(24.dp),
-                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .testTag("portfolio_readiness_card")
-                ) {
-                    Column(
-                        modifier = Modifier.padding(20.dp),
-                        verticalArrangement = Arrangement.spacedBy(10.dp)
+                // Walkthrough Teaching Banner
+                if (isDemoWalkthrough) {
+                    Card(
+                        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.tertiaryContainer),
+                        shape = RoundedCornerShape(12.dp),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .testTag("demo_walkthrough_detail_banner"),
+                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.tertiary.copy(alpha = 0.5f))
                     ) {
                         Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Text(
-                                text = "Portfolio Readiness",
-                                style = MaterialTheme.typography.titleMedium,
-                                fontWeight = FontWeight.Bold,
-                                color = MaterialTheme.colorScheme.onSurface
-                            )
-                            Text(
-                                text = "$score%",
-                                style = MaterialTheme.typography.titleLarge,
-                                fontWeight = FontWeight.ExtraBold,
-                                color = if (score >= 80) MaterialTheme.colorScheme.tertiary else if (score >= 50) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
-                                modifier = Modifier.testTag("portfolio_readiness_percentage")
-                            )
-                        }
-
-                        LinearProgressIndicator(
-                            progress = score / 100f,
-                            color = if (score >= 80) MaterialTheme.colorScheme.tertiary else if (score >= 50) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
-                            trackColor = MaterialTheme.colorScheme.surfaceVariant,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .height(8.dp)
-                                .clip(RoundedCornerShape(4.dp))
-                        )
-
-                        Spacer(modifier = Modifier.height(2.dp))
-
-                        Row(
+                            modifier = Modifier.padding(12.dp),
                             verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                            horizontalArrangement = Arrangement.spacedBy(12.dp)
                         ) {
-                            Icon(
-                                imageVector = Icons.Default.AutoAwesome,
-                                contentDescription = null,
-                                tint = MaterialTheme.colorScheme.primary,
-                                modifier = Modifier.size(16.dp)
-                            )
-                            Text(
-                                text = suggestion,
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                fontWeight = FontWeight.Medium,
-                                modifier = Modifier.testTag("portfolio_readiness_suggestion")
-                            )
+                            Box(
+                                modifier = Modifier
+                                    .size(36.dp)
+                                    .clip(RoundedCornerShape(8.dp))
+                                    .background(MaterialTheme.colorScheme.tertiary),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Default.Info,
+                                    contentDescription = null,
+                                    tint = MaterialTheme.colorScheme.onTertiary
+                                )
+                            }
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(
+                                    text = stringResource(R.string.badge_detail_walkthrough_active),
+                                    fontWeight = FontWeight.Bold,
+                                    style = MaterialTheme.typography.labelMedium,
+                                    color = MaterialTheme.colorScheme.onTertiaryContainer
+                                )
+                                Text(
+                                    text = stringResource(R.string.badge_detail_walkthrough_desc),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onTertiaryContainer.copy(alpha = 0.9f)
+                                )
+                            }
                         }
                     }
                 }
+
+                // 1. Project Overview (Collapsible)
+                ProjectOverviewCard(
+                    project = project,
+                    isExpanded = isOverviewExpanded,
+                    onToggle = { isOverviewExpanded = !isOverviewExpanded }
+                )
+
+                // 2. Portfolio Readiness (Collapsible)
+                PortfolioReadinessCard(
+                    score = score,
+                    suggestion = suggestion,
+                    isExpanded = isReadinessExpanded,
+                    onToggle = { isReadinessExpanded = !isReadinessExpanded }
+                )
+
+                // 3. Analytics & Insights (Collapsible)
+                AnalyticsAndInsightsCard(
+                    healthScore = healthScore,
+                    insights = insights,
+                    isExpanded = isAnalyticsExpanded,
+                    onToggle = { isAnalyticsExpanded = !isAnalyticsExpanded }
+                )
 
                 // AI Action Banner
                 Card(
@@ -383,133 +282,6 @@ fun ProjectDetailScreen(
                     }
                 }
 
-                // Problem Solved
-                if (project.problemSolved.isNotBlank()) {
-                    DetailSectionCard(
-                        title = "🎯 The Problem & Mission",
-                        content = project.problemSolved
-                    )
-                }
-
-                // Main Features
-                if (project.features.isNotBlank()) {
-                    Card(
-                        colors = CardDefaults.cardColors(
-                            containerColor = MaterialTheme.colorScheme.surface
-                        ),
-                        shape = RoundedCornerShape(24.dp),
-                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
-                        elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)
-                    ) {
-                        Column(
-                            modifier = Modifier.padding(16.dp)
-                        ) {
-                            Text(
-                                text = "✨ Key Project Features",
-                                style = MaterialTheme.typography.titleMedium,
-                                fontWeight = FontWeight.Bold,
-                                color = MaterialTheme.colorScheme.primary
-                            )
-                            Spacer(modifier = Modifier.height(12.dp))
-                            project.features.split(",").forEach { feature ->
-                                if (feature.isNotBlank()) {
-                                    Row(
-                                        modifier = Modifier.padding(vertical = 4.dp),
-                                        verticalAlignment = Alignment.Top,
-                                        horizontalArrangement = Arrangement.spacedBy(8.dp)
-                                    ) {
-                                        Text(
-                                            text = "•",
-                                            fontWeight = FontWeight.Bold,
-                                            color = MaterialTheme.colorScheme.primary,
-                                            fontSize = 16.sp
-                                        )
-                                        Text(
-                                            text = feature.trim(),
-                                            style = MaterialTheme.typography.bodyMedium,
-                                            color = MaterialTheme.colorScheme.onSurface
-                                        )
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-
-                // Challenges and Solutions
-                if (project.challenges.isNotBlank() || project.fixes.isNotBlank()) {
-                    Card(
-                        colors = CardDefaults.cardColors(
-                            containerColor = MaterialTheme.colorScheme.surface
-                        ),
-                        shape = RoundedCornerShape(24.dp),
-                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
-                        elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)
-                    ) {
-                        Column(
-                            modifier = Modifier.padding(16.dp),
-                            verticalArrangement = Arrangement.spacedBy(12.dp)
-                        ) {
-                            Text(
-                                text = "🧠 Engineering Challenge & Resolution",
-                                style = MaterialTheme.typography.titleMedium,
-                                fontWeight = FontWeight.Bold,
-                                color = MaterialTheme.colorScheme.primary
-                            )
-                            
-                            if (project.challenges.isNotBlank()) {
-                                Column {
-                                    Text(
-                                        text = "DEVELOPMENT OBSTACLE:",
-                                        style = MaterialTheme.typography.labelSmall,
-                                        fontWeight = FontWeight.Bold,
-                                        color = MaterialTheme.colorScheme.secondary
-                                    )
-                                    Spacer(modifier = Modifier.height(4.dp))
-                                    Text(
-                                        text = project.challenges,
-                                        style = MaterialTheme.typography.bodyMedium,
-                                        color = MaterialTheme.colorScheme.onSurface
-                                    )
-                                }
-                            }
-                            
-                            if (project.fixes.isNotBlank()) {
-                                Column {
-                                    Text(
-                                        text = "ENGINEERING RESOLUTION / FIX:",
-                                        style = MaterialTheme.typography.labelSmall,
-                                        fontWeight = FontWeight.Bold,
-                                        color = MaterialTheme.colorScheme.tertiary
-                                    )
-                                    Spacer(modifier = Modifier.height(4.dp))
-                                    Text(
-                                        text = project.fixes,
-                                        style = MaterialTheme.typography.bodyMedium,
-                                        color = MaterialTheme.colorScheme.onSurface
-                                    )
-                                }
-                            }
-                        }
-                    }
-                }
-
-                // Testing & QA Notes
-                if (project.testNotes.isNotBlank()) {
-                    DetailSectionCard(
-                        title = "🔬 Testing & Quality Assurance",
-                        content = project.testNotes
-                    )
-                }
-
-                // Portfolio Notes
-                if (project.portfolioNotes.isNotBlank()) {
-                    DetailSectionCard(
-                        title = "📋 Portfolio & Architectural Learnings",
-                        content = project.portfolioNotes
-                    )
-                }
-
                 // 📦 Release Pack Studio Card (v1.8.0)
                 Card(
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
@@ -520,7 +292,15 @@ fun ProjectDetailScreen(
                 ) {
                     Column(modifier = Modifier.padding(16.dp)) {
                         Row(
-                            modifier = Modifier.fillMaxWidth().clickable { isReleasePackExpanded = !isReleasePackExpanded },
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clickable(
+                                    onClickLabel = if (isReleasePackExpanded) stringResource(com.example.R.string.collapse_section) else stringResource(com.example.R.string.expand_section),
+                                    onClick = { isReleasePackExpanded = !isReleasePackExpanded }
+                                )
+                                .semantics {
+                                    stateDescription = if (isReleasePackExpanded) "Expanded" else "Collapsed"
+                                },
                             horizontalArrangement = Arrangement.SpaceBetween,
                             verticalAlignment = Alignment.CenterVertically
                         ) {
@@ -543,12 +323,12 @@ fun ProjectDetailScreen(
                                     Text("$completedCount/${checklistItems.size}", modifier = Modifier.padding(horizontal = 4.dp))
                                 }
                             }
-                            IconButton(onClick = { isReleasePackExpanded = !isReleasePackExpanded }) {
-                                Icon(
-                                    imageVector = if (isReleasePackExpanded) Icons.Default.KeyboardArrowUp else Icons.Default.KeyboardArrowDown,
-                                    contentDescription = "Toggle Release Pack Studio"
-                                )
-                            }
+                            Icon(
+                                imageVector = if (isReleasePackExpanded) Icons.Default.KeyboardArrowUp else Icons.Default.KeyboardArrowDown,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.primary,
+                                modifier = Modifier.size(24.dp)
+                            )
                         }
 
                         if (isReleasePackExpanded) {
@@ -694,32 +474,34 @@ fun ProjectDetailScreen(
                                 modifier = Modifier.fillMaxWidth(),
                                 horizontalArrangement = Arrangement.spacedBy(8.dp)
                             ) {
+                                val snackbarMsgSaved = stringResource(id = R.string.snackbar_release_saved)
                                 Button(
                                     onClick = {
                                         viewModel.buildAndSaveReleasePack(project) { savedDoc ->
-                                            Toast.makeText(context, "Release Pack Compiled & Saved!", Toast.LENGTH_SHORT).show()
+                                            coroutineScope.launch { snackbarHostState.showSnackbar(snackbarMsgSaved) }
                                             activeHistoryItem = savedDoc
                                         }
                                     },
                                     modifier = Modifier.weight(1f).testTag("build_release_pack_button"),
                                     colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary)
                                 ) {
-                                    Icon(Icons.Default.Build, contentDescription = "Build Release Pack", modifier = Modifier.size(16.dp))
+                                    Icon(Icons.Default.Build, contentDescription = stringResource(id = R.string.release_compile_new), modifier = Modifier.size(16.dp))
                                     Spacer(modifier = Modifier.width(6.dp))
-                                    Text("Build Release Pack", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold)
+                                    Text(stringResource(id = R.string.release_compile_new), style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold)
                                 }
 
+                                val snackbarMsgCompiling = stringResource(id = R.string.snackbar_compiling_zip)
                                 FilledTonalButton(
                                     onClick = {
                                         viewModel.shareReleaseBundleZip(project)
-                                        Toast.makeText(context, "Compiling Zip Bundle...", Toast.LENGTH_SHORT).show()
+                                        coroutineScope.launch { snackbarHostState.showSnackbar(snackbarMsgCompiling) }
                                     },
                                     modifier = Modifier.weight(1f).testTag("export_release_bundle_button"),
                                     colors = ButtonDefaults.filledTonalButtonColors(containerColor = MaterialTheme.colorScheme.secondary)
                                 ) {
-                                    Icon(Icons.Default.Share, contentDescription = "Export Release Bundle", modifier = Modifier.size(16.dp))
+                                    Icon(Icons.Default.Share, contentDescription = stringResource(id = R.string.release_export_zip), modifier = Modifier.size(16.dp))
                                     Spacer(modifier = Modifier.width(6.dp))
-                                    Text("Export Zip Bundle", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold)
+                                    Text(stringResource(id = R.string.release_export_zip), style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold)
                                 }
                             }
                         }
@@ -743,7 +525,15 @@ fun ProjectDetailScreen(
                         verticalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
                         Row(
-                            modifier = Modifier.fillMaxWidth(),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clickable(
+                                    onClickLabel = if (isFinalSetExpanded) stringResource(com.example.R.string.collapse_section) else stringResource(com.example.R.string.expand_section),
+                                    onClick = { isFinalSetExpanded = !isFinalSetExpanded }
+                                )
+                                .semantics {
+                                    stateDescription = if (isFinalSetExpanded) "Expanded" else "Collapsed"
+                                },
                             horizontalArrangement = Arrangement.SpaceBetween,
                             verticalAlignment = Alignment.CenterVertically
                         ) {
@@ -767,12 +557,12 @@ fun ProjectDetailScreen(
                                     }
                                 }
                             }
-                            IconButton(onClick = { isFinalSetExpanded = !isFinalSetExpanded }) {
-                                Icon(
-                                    imageVector = if (isFinalSetExpanded) Icons.Default.KeyboardArrowUp else Icons.Default.KeyboardArrowDown,
-                                    contentDescription = if (isFinalSetExpanded) "Collapse" else "Expand"
-                                )
-                            }
+                            Icon(
+                                imageVector = if (isFinalSetExpanded) Icons.Default.KeyboardArrowUp else Icons.Default.KeyboardArrowDown,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.primary,
+                                modifier = Modifier.size(24.dp)
+                            )
                         }
 
                         if (isFinalSetExpanded) {
@@ -847,7 +637,15 @@ fun ProjectDetailScreen(
                         verticalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
                         Row(
-                            modifier = Modifier.fillMaxWidth(),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clickable(
+                                    onClickLabel = if (isTimelineExpanded) stringResource(com.example.R.string.collapse_section) else stringResource(com.example.R.string.expand_section),
+                                    onClick = { isTimelineExpanded = !isTimelineExpanded }
+                                )
+                                .semantics {
+                                    stateDescription = if (isTimelineExpanded) "Expanded" else "Collapsed"
+                                },
                             horizontalArrangement = Arrangement.SpaceBetween,
                             verticalAlignment = Alignment.CenterVertically
                         ) {
@@ -876,12 +674,12 @@ fun ProjectDetailScreen(
                                     )
                                 }
                             }
-                            IconButton(onClick = { isTimelineExpanded = !isTimelineExpanded }) {
-                                Icon(
-                                    imageVector = if (isTimelineExpanded) Icons.Default.KeyboardArrowUp else Icons.Default.KeyboardArrowDown,
-                                    contentDescription = if (isTimelineExpanded) "Collapse" else "Expand"
-                                )
-                            }
+                            Icon(
+                                imageVector = if (isTimelineExpanded) Icons.Default.KeyboardArrowUp else Icons.Default.KeyboardArrowDown,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.primary,
+                                modifier = Modifier.size(24.dp)
+                            )
                         }
 
                         if (isTimelineExpanded) {
@@ -960,7 +758,7 @@ fun ProjectDetailScreen(
                                         }
                                         showCompareDialog = true 
                                     },
-                                    modifier = Modifier.weight(1.5f).height(40.dp).testTag("button_open_diff_studio"),
+                                    modifier = Modifier.weight(1.5f).heightIn(min = 48.dp).testTag("button_open_diff_studio"),
                                     shape = RoundedCornerShape(8.dp),
                                     border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.5f))
                                 ) {
@@ -971,7 +769,7 @@ fun ProjectDetailScreen(
                                         tint = MaterialTheme.colorScheme.primary
                                     )
                                     Spacer(modifier = Modifier.width(6.dp))
-                                    Text("Diff Studio", style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
+                                    Text(stringResource(id = R.string.btn_diff_studio), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
                                 }
 
                                 Button(
@@ -982,10 +780,10 @@ fun ProjectDetailScreen(
                                             val saved = viewModel.generateAndSaveChangelog(project.id, title, changelogText)
                                             activeHistoryItem = saved
                                             isPreviewModeInDialog = false
-                                            Toast.makeText(context, "Generated Offline Changelog!", Toast.LENGTH_SHORT).show()
+                                            snackbarHostState.showSnackbar(context.getString(R.string.snackbar_generated_changelog))
                                         }
                                     },
-                                    modifier = Modifier.weight(2f).height(40.dp).testTag("button_generate_changelog"),
+                                    modifier = Modifier.weight(2f).heightIn(min = 48.dp).testTag("button_generate_changelog"),
                                     shape = RoundedCornerShape(8.dp),
                                     colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary)
                                 ) {
@@ -995,7 +793,7 @@ fun ProjectDetailScreen(
                                         modifier = Modifier.size(16.dp)
                                     )
                                     Spacer(modifier = Modifier.width(6.dp))
-                                    Text("Generate Changelog", style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
+                                    Text(stringResource(id = R.string.btn_generate_changelog), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
                                 }
                             }
                         }
@@ -1015,7 +813,7 @@ fun ProjectDetailScreen(
                 ) {
                     Icon(imageVector = Icons.Default.AutoAwesome, contentDescription = null)
                     Spacer(modifier = Modifier.width(8.dp))
-                    Text("Generate with AI", fontWeight = FontWeight.Bold, fontSize = 16.sp)
+                    Text(stringResource(id = R.string.label_generate_with_ai), fontWeight = FontWeight.Bold, fontSize = 16.sp)
                 }
 
                 Spacer(modifier = Modifier.height(12.dp))
@@ -1057,9 +855,9 @@ fun ProjectDetailScreen(
                                 onClick = {
                                     val file = viewModel.exportProjectPack(project)
                                     if (file != null) {
-                                        Toast.makeText(context, "Exported: ${file.name}", Toast.LENGTH_LONG).show()
+                                        coroutineScope.launch { snackbarHostState.showSnackbar("Exported: ${file.name}") }
                                     } else {
-                                        Toast.makeText(context, "Failed to compile project pack.", Toast.LENGTH_SHORT).show()
+                                        coroutineScope.launch { snackbarHostState.showSnackbar("Failed to compile project pack.") }
                                     }
                                 },
                                 shape = RoundedCornerShape(12.dp),
@@ -1072,13 +870,15 @@ fun ProjectDetailScreen(
                                     modifier = Modifier.size(18.dp)
                                 )
                                 Spacer(modifier = Modifier.width(6.dp))
-                                Text("Export Pack", fontWeight = FontWeight.Bold, fontSize = 13.sp)
+                                Text(stringResource(id = R.string.label_export_pack), fontWeight = FontWeight.Bold, fontSize = 13.sp)
                             }
 
                             // Share Pack button
                             Button(
                                 onClick = {
                                     viewModel.shareProjectPack(project)
+                                    val sharingMsg = context.getString(R.string.snackbar_sharing_project_pack)
+                                    coroutineScope.launch { snackbarHostState.showSnackbar(sharingMsg) }
                                 },
                                 shape = RoundedCornerShape(12.dp),
                                 modifier = Modifier.weight(1f).testTag("button_share_pack"),
@@ -1090,7 +890,127 @@ fun ProjectDetailScreen(
                                     modifier = Modifier.size(18.dp)
                                 )
                                 Spacer(modifier = Modifier.width(6.dp))
-                                Text("Share Pack", fontWeight = FontWeight.Bold, fontSize = 13.sp)
+                                Text(stringResource(id = R.string.label_share_pack), fontWeight = FontWeight.Bold, fontSize = 13.sp)
+                            }
+                        }
+                    }
+                }
+
+                // 3. Project Activity Log Timeline (Collapsible) (Requirement 4)
+                Card(
+                    colors = CardDefaults.cardColors(
+                        containerColor = MaterialTheme.colorScheme.surface
+                    ),
+                    shape = RoundedCornerShape(24.dp),
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+                    elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
+                    modifier = Modifier.fillMaxWidth().testTag("project_activity_timeline_section")
+                ) {
+                    Column(
+                        modifier = Modifier.padding(16.dp),
+                        verticalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clickable(
+                                    onClickLabel = if (isActivityTimelineExpanded) stringResource(com.example.R.string.collapse_section) else stringResource(com.example.R.string.expand_section),
+                                    onClick = { isActivityTimelineExpanded = !isActivityTimelineExpanded }
+                                )
+                                .semantics {
+                                    stateDescription = if (isActivityTimelineExpanded) "Expanded" else "Collapsed"
+                                },
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                            ) {
+                                Text(
+                                    text = "🕒 Project Activity Log",
+                                    style = MaterialTheme.typography.titleMedium,
+                                    fontWeight = FontWeight.Bold,
+                                    color = MaterialTheme.colorScheme.primary
+                                )
+                                Badge(
+                                    containerColor = MaterialTheme.colorScheme.primaryContainer,
+                                    contentColor = MaterialTheme.colorScheme.onPrimaryContainer
+                                ) {
+                                    Text("${activityLogs.size}", modifier = Modifier.padding(horizontal = 4.dp))
+                                }
+                            }
+                            Icon(
+                                imageVector = if (isActivityTimelineExpanded) Icons.Default.KeyboardArrowUp else Icons.Default.KeyboardArrowDown,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.primary,
+                                modifier = Modifier.size(24.dp)
+                            )
+                        }
+
+                        if (isActivityTimelineExpanded) {
+                            if (activityLogs.isEmpty()) {
+                                Box(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .padding(vertical = 16.dp),
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    Text(
+                                        text = stringResource(R.string.empty_no_activities),
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
+                                        textAlign = androidx.compose.ui.text.style.TextAlign.Center
+                                    )
+                                }
+                            } else {
+                                Column(
+                                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                                    modifier = Modifier.fillMaxWidth()
+                                ) {
+                                    val sortedLogs: List<com.example.data.model.ActivityLogEntity> = activityLogs.sortedByDescending { it.createdAt }
+                                    sortedLogs.forEach { log ->
+                                        val localizedItem = remember(log, context) {
+                                            com.example.ui.util.ActivityLogLocalizer.formatActivity(log, context)
+                                        }
+                                        Row(
+                                            modifier = Modifier
+                                                .fillMaxWidth()
+                                                .clip(RoundedCornerShape(12.dp))
+                                                .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.15f))
+                                                .padding(horizontal = 12.dp, vertical = 8.dp),
+                                            verticalAlignment = Alignment.CenterVertically,
+                                            horizontalArrangement = Arrangement.SpaceBetween
+                                        ) {
+                                            Row(
+                                                verticalAlignment = Alignment.CenterVertically,
+                                                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                                                modifier = Modifier.weight(1f)
+                                            ) {
+                                                Icon(
+                                                    imageVector = localizedItem.icon,
+                                                    contentDescription = null,
+                                                    tint = localizedItem.iconColor,
+
+                                                    modifier = Modifier.size(18.dp)
+                                                )
+                                                Column {
+                                                    Text(
+                                                        text = localizedItem.message,
+                                                        style = MaterialTheme.typography.bodyMedium,
+                                                        fontWeight = FontWeight.Medium,
+                                                        color = MaterialTheme.colorScheme.onSurface
+                                                    )
+                                                    Text(
+                                                        text = "${localizedItem.title} • ${localizedItem.formattedDate}",
+                                                        style = MaterialTheme.typography.labelSmall,
+                                                        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f)
+                                                    )
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
                             }
                         }
                     }
@@ -1146,15 +1066,15 @@ fun ProjectDetailScreen(
                                     val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
                                     val clip = ClipData.newPlainText("ProjectForge Output", editDraftTextInDialog)
                                     clipboard.setPrimaryClip(clip)
-                                    Toast.makeText(context, "Copied as Markdown!", Toast.LENGTH_SHORT).show()
+                                    coroutineScope.launch { snackbarHostState.showSnackbar("Copied as Markdown!") }
                                 },
-                                modifier = Modifier.size(36.dp).testTag("dialog_copy")
+                                modifier = Modifier.testTag("dialog_copy")
                             ) {
                                 Icon(
                                     imageVector = Icons.Default.ContentCopy,
                                     contentDescription = "Copy Content",
                                     tint = MaterialTheme.colorScheme.primary,
-                                    modifier = Modifier.size(18.dp)
+                                    modifier = Modifier.size(24.dp)
                                 )
                             }
                             
@@ -1164,18 +1084,18 @@ fun ProjectDetailScreen(
                                     val tempEntityForExport = item.copy(content = editDraftTextInDialog)
                                     val file = viewModel.exportGeneratedContent(projectState?.name ?: "Project", tempEntityForExport)
                                     if (file != null) {
-                                        Toast.makeText(context, "Exported: ${file.name}", Toast.LENGTH_LONG).show()
+                                        coroutineScope.launch { snackbarHostState.showSnackbar("Exported: ${file.name}") }
                                     } else {
-                                        Toast.makeText(context, "Export failed", Toast.LENGTH_SHORT).show()
+                                        coroutineScope.launch { snackbarHostState.showSnackbar("Export failed") }
                                     }
                                 },
-                                modifier = Modifier.size(36.dp).testTag("dialog_export")
+                                modifier = Modifier.testTag("dialog_export")
                             ) {
                                 Icon(
                                     imageVector = Icons.Default.Download,
                                     contentDescription = "Export as Markdown File",
                                     tint = MaterialTheme.colorScheme.primary,
-                                    modifier = Modifier.size(18.dp)
+                                    modifier = Modifier.size(24.dp)
                                 )
                             }
                             
@@ -1185,13 +1105,13 @@ fun ProjectDetailScreen(
                                     val tempEntityForShare = item.copy(content = editDraftTextInDialog)
                                     viewModel.shareGeneratedContent(projectState?.name ?: "Project", tempEntityForShare)
                                 },
-                                modifier = Modifier.size(36.dp).testTag("dialog_share")
+                                modifier = Modifier.testTag("dialog_share")
                             ) {
                                 Icon(
                                     imageVector = Icons.Default.Share,
                                     contentDescription = "Share Content",
                                     tint = MaterialTheme.colorScheme.primary,
-                                    modifier = Modifier.size(18.dp)
+                                    modifier = Modifier.size(24.dp)
                                 )
                             }
                         }
@@ -1217,7 +1137,7 @@ fun ProjectDetailScreen(
                                     val updated = item.copy(status = statusOption, content = editDraftTextInDialog)
                                     viewModel.updateGeneratedContent(updated)
                                     activeHistoryItem = updated
-                                    Toast.makeText(context, "Status set to $statusOption", Toast.LENGTH_SHORT).show()
+                                    coroutineScope.launch { snackbarHostState.showSnackbar("Status set to $statusOption") }
                                 },
                                 label = { Text(statusOption, style = MaterialTheme.typography.labelSmall) },
                                 modifier = Modifier.testTag("dialog_chip_status_$statusOption")
@@ -1237,9 +1157,9 @@ fun ProjectDetailScreen(
                                 contentColor = if (!isPreviewModeInDialog) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant
                             ),
                             shape = RoundedCornerShape(8.dp),
-                            modifier = Modifier.weight(1f).height(32.dp).testTag("dialog_tab_raw")
+                            modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("dialog_tab_raw")
                         ) {
-                            Text("Raw Markdown", fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                            Text(stringResource(id = R.string.label_raw_markdown), fontSize = 11.sp, fontWeight = FontWeight.Bold)
                         }
                         
                         FilledTonalButton(
@@ -1249,13 +1169,13 @@ fun ProjectDetailScreen(
                                 contentColor = if (isPreviewModeInDialog) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant
                             ),
                             shape = RoundedCornerShape(8.dp),
-                            modifier = Modifier.weight(1f).height(32.dp).testTag("dialog_tab_preview")
+                            modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("dialog_tab_preview")
                         ) {
-                            Text("Preview", fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                            Text(stringResource(id = R.string.label_preview), fontSize = 11.sp, fontWeight = FontWeight.Bold)
                         }
                     }
 
-                    Divider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.2f))
+                    HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.2f))
 
                     Box(
                         modifier = Modifier
@@ -1304,13 +1224,13 @@ fun ProjectDetailScreen(
                         activeHistoryItem?.let { currentItem ->
                             if (editDraftTextInDialog != currentItem.content) {
                                 viewModel.updateGeneratedContent(currentItem.copy(content = editDraftTextInDialog))
-                                Toast.makeText(context, "Saved changes to document!", Toast.LENGTH_SHORT).show()
+                                coroutineScope.launch { snackbarHostState.showSnackbar("Saved changes to document!") }
                             }
                         }
                         activeHistoryItem = null
                     }
                 ) {
-                    Text("Close")
+                    Text(stringResource(id = R.string.btn_close))
                 }
             },
             dismissButton = {
@@ -1318,10 +1238,10 @@ fun ProjectDetailScreen(
                     onClick = {
                         viewModel.deleteGeneratedContent(item)
                         activeHistoryItem = null
-                        Toast.makeText(context, "Deleted documentation draft", Toast.LENGTH_SHORT).show()
+                        coroutineScope.launch { snackbarHostState.showSnackbar("Deleted documentation draft") }
                     }
                 ) {
-                    Text("Delete", color = MaterialTheme.colorScheme.error)
+                    Text(stringResource(id = R.string.btn_delete), color = MaterialTheme.colorScheme.error)
                 }
             },
             shape = RoundedCornerShape(16.dp)
@@ -1347,6 +1267,65 @@ fun ProjectDetailScreen(
                         style = MaterialTheme.typography.titleMedium,
                         color = MaterialTheme.colorScheme.primary
                     )
+                    IconButton(
+                        onClick = { showDiffHelp = true },
+                        modifier = Modifier.testTag("diff_help_icon")
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.Help,
+                            contentDescription = "Help",
+                            tint = MaterialTheme.colorScheme.primary.copy(alpha = 0.7f),
+                            modifier = Modifier.size(24.dp)
+                        )
+                    }
+                }
+                
+                if (showDiffHelp) {
+                    AlertDialog(
+                        onDismissRequest = { showDiffHelp = false },
+                        title = { Text(stringResource(id = R.string.diff_help_title), fontWeight = FontWeight.Bold) },
+                        text = {
+                            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                Text(
+                                    text = "What it does:",
+                                    fontWeight = FontWeight.Bold,
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = MaterialTheme.colorScheme.primary
+                                )
+                                Text(
+                                    text = "Diff Studio displays a precise, line-by-line colored difference view between any two historic document drafts. It highlights added lines in green, removed lines in red, and unchanged lines in standard text.",
+                                    style = MaterialTheme.typography.bodySmall
+                                )
+                                Text(
+                                    text = "When to use it:",
+                                    fontWeight = FontWeight.Bold,
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = MaterialTheme.colorScheme.primary
+                                )
+                                Text(
+                                    text = "Use this to review changes between generations, track enhancements, and see how quality scores evolved over revisions.",
+                                    style = MaterialTheme.typography.bodySmall
+                                )
+                                Text(
+                                    text = "Next Action:",
+                                    fontWeight = FontWeight.Bold,
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = MaterialTheme.colorScheme.primary
+                                )
+                                Text(
+                                    text = "Select an 'Older Draft' on the left and a 'Newer Draft' on the right, then scroll down to inspect the interactive colored additions and deletions.",
+                                    style = MaterialTheme.typography.bodySmall
+                                )
+                            }
+                        },
+                        confirmButton = {
+                            TextButton(onClick = { showDiffHelp = false }) {
+                                Text(stringResource(id = R.string.got_it))
+                            }
+                        },
+                        containerColor = MaterialTheme.colorScheme.surface,
+                        shape = RoundedCornerShape(16.dp)
+                    )
                 }
             },
             text = {
@@ -1364,7 +1343,7 @@ fun ProjectDetailScreen(
 
                     // Baseline selector
                     Column {
-                        Text("Baseline (Older Document):", style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
+                        Text(stringResource(id = R.string.label_baseline), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
                         Spacer(modifier = Modifier.height(4.dp))
                         Row(
                             modifier = Modifier
@@ -1386,7 +1365,7 @@ fun ProjectDetailScreen(
 
                     // Comparison selector
                     Column {
-                        Text("Comparison (Newer Document):", style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
+                        Text(stringResource(id = R.string.label_comparison), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
                         Spacer(modifier = Modifier.height(4.dp))
                         Row(
                             modifier = Modifier
@@ -1406,7 +1385,7 @@ fun ProjectDetailScreen(
                         }
                     }
 
-                    Divider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.2f))
+                    HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.2f))
 
                     val older = compareOlderItem
                     val newer = compareNewerItem
@@ -1432,13 +1411,13 @@ fun ProjectDetailScreen(
                                     val scoreDiff = newerScore - olderScore
 
                                     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                                        Text("METRICS", style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
-                                        Text("BASELINE", style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
-                                        Text("COMPARISON", style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
+                                        Text(stringResource(id = R.string.tbl_metrics), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
+                                        Text(stringResource(id = R.string.tbl_baseline), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
+                                        Text(stringResource(id = R.string.tbl_comparison), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
                                     }
-                                    Divider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.1f))
+                                    HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.1f))
                                     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                                        Text("Quality Score", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                        Text(stringResource(id = R.string.quality_score), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                                         Text("$olderScore%", style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Bold)
                                         Row(verticalAlignment = Alignment.CenterVertically) {
                                             Text("$newerScore%", style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Bold)
@@ -1452,7 +1431,7 @@ fun ProjectDetailScreen(
                                         }
                                     }
                                     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                                        Text("Word Count", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                        Text(stringResource(id = R.string.tbl_word_count), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                                         Text("$olderWords", style = MaterialTheme.typography.bodySmall)
                                         Text("$newerWords", style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Bold)
                                     }
@@ -1493,7 +1472,7 @@ fun ProjectDetailScreen(
                                 horizontalArrangement = Arrangement.SpaceBetween,
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
-                                Text("Interactive Line Diff", style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
+                                Text(stringResource(id = R.string.diff_interactive), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
                                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                     Text("+$addedCount", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.tertiary, fontWeight = FontWeight.Bold)
                                     Text("-$removedCount", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.error, fontWeight = FontWeight.Bold)
@@ -1571,7 +1550,7 @@ fun ProjectDetailScreen(
                 TextButton(
                     onClick = { showCompareDialog = false }
                 ) {
-                    Text("Close")
+                    Text(stringResource(id = R.string.btn_close))
                 }
             },
             shape = RoundedCornerShape(16.dp)
@@ -1761,3 +1740,5 @@ fun TimelineItemCard(
         }
     }
 }
+
+

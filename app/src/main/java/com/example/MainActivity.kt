@@ -13,17 +13,68 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
-import com.example.data.local.AppDatabase
-import com.example.data.repository.ProjectRepository
-import com.example.data.service.AiService
+import com.example.data.local.ProjectForgeDatabase
+import com.example.data.repository.ProjectForgeRepository
 import com.example.ui.screens.AddEditProjectScreen
 import com.example.ui.screens.GenerateContentScreen
 import com.example.ui.screens.HomeScreen
 import com.example.ui.screens.ProjectDetailScreen
 import com.example.ui.screens.SettingsScreen
+import com.example.ui.screens.UserGuideHubScreen
 import com.example.ui.theme.MyApplicationTheme
 import com.example.ui.viewmodel.ProjectViewModel
 import com.example.ui.viewmodel.ProjectViewModelFactory
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.platform.LocalContext
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import java.util.Locale
+
+@Composable
+fun LocalizationWrapper(
+    language: String,
+    content: @Composable () -> Unit
+) {
+    val context = LocalContext.current
+    val sysLocale = if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.N) {
+        android.content.res.Resources.getSystem().configuration.locales.get(0)
+    } else {
+        @Suppress("DEPRECATION")
+        android.content.res.Resources.getSystem().configuration.locale
+    } ?: Locale.getDefault()
+
+    val locale = when (language) {
+        "zh" -> Locale.SIMPLIFIED_CHINESE
+        "ms" -> Locale.forLanguageTag("ms")
+        "en" -> Locale.ENGLISH
+        "system" -> {
+            val sysLang = sysLocale.language
+            if (sysLang == "zh") {
+                Locale.SIMPLIFIED_CHINESE
+            } else if (sysLang == "ms") {
+                Locale.forLanguageTag("ms")
+            } else {
+                Locale.ENGLISH
+            }
+        }
+        else -> {
+            // Safe fallback to English for invalid or unsupported selection
+            Locale.ENGLISH
+        }
+    }
+    
+    val resources = context.resources
+    val config = android.content.res.Configuration(resources.configuration)
+    config.setLocale(locale)
+    config.setLayoutDirection(locale)
+    val localizedContext = context.createConfigurationContext(config)
+    
+    CompositionLocalProvider(
+        LocalContext provides localizedContext,
+        content = content
+    )
+}
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -31,19 +82,21 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         
         // Initialize Core Dependencies
-        val database = AppDatabase.getDatabase(this)
-        val repository = ProjectRepository(database.projectDao(), database.generatedContentDao())
-        val aiService = AiService()
+        val database = ProjectForgeDatabase.getDatabase(this)
+        val repository = ProjectForgeRepository(database, database.projectDao(), database.generatedContentDao(), database.activityLogDao())
 
         setContent {
-            MyApplicationTheme {
-                Surface(
-                    modifier = Modifier.fillMaxSize()
-                ) {
-                    val navController = rememberNavController()
-                    val viewModel: ProjectViewModel = viewModel(
-                        factory = ProjectViewModelFactory(repository, aiService, this@MainActivity)
-                    )
+            val viewModel: ProjectViewModel = viewModel(
+                factory = ProjectViewModelFactory(repository, this@MainActivity)
+            )
+            val appLanguage by viewModel.appLanguage.collectAsStateWithLifecycle()
+            
+            LocalizationWrapper(language = appLanguage) {
+                MyApplicationTheme {
+                    Surface(
+                        modifier = Modifier.fillMaxSize()
+                    ) {
+                        val navController = rememberNavController()
 
                     NavHost(
                         navController = navController,
@@ -56,7 +109,8 @@ class MainActivity : ComponentActivity() {
                                 onNavigateToEditProject = { id -> navController.navigate("add_edit/$id") },
                                 onNavigateToProjectDetail = { id -> navController.navigate("detail/$id") },
                                 onNavigateToSettings = { navController.navigate("settings") },
-                                onNavigateToGenerate = { id -> navController.navigate("generate/$id") }
+                                onNavigateToGenerate = { id -> navController.navigate("generate/$id") },
+                                onNavigateToUserGuideHub = { navController.navigate("user_guide_hub") }
                             )
                         }
 
@@ -104,6 +158,14 @@ class MainActivity : ComponentActivity() {
                         composable("settings") {
                             SettingsScreen(
                                 viewModel = viewModel,
+                                onNavigateBack = { navController.popBackStack() },
+                                onNavigateToUserGuideHub = { navController.navigate("user_guide_hub") }
+                            )
+                        }
+
+                        composable("user_guide_hub") {
+                            UserGuideHubScreen(
+                                viewModel = viewModel,
                                 onNavigateBack = { navController.popBackStack() }
                             )
                         }
@@ -112,4 +174,5 @@ class MainActivity : ComponentActivity() {
             }
         }
     }
+}
 }

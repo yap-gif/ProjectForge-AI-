@@ -1,0 +1,427 @@
+<resources>
+    <string name="app_name">ProjectForge AI</string>
+    
+    <!-- Bottom Navigation -->
+    <string name="nav_dashboard">仪表盘</string>
+    <string name="nav_workspace">工作区</string>
+    <string name="nav_release_studio">发布中心</string>
+    <string name="nav_settings">设置</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_title">欢迎使用 ProjectForge AI</string>
+    <string name="onboarding_desc">您的离线优先、私密原生投资组合文档编译器与发布管理器。</string>
+    <string name="onboarding_get_started">立即开始</string>
+
+    <!-- Dashboard -->
+    <string name="dashboard_title">投资组合分析</string>
+    <string name="dashboard_readiness">就绪水平</string>
+    <string name="dashboard_suggestions">战略性建议</string>
+    <string name="dashboard_health">项目健康分数</string>
+    <string name="dashboard_total_projects">项目总数</string>
+    <string name="dashboard_draft_specs">草稿规范</string>
+    <string name="dashboard_final_specs">终稿规范</string>
+    <string name="dashboard_load_demo">加载演示项目</string>
+    <string name="dashboard_demo_loaded">演示项目加载成功</string>
+
+    <!-- Workspace -->
+    <string name="workspace_create_project">创建项目</string>
+    <string name="workspace_edit_project">编辑项目</string>
+    <string name="workspace_delete_project">删除项目</string>
+    <string name="workspace_search">搜索项目</string>
+    <string name="workspace_all_projects">所有项目</string>
+    <string name="workspace_tap_view">点击查看和管理工作区</string>
+    <string name="workspace_no_projects">未找到任何投资组合项目。请创建一个以开始！</string>
+
+    <!-- Settings -->
+    <string name="settings_title">工作区设置</string>
+    <string name="settings_app_language">应用语言</string>
+    <string name="settings_content_language">生成内容语言</string>
+    <string name="settings_showcase_mode">演示模式</string>
+    <string name="settings_demo_walkthrough">演示向导模式</string>
+    <string name="settings_backup_health">备份健康与安全</string>
+    
+    <!-- Backup and Security (Precise wording) -->
+    <string name="backup_export_encrypted">导出基于密码的加密备份</string>
+    <string name="backup_import_encrypted">导入基于密码的加密备份</string>
+    <string name="backup_export_plain">导出明文 JSON 备份</string>
+    <string name="backup_import_plain">导入明文 JSON 备份</string>
+    <string name="backup_dry_run">运行恢复验证 (不写入)</string>
+    <string name="security_description">使用 AES-GCM 认证加密与 PBKDF2-HMAC-SHA256 密钥派生进行保护。通过 SHA-256 校验验证完整性。</string>
+    <string name="backup_status_safe">安全且已验证</string>
+    <string name="backup_status_none">未找到备份</string>
+    
+    <!-- Generate Content screen -->
+    <string name="generate_title">生成投资组合规范</string>
+    <string name="generate_choose_template">选择模板</string>
+    <string name="generate_tone_selection">语气选择</string>
+    <string name="generate_output_language">输出语言</string>
+    <string name="generate_section_toggles">章节切换</string>
+    <string name="generate_markdown_preview">Markdown 预览</string>
+    <string name="generate_prompt_preview">提示词预览</string>
+    <string name="generate_button">生成内容</string>
+    
+    <!-- Quality & Diff Studio -->
+    <string name="quality_score">文档质量分数</string>
+    <string name="diff_studio_title">⚖️ Diff Studio 与版本对比</string>
+    <string name="diff_interactive">交互式行级对比</string>
+    <string name="diff_older">旧版本草稿</string>
+    <string name="diff_newer">新版本草稿</string>
+    <string name="diff_help_title">Diff Studio 帮助</string>
+    <string name="diff_help_text">在左侧选择旧版本草稿，在右侧选择新版本草稿，然后向下滚动以检查交互式彩色标记的添加与删除行。</string>
+    <string name="got_it">知道了</string>
+
+    <!-- Release Pack Studio -->
+    <string name="release_pack_studio">发行包工作室</string>
+    <string name="release_central_releases">中央编译版本</string>
+    <string name="release_compile_new">编译新发行包 (ZIP)</string>
+    <string name="release_social_post">社交媒体帖子生成器</string>
+    <string name="release_changelog">变更日志生成器</string>
+    <string name="release_export_zip">导出 ZIP 压缩包</string>
+    
+    <!-- User Guide Hub -->
+    <string name="user_guide_hub_title">用户指南中心</string>
+    <string name="guide_getting_started_title">ProjectForge AI 使用入门</string>
+    <string name="guide_getting_started_desc">学习离线项目管理和演示构建的基础知识。</string>
+    <string name="guide_generate_doc_title">生成技术文档</string>
+    <string name="guide_generate_doc_desc">利用 AI 模板和自定义章节来起草丰富的组合文档。</string>
+    <string name="guide_edit_markdown_title">编辑与预览 Markdown</string>
+    <string name="guide_edit_markdown_desc">编写具有实时渲染和质量评估的清晰文档。</string>
+    <string name="guide_release_pack_title">发行包工作室</string>
+    <string name="guide_release_pack_desc">将原始文本和演示元数据编译成安全的、可下载的 ZIP 归档文件。</string>
+    <string name="guide_backup_restore_title">备份与恢复操作</string>
+    <string name="guide_backup_restore_desc">执行常规或加密备份导出，以保护数据库的完整性。</string>
+    <string name="guide_secure_backup_title">安全加密备份指南</string>
+    <string name="guide_secure_backup_desc">了解 AES-GCM 和 PBKDF2 如何保护您的离线数据备份。</string>
+
+    <!-- Interactive User Guide Hub Additions -->
+    <string name="guide_hub_welcome_title">欢迎来到您的 ProjectForge 工作区</string>
+    <string name="guide_hub_welcome_desc">通过我们的交互式指南，追踪您的作品集开发进度并掌握每个功能。</string>
+    <string name="guide_hub_title_text">用户指南与引导工作流</string>
+    <string name="guide_hub_checklist_title">引导式作品集清单</string>
+    <string name="guide_hub_checklist_desc">此清单会在您完成工作区中的任务时自动更新。</string>
+    <string name="guide_hub_feature_guides_title">功能文档指南</string>
+    <string name="guide_hub_replay_tutorial_title">重新播放新手引导教程</string>
+    <string name="guide_hub_replay_tutorial_desc">启动交互式迎新导览覆层，以回顾核心工作区流水线。</string>
+
+    <string name="guide_checklist_create_project">创建项目卡片</string>
+    <string name="guide_checklist_add_details">添加丰富的项目详情</string>
+    <string name="guide_checklist_generate_readme">生成主 README 文档</string>
+    <string name="guide_checklist_edit_markdown">编辑并预览您的 Markdown</string>
+    <string name="guide_checklist_mark_final">将文档版本标记为“最终版”</string>
+    <string name="guide_checklist_generate_changelog">生成变更日志历史</string>
+    <string name="guide_checklist_build_release">将文档编译为发布包</string>
+    <string name="guide_checklist_export_zip">将发布版本导出为 ZIP 压缩包</string>
+    <string name="guide_checklist_encrypted_backup">使用加密备份保障您的工作区安全</string>
+
+    <!-- Guide Cards (12 items) -->
+    <string name="guide_card_1_title">新手入门</string>
+    <string name="guide_card_1_exp">ProjectForge AI 旨在帮助软件工程师将他们的项目文档化，并打包成专业的、随时可展示的资产。</string>
+    <string name="guide_card_1_step_1">熟悉底部的导航标签页。</string>
+    <string name="guide_card_1_step_2">确保您的工作区有一些演示数据，或者从零开始。</string>
+    <string name="guide_card_1_step_3">如果您需要实时的 AI 草稿，请在“设置”中配置您的 Gemini API 密钥。</string>
+
+    <string name="guide_card_2_title">创建您的第一个项目</string>
+    <string name="guide_card_2_exp">创建一个代表您的工程项目的详细实体。这包括您的技术栈、架构、面临的挑战以及测试策略。</string>
+    <string name="guide_card_2_step_1">导航到“工作区”标签页，然后点击右下角的“+”浮动按钮。</string>
+    <string name="guide_card_2_step_2">填写关键信息：名称、解决的核心问题、关键特性、挑战和修复方案。</string>
+    <string name="guide_card_2_step_3">点击保存以生成您的第一个作品集项目卡片。</string>
+
+    <string name="guide_card_3_title">生成项目规格文档</string>
+    <string name="guide_card_3_exp">使用 Gemini API 或高保真离线本地模板生成丰富的开发者文档资产。</string>
+    <string name="guide_card_3_step_1">在“工作区”中点击您的项目以打开详情。</string>
+    <string name="guide_card_3_step_2">点击“生成内容”并选择您的文档类型（如 README、社交媒体帖文、视频脚本）。</string>
+    <string name="guide_card_3_step_3">在生成之前选择写作语气和包含的版块配置。</string>
+
+    <string name="guide_card_4_title">使用模板工作室</string>
+    <string name="guide_card_4_exp">模板工作室允许您为架构和系统文档选择预先设计的专业结构。</string>
+    <string name="guide_card_4_step_1">在生成屏幕中，浏览可用的模板。</string>
+    <string name="guide_card_4_step_2">选择“技术深度解析”、“系统概述”或“标准作品集”。</string>
+    <string name="guide_card_4_step_3">模板将动态填充项目细节以生成定制的输出内容。</string>
+
+    <string name="guide_card_5_title">编辑与预览 Markdown</string>
+    <string name="guide_card_5_exp">使用支持 Markdown 的编辑器，并排阅读并润色您的文档结构。</string>
+    <string name="guide_card_5_step_1">在详情屏幕中打开任何生成的文档草稿。</string>
+    <string name="guide_card_5_step_2">使用编辑器手动润色标题、列表或代码片段。</string>
+    <string name="guide_card_5_step_3">切换标签页以查看实时的 Markdown 渲染样式。</string>
+
+    <string name="guide_card_6_title">文档质量检查</string>
+    <string name="guide_card_6_exp">使用本地质量分析器，从结构、语气、易读性和完整性方面评估您的文档。</string>
+    <string name="guide_card_6_step_1">在草稿预览中，检查质量评分徽章。</string>
+    <string name="guide_card_6_step_2">查看自动生成的技术建议，发现文档中缺失的部分或问题。</string>
+    <string name="guide_card_6_step_3">提高内容密度以提升您的整体项目健康得分。</string>
+
+    <string name="guide_card_7_title">标记最终版文档</string>
+    <string name="guide_card_7_exp">通过将草稿标记为“最终版”来锁定您的文档，以此奠定作品集展示材料的基础。</string>
+    <string name="guide_card_7_step_1">彻底审查您的文档草稿。</string>
+    <string name="guide_card_7_step_2">点击“标记为最终版”以锁定修改并记录版本时间戳。</string>
+    <string name="guide_card_7_step_3">最终版文档将自动同步到发布包编译器中。</string>
+
+    <string name="guide_card_8_title">在 Diff 工作室中对比版本</string>
+    <string name="guide_card_8_exp">追踪随时间推移所做的修改。Diff 工作室允许您将旧草稿与当前活跃文件进行并排对比。</string>
+    <string name="guide_card_8_step_1">在项目详情中导航到任何文档版本历史卡片。</string>
+    <string name="guide_card_8_step_2">在旧草稿上点击“对比”或“Diff”。</string>
+    <string name="guide_card_8_step_3">查看清晰高亮标出的精确行级添加和删除内容。</string>
+
+    <string name="guide_card_9_title">编译发布包</string>
+    <string name="guide_card_9_exp">将您的 Markdown 规格书、脚本和日志打包成一个完整的、随时可发布的统一工作区捆绑包。</string>
+    <string name="guide_card_9_step_1">转到“发布工作室”标签页。</string>
+    <string name="guide_card_9_step_2">检查“发布就绪状态”清单，确保关键文档已被标记为“最终版”。</string>
+    <string name="guide_card_9_step_3">点击“构建发布包”以将所有文件编译到结构化的项目发布包中。</string>
+
+    <string name="guide_card_10_title">导出 ZIP 压缩包</string>
+    <string name="guide_card_10_exp">使用原生的 Android 共享路径安全地分发您的文档发布文件。</string>
+    <string name="guide_card_10_step_1">在已编译的发布包上点击“导出 ZIP”。</string>
+    <string name="guide_card_10_step_2">发布包将在安全的私有应用程序缓存目录中准备好。</string>
+    <string name="guide_card_10_step_3">应用会生成临时 FileProvider 内容 URI，以便安全地共享至外部应用。</string>
+
+    <string name="guide_card_11_title">备份与恢复工作区</string>
+    <string name="guide_card_11_exp">通过导出原始的数据移植备份，确保您整个数据库的安全。</string>
+    <string name="guide_card_11_step_1">导航到 设置 > 数据移植与备份。</string>
+    <string name="guide_card_11_step_2">选择“导出明文备份”以在本地保存 JSON 文件。</string>
+    <string name="guide_card_11_step_3">如需恢复，点击“恢复备份”并选择您之前保存的 JSON 文件。</string>
+
+    <string name="guide_card_12_title">创建加密备份</string>
+    <string name="guide_card_12_exp">使用基于密码的认证加密（AES-GCM 和 PBKDF2 密码学算法）加密工作区记录，以帮助保护您的备份内容。</string>
+    <string name="guide_card_12_step_1">在“设置”中选择“导出加密备份”。</string>
+    <string name="guide_card_12_step_2">输入自定义的备份密码（最少 12 个字符，且妥善并分开保存密码和备份文件）。</string>
+    <string name="guide_card_12_step_3">应用将使用 250,000 次 PBKDF2 迭代推导出一个 256 位密钥，以加密锁定您的备份数据。</string>
+    
+    <!-- Accessibility Labels -->
+    <string name="show_password">显示密码</string>
+    <string name="hide_password">隐藏密码</string>
+    <string name="expand_section">展开部分</string>
+    <string name="collapse_section">折叠部分</string>
+
+    <!-- 动态反馈 -->
+    <string name="toast_copied_markdown">已复制为 Markdown！</string>
+    <string name="toast_saved_history">已保存到本地历史记录！</string>
+    <string name="toast_exported">已导出：%1$s</string>
+    <string name="toast_export_failed">导出失败</string>
+    <string name="toast_share_error_compiling">编译共享文件时出错：%1$s</string>
+    <string name="toast_share_error_exporting">导出文件时出错：%1$s</string>
+    <string name="toast_share_unable_launch">无法启动共享界面。</string>
+    <string name="snackbar_demo_loaded">演示项目加载成功！</string>
+    <string name="snackbar_deleted">项目 \'%1$s\' 已成功删除。</string>
+    <string name="snackbar_sharing_zip">正在共享发布的压缩包...</string>
+    <string name="snackbar_showcase_mode">演示模式 %1$s</string>
+    <string name="snackbar_demo_walkthrough">演示向导模式 %1$s</string>
+    <string name="snackbar_db_cleared">所有本地数据库项已清除。</string>
+    <string name="snackbar_validation_failed">验证失败：%1$s</string>
+    <string name="snackbar_backup_exported">备份已成功编译并导出！</string>
+    <string name="snackbar_backup_export_failed">无法导出工作区备份。</string>
+    <string name="snackbar_password_length">密码长度必须至少为 12 个字符。</string>
+    <string name="snackbar_passwords_dont_match">密码不匹配。</string>
+    <string name="snackbar_encrypted_backup_exported">加密备份导出成功！</string>
+    <string name="snackbar_encrypted_export_failed">导出加密备份失败。</string>
+    <string name="snackbar_decryption_failed">解密/验证失败：%1$s</string>
+    <string name="snackbar_restored">工作区已成功恢复！</string>
+    <string name="snackbar_restore_failed">恢复操作失败。</string>
+    <string name="snackbar_release_saved">发行包编译并保存成功！</string>
+    <string name="snackbar_compiling_zip">正在编译 Zip 压缩包...</string>
+    <string name="snackbar_generated_changelog">已生成离线变更日志！</string>
+    <string name="snackbar_sharing_project_pack">正在共享项目包...</string>
+    <string name="snackbar_status_set">状态已设为 %1$s</string>
+    <string name="snackbar_saved_changes">已保存对文档的更改！</string>
+    <string name="snackbar_deleted_draft">已删除文档草稿</string>
+    <string name="enabled">已启用</string>
+    <string name="disabled">已禁用</string>
+
+    <!-- Gemini Connection & Privacy Wording (Accurate) -->
+    <string name="gemini_connection_desc">Gemini API 密钥已从源码控制中排除，并在编译期间通过 BuildConfig 注入。嵌入在分发的 Android 应用中的 API 密钥无法保证绝对不被泄露。</string>
+    <string name="gemini_privacy_desc">ProjectForge AI 是离线优先的。当明确启用 Gemini 模式时，生成请求中包含的项目字段将传输到配置的 Gemini 服务。</string>
+
+    <!-- Gemini Disclosure Dialog -->
+    <string name="gemini_disclosure_title">Gemini API 隐私披露说明</string>
+    <string name="gemini_disclosure_message">ProjectForge AI 是离线优先的。当明确启用 Gemini 模式时，生成请求中包含的项目字段将传输到配置的 Gemini 服务。\n\n可能会传输以下当前项目字段和生成参数：\n• 项目名称\n• 项目描述\n• 解决的问题（问题陈述）\n• 核心功能\n• 技术栈\n• 架构说明\n• 开发挑战\n• 解决方案与修复\n• 测试说明\n• 投资组合说明\n• 项目版本\n• 项目状态\n• 所请求的文档类型\n• 所选的文档小节\n• 模板样式\n• 写作语气\n• 输出语言\n\n请注意：\n- 绝不会发送备份密码、加密元数据或不相关的项目。\n- 绝不会上传本地数据库文件。\n- Gemini API 密钥不会在提示词主体中发送。\n\n您可以拒绝并继续仅使用安全的离线本地生成。</string>
+    <string name="gemini_disclosure_accept">接受</string>
+    <string name="gemini_disclosure_cancel">拒绝并离线使用</string>
+    <string name="gemini_disclosure_review">查看同意声明</string>
+    <string name="gemini_disclosure_reset">重置同意声明</string>
+    <string name="gemini_disclosure_status_accepted">已同意声明 (v%1$d)</string>
+    <string name="gemini_disclosure_status_not_accepted">未同意/已拒绝声明</string>
+    <string name="gemini_disclosure_reset_success">Gemini 同意声明已成功重置。</string>
+
+    <!-- Backup Validation Errors -->
+    <string name="err_missing_iteration_count">备份元数据中缺少 PBKDF2 迭代次数。</string>
+    <string name="err_iteration_out_of_range">PBKDF2 迭代次数超出允许的范围。</string>
+    <string name="err_unsupported_algorithm">不支持的加密算法或方案冲突。</string>
+    <string name="err_unsupported_kdf">不支持的密钥派生算法。</string>
+    <string name="err_invalid_key_length">加密密钥长度无效。</string>
+    <string name="err_invalid_tag_length">GCM 认证标记长度无效。</string>
+    <string name="err_invalid_salt_encoding">salt 盐编码格式无效。</string>
+    <string name="err_invalid_salt_length">salt 盐长度无效。</string>
+    <string name="err_invalid_iv_encoding">IV 初始化向量编码格式无效。</string>
+    <string name="err_invalid_iv_length">IV 初始化向量长度无效。</string>
+    <string name="err_invalid_ciphertext_encoding">密文编码损坏。</string>
+    <string name="err_wrong_password">密码不正确或解密校验失败。</string>
+    <string name="err_unsupported_backup_version">不支持的备份配置方案版本。</string>
+    <string name="err_duplicate_project_id">备份数据中存在重复的项目 ID。</string>
+    <string name="err_invalid_reference">备份数据中存在无效的外键依赖关联。</string>
+    <string name="err_integrity_check_failed">加密校验完整性验证失败。</string>
+    <string name="err_corrupted_json">解析备份元数据 JSON 格式失败。</string>
+    <string name="err_empty_payload">备份文件为空或无效。</string>
+    <string name="err_profile_version_mismatch">加密版本配置方案不匹配。</string>
+    <string name="err_unsupported_encryption_profile">不支持的加密版本配置方案。</string>
+
+    <!-- Generation Errors -->
+    <string name="err_gen_consent_required">需要接受用户同意书才能使用 Gemini 远程生成。</string>
+    <string name="err_gen_api_key_missing">Gemini API 密钥缺失，请在设置中配置。</string>
+    <string name="err_gen_empty_remote_response">收到来自 Gemini 服务的空回复。</string>
+    <string name="err_gen_network_failure">网络连接失败，请检查您的网络设置。</string>
+    <string name="err_gen_remote_service_failure">Gemini 远程服务故障。</string>
+
+    <!-- Export and Share Toasts -->
+    <string name="toast_err_sharing_file">编译共享文件时出错：%1$s</string>
+    <string name="toast_err_exporting_file">导出文件时出错：%1$s</string>
+    <string name="toast_err_share_interface">无法启动分享界面。</string>
+
+    <!-- Add/Edit Project Screen Strings -->
+    <string name="add_project_title_new">锻造新项目</string>
+    <string name="add_project_title_edit">编辑项目详情</string>
+    <string name="add_project_header_general">1. 项目通用详情</string>
+    <string name="add_project_name_label">项目名称 *</string>
+    <string name="add_project_name_placeholder">例如 ProjectForge AI</string>
+    <string name="add_project_name_error">项目名称是必填项</string>
+    <string name="add_project_desc_label">简短描述 *</string>
+    <string name="add_project_desc_placeholder">简要说明此项目的功能...</string>
+    <string name="add_project_desc_error">简短描述是必填项</string>
+    <string name="add_project_version_label">发布版本</string>
+    <string name="add_project_version_placeholder">例如 1.0.0</string>
+    <string name="add_project_status_header">项目状态 *</string>
+    <string name="status_draft">草稿</string>
+    <string name="status_in_progress">进行中</string>
+    <string name="status_completed">已完成</string>
+    <string name="status_showcase_ready">演示就绪</string>
+    <string name="add_project_header_technical">2. 技术规范</string>
+    <string name="add_project_tech_stack_label">技术栈（逗号分隔）</string>
+    <string name="add_project_tech_stack_placeholder">例如 Kotlin, Jetpack Compose, Room DB, Retrofit</string>
+    <string name="add_project_tech_stack_supporting">使用英文逗号分隔技术节点</string>
+    <string name="add_project_problem_label">解决的问题</string>
+    <string name="add_project_problem_placeholder">该项目解决了什么工程或业务问题？</string>
+    <string name="add_project_features_label">主要功能（逗号分隔）</string>
+    <string name="add_project_features_placeholder">例如 离线支持, Room持久化, 动态主题</string>
+    <string name="add_project_header_showcase">3. 投资组合演示详情</string>
+    <string name="add_project_challenges_label">开发挑战</string>
+    <string name="add_project_challenges_placeholder">您遇到了哪些障碍或难以解决的 Bug？</string>
+    <string name="add_project_fixes_label">修复与工程解决方案</string>
+    <string name="add_project_fixes_placeholder">您是如何解决这些障碍的？</string>
+    <string name="add_project_test_notes_label">测试结果与 QA 说明</string>
+    <string name="add_project_test_notes_placeholder">例如 本地测试通过, 单元测试通过, UI 表现流畅</string>
+    <string name="add_project_portfolio_notes_label">通用投资组合说明</string>
+    <string name="add_project_portfolio_notes_placeholder">例如 专为 Google Play 展示而构建, 突出系统架构</string>
+    <string name="add_project_save_button">锻造并保存项目</string>
+    
+    <!-- UI Buttons & Labels -->
+    <string name="btn_close">关闭</string>
+    <string name="btn_delete">删除</string>
+    <string name="btn_cancel">取消</string>
+    <string name="btn_confirm_replace">确认并替换</string>
+    <string name="btn_diff_studio">对比工坊</string>
+    <string name="btn_generate_changelog">生成更新日志</string>
+    <string name="label_generate_with_ai">生成与 AI</string>
+    <string name="label_export_pack">导出发行包</string>
+    <string name="label_share_pack">分享发行包</string>
+    <string name="label_raw_markdown">原始 Markdown</string>
+    <string name="label_preview">预览</string>
+    <string name="label_baseline">基线 (旧版本草稿):</string>
+    <string name="label_comparison">对比 (新版本草稿):</string>
+    <string name="tbl_metrics">指标</string>
+    <string name="tbl_baseline">基线</string>
+    <string name="tbl_comparison">对比</string>
+    <string name="tbl_word_count">字数</string>
+    <string name="desc_back">返回</string>
+    <string name="desc_save_project">保存项目</string>
+
+    <!-- New Localizations -->
+    <string name="title_showcase_case_study">项目案例展示</string>
+    <string name="badge_detail_walkthrough_active">💡 演示向导模式已激活</string>
+    <string name="badge_detail_walkthrough_desc">展开或折叠各个部分以查看就绪度指标、分析健康状况洞察，或起草新的作品集资源。</string>
+    <string name="title_forge_portfolio_assets">打造作品集资产</string>
+    <string name="title_release_pack_studio">📦 发行包工作室</string>
+    <string name="label_publish_status">发布状态</string>
+    <string name="title_release_readiness_checklist">发布就绪清单</string>
+    <string name="title_final_documentation_set">🎯 最终文档集</string>
+    <string name="title_document_version_timeline">📜 文档版本时间线</string>
+    <string name="title_portfolio_export_center">📦 作品集导出中心</string>
+    <string name="title_project_activity_log">🕒 项目活动日志</string>
+    <string name="title_diff_studio_version_review">⚖️ Diff Studio 与版本对比</string>
+    <string name="label_revision_highlights">🔧 修订重点</string>
+    <string name="empty_no_final_documents">暂无最终文档。请将草稿标记为‘最终版’以构建您的发布集。</string>
+    <string name="empty_no_matching_versions">未找到匹配的版本。</string>
+    <string name="empty_no_activities">暂无活动记录。完成一些操作以生成日志。</string>
+    <string name="desc_back_action">返回</string>
+    <string name="desc_edit_project">编辑项目</string>
+    <string name="desc_copy_content">复制内容</string>
+    <string name="desc_export_markdown_file">导出为 Markdown 文件</string>
+    <string name="desc_share_content">分享内容</string>
+    <string name="desc_help">帮助</string>
+
+    <!-- Additional additions for general hardening -->
+    <string name="label_project_overview">ℹ️ 项目概述</string>
+    <string name="label_version_format">版本 %1$s</string>
+    <string name="label_core_tech_stack">核心技术栈</string>
+    <string name="label_problem_mission">🎯 解决问题与使命</string>
+    <string name="label_key_features">✨ 项目核心功能</string>
+    <string name="label_engineering_challenge">🧠 技术挑战与解决方案</string>
+    <string name="label_dev_obstacle">开发障碍：</string>
+    <string name="label_resolution_fix">工程解决方案 / 修复：</string>
+    <string name="label_testing_qa">🔬 测试与质量保障</string>
+    <string name="label_portfolio_learnings">📋 作品集与架构心得</string>
+    <string name="label_portfolio_readiness">📈 作品集就绪度</string>
+    <string name="label_analytics_insights">📊 分析与洞察</string>
+    <string name="help_title_health_insights">项目健康度与洞察帮助</string>
+    <string name="help_section_what_does_it_do">其作用：</string>
+    <string name="help_desc_what_does_it_do">该指标评估您作品集项目的完整度。它为您的技术栈定义、是否存在最终文档草稿以及对招聘人员的整体就绪度进行评分。</string>
+    <string name="help_section_when_to_use">何时使用：</string>
+    <string name="help_desc_when_to_use">在构建项目时监控此分数，以确保您在所有作品集作品中保持高水平的专业标准。</string>
+    <string name="help_section_next_action">下一步行动：</string>
+    <string name="help_desc_next_action">展开此卡片以查看个性化洞察，并完成所有推荐的行动以提高您的分数。</string>
+    <string name="label_actionable_insights">行动指南洞察</string>
+
+    <!-- Activity Log Actions & Messages -->
+    <string name="activity_action_project_created">已创建项目</string>
+    <string name="activity_msg_project_created">项目成功创建。</string>
+    <string name="activity_msg_project_created_param">项目‘%1$s’成功创建。</string>
+    <string name="activity_action_project_edited">已编辑项目</string>
+    <string name="activity_msg_project_edited">项目详情已更新。</string>
+    <string name="activity_msg_project_edited_param">项目‘%1$s’详情已更新。</string>
+    <string name="activity_action_publish_status_changed">发布状态已更改</string>
+    <string name="activity_msg_publish_status_changed">发布状态已更改为‘%1$s’。</string>
+    <string name="activity_action_content_generated">内容已生成</string>
+    <string name="activity_msg_gen_success">成功生成 %1$s 内容。</string>
+    <string name="activity_msg_gen_offline">使用离线模板成功生成 %1$s。</string>
+    <string name="activity_msg_gen_fallback_consent">由于未同意隐私协议，生成 %1$s 的离线退避。</string>
+    <string name="activity_msg_gen_fallback_api_key">由于缺少 API 密钥，生成 %1$s 的离线退避。</string>
+    <string name="activity_msg_gen_fallback_network">由于网络连接失败，生成 %1$s 的离线退避。</string>
+    <string name="activity_msg_gen_fallback_remote">由于远程服务故障，生成 %1$s 的离线退避。</string>
+    <string name="activity_msg_gen_fallback">生成 %1$s 的离线退避。</string>
+    <string name="activity_action_content_saved">内容已保存</string>
+    <string name="activity_msg_content_saved">文档已保存。</string>
+    <string name="activity_msg_content_saved_param">文档‘%1$s’已保存。</string>
+    <string name="activity_action_content_marked_final">内容已标记为最终版</string>
+    <string name="activity_msg_content_final">文档已成功标记为‘最终版’。</string>
+    <string name="activity_msg_content_final_param">文档‘%1$s’已标记为‘最终版’。</string>
+    <string name="activity_action_content_archived">内容已归档</string>
+    <string name="activity_msg_content_archived">文档已移至归档。</string>
+    <string name="activity_msg_content_archived_param">文档‘%1$s’已移至归档。</string>
+    <string name="activity_action_changelog_generated">变更日志已生成</string>
+    <string name="activity_msg_changelog">成功生成并保存本地变更日志。</string>
+    <string name="activity_msg_changelog_param">生成并保存本地变更日志：‘%1$s’。</string>
+    <string name="activity_action_release_pack_built">发行包已构建</string>
+    <string name="activity_msg_release_pack_built">已成功编译统一的发行包 v%1$s。</string>
+    <string name="activity_action_zip_exported">ZIP 压缩包已导出</string>
+    <string name="activity_msg_zip_exported">已导出并分享版本 v%1$s 的 ZIP 归档发行包。</string>
+
+    <!-- Content Types -->
+    <string name="content_type_readme">GitHub README</string>
+    <string name="content_type_portfolio_summary">投资组合概要</string>
+    <string name="content_type_release_notes">发行说明</string>
+    <string name="content_type_app_store_desc">应用商店描述</string>
+    <string name="content_type_social_caption">社交媒体说明</string>
+    <string name="content_type_demo_script">演示视频脚本</string>
+    <string name="content_type_release_pack">发行包</string>
+    <string name="content_type_generic">作品集规范</string>
+    
+    <!-- User Guide Screen additions -->
+    <string name="guide_practical_steps">实用步骤：</string>
+</resources>

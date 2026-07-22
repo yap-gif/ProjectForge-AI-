@@ -1,0 +1,548 @@
+<resources>
+    <string name="app_name">ProjectForge AI</string>
+    
+    <!-- Bottom Navigation -->
+    <string name="nav_dashboard">Papan Pemuka</string>
+    <string name="nav_workspace">Ruang Kerja</string>
+    <string name="nav_release_studio">Studio Pelancaran</string>
+    <string name="nav_settings">Tetapan</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_title">Selamat Datang ke ProjectForge AI</string>
+    <string name="onboarding_desc">Kompiler dokumentasi portfolio peranti utama dan pengurus pelancaran luar talian peribadi anda yang selamat.</string>
+    <string name="onboarding_get_started">Mula Sekarang</string>
+
+    <!-- Dashboard -->
+    <string name="dashboard_title">Analitis Portfolio</string>
+    <string name="dashboard_readiness">Tahap Ketersediaan</string>
+    <string name="dashboard_suggestions">Cadangan Strategik</string>
+    <string name="dashboard_health">Skor Kesihatan Projek</string>
+    <string name="dashboard_total_projects">Jumlah Projek</string>
+    <string name="dashboard_draft_specs">Spesifikasi Draf</string>
+    <string name="dashboard_final_specs">Spesifikasi Akhir</string>
+    <string name="dashboard_load_demo">Muat Projek Demo</string>
+    <string name="dashboard_demo_loaded">Projek Demo Berjaya Dimuatkan</string>
+
+    <!-- Workspace -->
+    <string name="workspace_create_project">Cipta Projek</string>
+    <string name="workspace_edit_project">Edit Projek</string>
+    <string name="workspace_delete_project">Padam Projek</string>
+    <string name="workspace_search">Cari Projek</string>
+    <string name="workspace_all_projects">Semua Projek</string>
+    <string name="workspace_tap_view">Ketik untuk melihat dan mengurus ruang kerja</string>
+    <string name="workspace_no_projects">Tiada projek portfolio ditemui. Cipta satu untuk bermula!</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Tetapan Ruang Kerja</string>
+    <string name="settings_app_language">Bahasa Aplikasi</string>
+    <string name="settings_content_language">Bahasa Kandungan Dijana</string>
+    <string name="settings_showcase_mode">Mod Showcase</string>
+    <string name="settings_demo_walkthrough">Mod Panduan Demo</string>
+    <string name="settings_backup_health">Kesihatan &amp; Keselamatan Sandaran</string>
+    
+    <!-- Backup and Security (Precise wording) -->
+    <string name="backup_export_encrypted">Eksport Sandaran Terenkripsi Berasaskan Kata Laluan</string>
+    <string name="backup_import_encrypted">Import Sandaran Terenkripsi Berasaskan Kata Laluan</string>
+    <string name="backup_export_plain">Eksport Sandaran JSON Biasa</string>
+    <string name="backup_import_plain">Import Sandaran JSON Biasa</string>
+    <string name="backup_dry_run">Ujian Pengesahan Pemulihan</string>
+    <string name="security_description">Dilindungi menggunakan penyulitan disahkan AES-GCM dan terbitan kunci PBKDF2-HMAC-SHA256. Integriti disahkan dengan pengesahan SHA-256.</string>
+    <string name="backup_status_safe">Selamat &amp; Disahkan</string>
+    <string name="backup_status_none">Tiada Sandaran Ditemui</string>
+    
+    <!-- Generate Content screen -->
+    <string name="generate_title">Janakan Spesifikasi Portfolio</string>
+    <string name="generate_choose_template">Pilih Templat</string>
+    <string name="generate_tone_selection">Pilihan Nada</string>
+    <string name="generate_output_language">Bahasa Output</string>
+    <string name="generate_section_toggles">Suis Seksyen</string>
+    <string name="generate_markdown_preview">Pratonton Markdown</string>
+    <string name="generate_prompt_preview">Pratonton Prompt</string>
+    <string name="generate_button">Janakan Kandungan</string>
+    
+    <!-- Quality & Diff Studio -->
+    <string name="quality_score">Skor Kualiti Dokumentasi</string>
+    <string name="diff_studio_title">⚖️ Diff Studio &amp; Semakan Versi</string>
+    <string name="diff_interactive">Perbezaan Baris Interaktif</string>
+    <string name="diff_older">Draf Lama</string>
+    <string name="diff_newer">Draf Baru</string>
+    <string name="diff_help_title">Bantuan Diff Studio</string>
+    <string name="diff_help_text">Pilih draf lama di sebelah kiri dan draf baru di sebelah kanan, kemudian tatal ke bawah untuk memeriksa penambahan dan pemadaman berwarna interaktif.</string>
+    <string name="got_it">Faham</string>
+
+    <!-- Release Pack Studio -->
+    <string name="release_pack_studio">Studio Pek Pelancaran</string>
+    <string name="release_central_releases">Pelancaran Ditranspilasi Pusat</string>
+    <string name="release_compile_new">Kompil Pek Pelancaran Baru (ZIP)</string>
+    <string name="release_social_post">Penjana Hantaran Sosial</string>
+    <string name="release_changelog">Penjana Log Perubahan</string>
+    <string name="release_export_zip">Eksport Berkas ZIP</string>
+    
+    <!-- User Guide Hub -->
+    <string name="user_guide_hub_title">Hub Panduan Pengguna</string>
+    <string name="guide_getting_started_title">Panduan Permulaan ProjectForge AI</string>
+    <string name="guide_getting_started_desc">Pelajari asas pengurusan projek luar talian dan pembinaan showcase.</string>
+    <string name="guide_generate_doc_title">Janakan Dokumentasi</string>
+    <string name="guide_generate_doc_desc">Gunakan templat AI dan seksyen tersuai untuk mendraf dokumentasi portfolio.</string>
+    <string name="guide_edit_markdown_title">Edit &amp; Pratonton Markdown</string>
+    <string name="guide_edit_markdown_desc">Tulis dokumentasi bersih dengan paparan masa nyata dan penilaian kualiti.</string>
+    <string name="guide_release_pack_title">Studio Pek Pelancaran</string>
+    <string name="guide_release_pack_desc">Kompil teks mentah dan metadata showcase ke dalam arkib ZIP yang selamat untuk dimuat turun.</string>
+    <string name="guide_backup_restore_title">Operasi Sandaran &amp; Pemulihan</string>
+    <string name="guide_backup_restore_desc">Lakukan eksport sandaran biasa atau terenkripsi untuk melindungi integriti pangkalan data.</string>
+    <string name="guide_secure_backup_title">Panduan Sandaran Terenkripsi Selamat</string>
+    <string name="guide_secure_backup_desc">Pelajari bagaimana AES-GCM dan PBKDF2 melindungi sandaran data luar talian anda.</string>
+
+    <!-- Interactive User Guide Hub Additions -->
+    <string name="guide_hub_welcome_title">Selamat datang ke Ruang Kerja ProjectForge anda</string>
+    <string name="guide_hub_welcome_desc">Jejak kemajuan pembangunan portfolio anda dan kuasai setiap ciri dengan panduan interaktif kami.</string>
+    <string name="guide_hub_title_text">Panduan Pengguna &amp; Aliran Kerja Terbimbing</string>
+    <string name="guide_hub_checklist_title">Senarai Semak Portfolio Terbimbing</string>
+    <string name="guide_hub_checklist_desc">Senarai semak ini dikemas kini secara automatik apabila anda menyelesaikan tugas dalam ruang kerja anda.</string>
+    <string name="guide_hub_feature_guides_title">Panduan Dokumentasi Ciri</string>
+    <string name="guide_hub_replay_tutorial_title">Main Semula Tutorial Pengenalan</string>
+    <string name="guide_hub_replay_tutorial_desc">Lancar tindanan tutorial selamat datang interaktif untuk menyemak saluran paip ruang kerja teras.</string>
+
+    <string name="guide_checklist_create_project">Cipta kad projek</string>
+    <string name="guide_checklist_add_details">Tambah butiran projek yang kaya</string>
+    <string name="guide_checklist_generate_readme">Jana README utama</string>
+    <string name="guide_checklist_edit_markdown">Edit dan pratonton Markdown anda</string>
+    <string name="guide_checklist_mark_final">Tandakan versi dokumen sebagai \'Muktamad\'</string>
+    <string name="guide_checklist_generate_changelog">Jana sejarah log perubahan</string>
+    <string name="guide_checklist_build_release">Kompilasi dokumen ke dalam Pek Pelepasan</string>
+    <string name="guide_checklist_export_zip">Eksport pelepasan sebagai muatan ZIP</string>
+    <string name="guide_checklist_encrypted_backup">Selamatkan ruang kerja anda dengan Sandaran Terenkripsi</string>
+
+    <!-- Guide Cards (12 items) -->
+    <string name="guide_card_1_title">Penerangan Ringkas</string>
+    <string name="guide_card_1_exp">ProjectForge AI direka untuk membantu jurutera perisian mendokumenkan dan membungkus projek mereka menjadi aset pameran profesional sedia ada.</string>
+    <string name="guide_card_1_step_1">Biasakan diri anda dengan tab navigasi di bahagian bawah.</string>
+    <string name="guide_card_1_step_2">Pastikan ruang kerja anda mempunyai beberapa data demo atau mula dari awal.</string>
+    <string name="guide_card_1_step_3">Konfigurasikan kunci Gemini API anda dalam Tetapan jika anda mahukan draf AI langsung.</string>
+
+    <string name="guide_card_2_title">Cipta Projek Pertama Anda</string>
+    <string name="guide_card_2_exp">Cipta entiti terperinci yang mewakili projek kejuruteraan anda. Ini memperincikan set teknologi, seni bina, cabaran, dan strategi ujian anda.</string>
+    <string name="guide_card_2_step_1">Navigasi ke tab Ruang Kerja dan ketik butang terapung \'+\'.</string>
+    <string name="guide_card_2_step_2">Isi butiran kritikal: Nama, Masalah, Ciri-ciri, Cabaran, dan Pembaikan.</string>
+    <string name="guide_card_2_step_3">Ketik simpan untuk menjana kad projek portfolio pertama anda.</string>
+
+    <string name="guide_card_3_title">Jana Dokumentasi</string>
+    <string name="guide_card_3_exp">Jana aset pembangun yang kaya menggunakan Gemini API atau templat konteks luar talian kesetiaan tinggi.</string>
+    <string name="guide_card_3_step_1">Ketik pada projek anda di Ruang Kerja untuk membuka butiran.</string>
+    <string name="guide_card_3_step_2">Ketik \'Jana Kandungan\' dan pilih jenis dokumen anda (README, Catatan Sosial, Skrip Video).</string>
+    <string name="guide_card_3_step_3">Pilih nada penulisan dan konfigurasi bahagian sebelum menjana.</string>
+
+    <string name="guide_card_4_title">Gunakan Studio Templat</string>
+    <string name="guide_card_4_exp">Studio Templat membolehkan anda memilih struktur profesional pra-reka bentuk untuk seni bina dan dokumen sistem anda.</string>
+    <string name="guide_card_4_step_1">Di Skrin Jana, semak imbas templat sedia ada.</string>
+    <string name="guide_card_4_step_2">Pilih \'Technical Deep Dive\', \'System Overview\', atau \'Standard Portfolio\'.</string>
+    <string name="guide_card_4_step_3">Templat mengisi butiran secara dinamik untuk menghasilkan hasil tersuai.</string>
+
+    <string name="guide_card_5_title">Edit dan Pratonton Markdown</string>
+    <string name="guide_card_5_exp">Baca dan perkemaskan struktur dokumen anda bersebelahan menggunakan editor berkebolehan Markdown yang bersih dan kaya.</string>
+    <string name="guide_card_5_step_1">Buka mana-mana draf dokumen yang dijana dalam skrin perincian.</string>
+    <string name="guide_card_5_step_2">Gunakan editor untuk memperkemaskan tajuk, senarai, atau keratan kod secara manual.</string>
+    <string name="guide_card_5_step_3">Tukar tab untuk melihat gaya Markdown yang direndah dalam masa nyata.</string>
+
+    <string name="guide_card_6_title">Semak Kualiti Dokumentasi</string>
+    <string name="guide_card_6_exp">Semak penulisan anda untuk struktur, nada, kebolehbacaan, dan kesempurnaan menggunakan penganalisis kualiti tempatan.</string>
+    <string name="guide_card_6_step_1">Di dalam pratonton draf, periksa lencana skor Kualiti.</string>
+    <string name="guide_card_6_step_2">Lihat cadangan automatik yang menunjukkan jurang atau isu.</string>
+    <string name="guide_card_6_step_3">Tingkatkan ketumpatan kandungan untuk meningkatkan keseluruhan Skor Kesihatan Projek.</string>
+
+    <string name="guide_card_7_title">Tanda Dokumen Muktamad</string>
+    <string name="guide_card_7_exp">Kunci draf anda dengan menandakannya sebagai \'Muktamad\' untuk membina garis asas bahan pameran anda.</string>
+    <string name="guide_card_7_step_1">Semak draf dokumen anda secara menyeluruh.</string>
+    <string name="guide_card_7_step_2">Ketik \'Tanda as Muktamad\' untuk membekukan perubahan dan merekodkan cap masa versi.</string>
+    <string name="guide_card_7_step_3">Dokumen muktamad disegerakkan secara automatik dengan penyusun Pek Pelepasan.</string>
+
+    <string name="guide_card_8_title">Bandingkan Versi di Diff Studio</string>
+    <string name="guide_card_8_exp">Jejak pengubahsuaian dari semasa ke semasa. Diff Studio membolehkan anda membandingkan draf lama bersebelahan dengan fail aktif anda.</string>
+    <string name="guide_card_8_step_1">Navigasi ke mana-mana kad sejarah versi dokumen dalam Butiran Projek.</string>
+    <string name="guide_card_8_step_2">Ketik \'Banding\' atau \'Diff\' pada draf lama.</string>
+    <string name="guide_card_8_step_3">Lihat penambahan dan pemadaman baris yang tepat yang disorot dengan jelas.</string>
+
+    <string name="guide_card_9_title">Bina Pek Pelepasan</string>
+    <string name="guide_card_9_exp">Bungkus spesifikasi Markdown, skrip, dan log anda ke dalam bundle ruang kerja bersatu yang lengkap dan sedia untuk diterbitkan.</string>
+    <string name="guide_card_9_step_1">Pergi ke tab Studio Pelepasan.</string>
+    <string name="guide_card_9_step_2">Semak senarai semak Kesediaan Pelepasan untuk memastikan dokumen kritikal adalah \'Muktamad\'.</string>
+    <string name="guide_card_9_step_3">Ketik \'Bina Pek Pelepasan\' untuk menyusun semua fail ke dalam pek projek berstruktur.</string>
+
+    <string name="guide_card_10_title">Eksport Bundle ZIP</string>
+    <string name="guide_card_10_exp">Edarkan fail dokumentasi pelepasan anda dengan selamat menggunakan laluan perkongsian Android asli.</string>
+    <string name="guide_card_10_step_1">Ketik \'Eksport ZIP\' pada Pek Pelepasan yang disusun.</string>
+    <string name="guide_card_10_step_2">Pek itu disediakan di dalam cache aplikasi peribadi yang selamat.</string>
+    <string name="guide_card_10_step_3">URI kandungan FileProvider efemeral dijana untuk perkongsian selamat dengan aplikasi luaran.</string>
+
+    <string name="guide_card_11_title">Sandar dan Pulihkan Ruang Kerja</string>
+    <string name="guide_card_11_exp">Pastikan keseluruhan pangkalan data anda selamat dengan mengeksport sandaran mudah alih mentah.</string>
+    <string name="guide_card_11_step_1">Navigasi ke Tetapan > Keboleh alihan Data &amp; Sandaran.</string>
+    <string name="guide_card_11_step_2">Pilih \'Eksport Sandaran Biasa\' untuk menyimpan fail JSON secara tempatan.</string>
+    <string name="guide_card_11_step_3">Untuk memulihkan, ketik \'Pulihkan Sandaran\' dan pilih fail JSON anda yang disimpan.</string>
+
+    <string name="guide_card_12_title">Cipta Sandaran Terenkripsi</string>
+    <string name="guide_card_12_exp">Menyulitkan rekod ruang kerja dengan penyulitan disahkan berasaskan kata laluan (AES-GCM dan PBKDF2) untuk membantu melindungi kandungan sandaran anda.</string>
+    <string name="guide_card_12_step_1">Dalam Tetapan, pilih \'Eksport Sandaran Terenkripsi\'.</string>
+    <string name="guide_card_12_step_2">Masukkan kata laluan sandaran tersuai (minimum 12 aksara, dan simpan kata laluan dan fail sandaran secara berasingan).</string>
+    <string name="guide_card_12_step_3">Aplikasi memperoleh kunci 256-bit menggunakan 250,000 lelaran PBKDF2 untuk mengunci muatan sandaran anda.</string>
+    
+    <!-- Accessibility Labels -->
+    <string name="show_password">Papar kata laluan</string>
+    <string name="hide_password">Sembunyi kata laluan</string>
+    <string name="expand_section">Kembangkan seksyen</string>
+    <string name="collapse_section">Runtuhkan seksyen</string>
+
+    <!-- Maklum Balas Dinamik -->
+    <string name="toast_copied_markdown">Disalin sebagai Markdown!</string>
+    <string name="toast_saved_history">Disimpan ke sejarah tempatan!</string>
+    <string name="toast_exported">Dieksport: %1$s</string>
+    <string name="toast_export_failed">Eksport gagal</string>
+    <string name="toast_share_error_compiling">Ralat menyusun fail perkongsian: %1$s</string>
+    <string name="toast_share_error_exporting">Ralat mengeksport fail: %1$s</string>
+    <string name="toast_share_unable_launch">Tidak dapat melancarkan antara muka perkongsian.</string>
+    <string name="snackbar_demo_loaded">Projek demo berjaya dimuatkan!</string>
+    <string name="snackbar_deleted">Projek \'%1$s\' berjaya dipadamkan.</string>
+    <string name="snackbar_sharing_zip">Berkongsi zip berkas pelancaran...</string>
+    <string name="snackbar_showcase_mode">Mod Showcase %1$s</string>
+    <string name="snackbar_demo_walkthrough">Mod Panduan Demo %1$s</string>
+    <string name="snackbar_db_cleared">Semua item pangkalan data tempatan dipadamkan.</string>
+    <string name="snackbar_validation_failed">Pengesahan Gagal: %1$s</string>
+    <string name="snackbar_backup_exported">Sandaran berjaya disusun dan dieksport!</string>
+    <string name="snackbar_backup_export_failed">Gagal mengeksport sandaran ruang kerja.</string>
+    <string name="snackbar_password_length">Kata laluan mestilah sekurang-kurangnya 12 aksara panjang.</string>
+    <string name="snackbar_passwords_dont_match">Kata laluan tidak sepadan.</string>
+    <string name="snackbar_encrypted_backup_exported">Sandaran terenkripsi berjaya dieksport!</string>
+    <string name="snackbar_encrypted_export_failed">Gagal mengeksport sandaran terenkripsi.</string>
+    <string name="snackbar_decryption_failed">Penyahsulitan/Pengesahan Gagal: %1$s</string>
+    <string name="snackbar_restored">Ruang kerja berjaya dipulihkan!</string>
+    <string name="snackbar_restore_failed">Operasi pemulihan gagal.</string>
+    <string name="snackbar_release_saved">Pek Pelancaran Disusun &amp; Disimpan!</string>
+    <string name="snackbar_compiling_zip">Menyusun Berkas Zip...</string>
+    <string name="snackbar_generated_changelog">Log Perubahan Luar Talian Dijana!</string>
+    <string name="snackbar_sharing_project_pack">Berkongsi Pek Projek...</string>
+    <string name="snackbar_status_set">Status ditetapkan kepada %1$s</string>
+    <string name="snackbar_saved_changes">Perubahan pada dokumen disimpan!</string>
+    <string name="snackbar_deleted_draft">Draf dokumentasi dipadamkan</string>
+    <string name="enabled">diaktifkan</string>
+    <string name="disabled">dinyahaktifkan</string>
+
+    <!-- Gemini Connection & Privacy Wording (Accurate) -->
+    <string name="gemini_connection_desc">Kunci Gemini API dikecualikan daripada kawalan sumber dan disuntik melalui BuildConfig semasa kompilasi. Kunci API yang tertanam dalam aplikasi Android yang diedarkan tidak boleh dijamin kekal rahsia.</string>
+    <string name="gemini_privacy_desc">ProjectForge AI adalah diutamakan luar talian. Apabila mod Gemini didayakan secara eksplisit, medan projek yang disertakan dalam permintaan penjanaan akan dihantar ke perkhidmatan Gemini yang dikonfigurasikan.</string>
+
+    <!-- Gemini Disclosure Dialog -->
+    <string name="gemini_disclosure_title">Pendedahan Privasi Gemini API</string>
+    <string name="gemini_disclosure_message">ProjectForge AI adalah diutamakan luar talian. Apabila mod Gemini didayakan secara eksplisit, medan projek yang disertakan dalam permintaan penjanaan akan dihantar ke perkhidmatan Gemini yang dikonfigurasikan.\n\nMedan projek aktif dan parameter penjanaan berikut mungkin akan dihantar:\n• Nama projek\n• Deskripsi projek\n• Penyelesaian masalah (pernyataan masalah)\n• Ciri-ciri utama\n• Stack teknologi\n• Nota seni bina\n• Cabaran pembangunan\n• Penyelesaian/Pembetulan\n• Nota ujian\n• Nota portfolio\n• Versi projek\n• Status projek\n• Jenis dokumen yang diminta\n• Seksyen dokumen yang dipilih\n• Gaya templat\n• Nada penulisan\n• Bahasa output\n\nSila ambil perhatian:\n- Tiada kata laluan sandaran, metadata penyulitan atau projek yang tidak berkaitan dihantar.\n- Fail pangkalan data tempatan tidak pernah dimuat naik.\n- Kunci Gemini API tidak dihantar di dalam badan prompt.\n\nAnda boleh menolak untuk terus menggunakan penjanaan luar talian yang selamat sahaja.</string>
+    <string name="gemini_disclosure_accept">Terima</string>
+    <string name="gemini_disclosure_cancel">Tolak &amp; Guna Luar Talian</string>
+    <string name="gemini_disclosure_review">Semak Persetujuan</string>
+    <string name="gemini_disclosure_reset">Set Semula Persetujuan</string>
+    <string name="gemini_disclosure_status_accepted">Persetujuan Diterima (v%1$d)</string>
+    <string name="gemini_disclosure_status_not_accepted">Persetujuan Ditangguhkan/Ditolak</string>
+    <string name="gemini_disclosure_reset_success">Persetujuan Gemini telah diset semula.</string>
+
+    <!-- Backup Validation Errors -->
+    <string name="err_missing_iteration_count">Bilangan lelaran PBKDF2 hilang dalam metadata sandaran.</string>
+    <string name="err_iteration_out_of_range">Bilangan lelaran PBKDF2 berada di luar julat yang dibenarkan.</string>
+    <string name="err_unsupported_algorithm">Algoritma penyulitan tidak disokong atau skim tidak sepadan.</string>
+    <string name="err_unsupported_kdf">Fungsi terbitan kunci tidak disokong.</string>
+    <string name="err_invalid_key_length">Panjang kunci penyulitan tidak sah.</string>
+    <string name="err_invalid_tag_length">Panjang tag penyulitan disahkan tidak sah.</string>
+    <string name="err_invalid_salt_encoding">Format salt kriptografi tidak sah.</string>
+    <string name="err_invalid_salt_length">Panjang salt kriptografi tidak sah.</string>
+    <string name="err_invalid_iv_encoding">Format vektor permulaan tidak sah.</string>
+    <string name="err_invalid_iv_length">Panjang vektor permulaan tidak sah.</string>
+    <string name="err_invalid_ciphertext_encoding">Pengekodan teks sifer rosak.</string>
+    <string name="err_wrong_password">Kata laluan salah atau tidak sepadan dengan muatan pengesahan.</string>
+    <string name="err_unsupported_backup_version">Versi profil sandaran tidak disokong.</string>
+    <string name="err_duplicate_project_id">Entiti projek pendua dikesan dalam sandaran.</string>
+    <string name="err_invalid_reference">Rujukan skema hubungan tidak sah dalam set data sandaran.</string>
+    <string name="err_integrity_check_failed">Pengesahan integriti kriptografi gagal.</string>
+    <string name="err_corrupted_json">Gagal menghuraikan JSON metadata sandaran.</string>
+    <string name="err_empty_payload">Muatan sandaran kosong atau tidak sah.</string>
+    <string name="err_profile_version_mismatch">Ketidakpadanan versi profil penyulitan.</string>
+    <string name="err_unsupported_encryption_profile">Profil penyulitan tidak disokong.</string>
+
+    <!-- Generation Errors -->
+    <string name="err_gen_consent_required">Persetujuan diperlukan untuk menggunakan penjanaan jauh Gemini.</string>
+    <string name="err_gen_api_key_missing">Kunci API Gemini hilang. Sila konfigurasikan dalam Tetapan.</string>
+    <string name="err_gen_empty_remote_response">Respons kosong diterima daripada perkhidmatan Gemini.</string>
+    <string name="err_gen_network_failure">Kegagalan sambungan rangkaian. Sila periksa tetapan internet anda.</string>
+    <string name="err_gen_remote_service_failure">Kegagalan perkhidmatan jauh Gemini.</string>
+
+    <!-- Export and Share Toasts -->
+    <string name="toast_err_sharing_file">Ralat ketika mengkompil fail perkongsian: %1$s</string>
+    <string name="toast_err_exporting_file">Ralat ketika mengeksport fail: %1$s</string>
+    <string name="toast_err_share_interface">Gagal melancarkan antara muka perkongsian.</string>
+
+    <!-- Add/Edit Project Screen Strings -->
+    <string name="add_project_title_new">Tempa Projek Baru</string>
+    <string name="add_project_title_edit">Edit Butiran Projek</string>
+    <string name="add_project_header_general">1. Butiran Am Projek</string>
+    <string name="add_project_name_label">Nama Projek *</string>
+    <string name="add_project_name_placeholder">cth. ProjectForge AI</string>
+    <string name="add_project_name_error">Nama projek diperlukan</string>
+    <string name="add_project_desc_label">Penerangan Ringkas *</string>
+    <string name="add_project_desc_placeholder">Terangkan secara ringkas apa yang dilakukan oleh projek ini...</string>
+    <string name="add_project_desc_error">Penerangan ringkas diperlukan</string>
+    <string name="add_project_version_label">Versi Pelancaran</string>
+    <string name="add_project_version_placeholder">cth. 1.0.0</string>
+    <string name="add_project_status_header">Status Projek *</string>
+    <string name="status_draft">Draf</string>
+    <string name="status_in_progress">Dalam Proses</string>
+    <string name="status_completed">Selesai</string>
+    <string name="status_showcase_ready">Sedia Dipamerkan</string>
+    <string name="status_docs_ready">Sedia Dokumen</string>
+    <string name="status_release_pack_ready">Sedia Pakej Keluaran</string>
+    <string name="status_published">Diterbitkan</string>
+    <string name="add_project_header_technical">2. Spesifikasi Teknikal</string>
+    <string name="add_project_tech_stack_label">Set Teknologi (dipisahkan dengan koma)</string>
+    <string name="add_project_tech_stack_placeholder">cth. Kotlin, Jetpack Compose, Room DB, Retrofit</string>
+    <string name="add_project_tech_stack_supporting">Asingkan nod teknologi dengan koma</string>
+    <string name="add_project_problem_label">Masalah Selesai</string>
+    <string name="add_project_problem_placeholder">Apakah masalah kejuruteraan atau perniagaan yang diselesaikan oleh ini?</string>
+    <string name="add_project_features_label">Ciri-ciri Utama (dipisahkan dengan koma)</string>
+    <string name="add_project_features_placeholder">cth. Sokongan luar talian, kelangsungan Room, tema dinamik</string>
+    <string name="add_project_header_showcase">3. Butiran Pameran Portfolio</string>
+    <string name="add_project_challenges_label">Cabaran Pembangunan</string>
+    <string name="add_project_challenges_placeholder">Apakah rintangan atau pepijat sukar yang anda hadapi?</string>
+    <string name="add_project_fixes_label">Pembaikan &amp; Penyelesaian Kejuruteraan</string>
+    <string name="add_project_fixes_placeholder">Bagaimanakah anda menyelesaikan rintangan tersebut?</string>
+    <string name="add_project_test_notes_label">Keputusan Ujian &amp; Nota QA</string>
+    <string name="add_project_test_notes_placeholder">cth. Diuji secara tempatan, ujian unit lulus, UI berfungsi dengan lancar</string>
+    <string name="add_project_portfolio_notes_label">Nota Portfolio Am</string>
+    <string name="add_project_portfolio_notes_placeholder">cth. Dibina sebagai pameran untuk Google Play, menyerlahkan seni bina</string>
+    <string name="add_project_save_button">Tempa dan Simpan Projek</string>
+    
+    <!-- UI Buttons & Labels -->
+    <string name="btn_close">Tutup</string>
+    <string name="btn_delete">Padam</string>
+    <string name="btn_cancel">Batal</string>
+    <string name="btn_confirm_replace">Sahkan &amp; Ganti</string>
+    <string name="btn_diff_studio">Studio Diff</string>
+    <string name="btn_generate_changelog">Jana Log Perubahan</string>
+    <string name="label_generate_with_ai">Jana dengan AI</string>
+    <string name="label_export_pack">Eksport Pek</string>
+    <string name="label_share_pack">Kongsi Pek</string>
+    <string name="label_raw_markdown">Markdown Mentah</string>
+    <string name="label_preview">Pratonton</string>
+    <string name="label_baseline">Garis Asas (Draf Lama):</string>
+    <string name="label_comparison">Perbandingan (Draf Baru):</string>
+    <string name="tbl_metrics">METRIK</string>
+    <string name="tbl_baseline">GARIS ASAS</string>
+    <string name="tbl_comparison">PERBANDINGAN</string>
+    <string name="tbl_word_count">Bilangan Perkataan</string>
+    <string name="desc_back">Kembali</string>
+    <string name="desc_save_project">Simpan Projek</string>
+
+    <!-- New Localizations -->
+    <string name="title_showcase_case_study">Kajian Kes Showcase</string>
+    <string name="badge_detail_walkthrough_active">💡 Mod Panduan Demo Aktif</string>
+    <string name="badge_detail_walkthrough_desc">Togol bahagian individu untuk menyemak metrik ketersediaan, menganalisis pandangan kesihatan, atau mendraf sumber portfolio baharu.</string>
+    <string name="title_forge_portfolio_assets">Tempa Aset Portfolio</string>
+    <string name="title_release_pack_studio">📦 Studio Pek Pelancaran</string>
+    <string name="label_publish_status">STATUS PENERBITAN</string>
+    <string name="title_release_readiness_checklist">SENARAI SEMAK KETERSEDIAAN PELANCARAN</string>
+    <string name="title_final_documentation_set">🎯 Set Dokumentasi Akhir</string>
+    <string name="title_document_version_timeline">📜 Garis Masa Versi Dokumen</string>
+    <string name="title_portfolio_export_center">📦 Pusat Eksport Portfolio</string>
+    <string name="title_project_activity_log">🕒 Log Aktiviti Projek</string>
+    <string name="title_diff_studio_version_review">⚖️ Semakan Versi &amp; Studio Perbezaan</string>
+    <string name="label_revision_highlights">🔧 Sorotan Semakan</string>
+    <string name="empty_no_final_documents">Tiada dokumen akhir lagi. Tandakan draf sebagai Muktamad untuk membina set pelancaran anda.</string>
+    <string name="empty_no_matching_versions">Tiada versi sepadan ditemui.</string>
+    <string name="empty_no_activities">Tiada aktiviti direkodkan lagi. Selesaikan beberapa tindakan untuk menjana log.</string>
+    <string name="desc_back_action">Kembali</string>
+    <string name="desc_edit_project">Edit Projek</string>
+    <string name="desc_copy_content">Salin Kandungan</string>
+    <string name="desc_export_markdown_file">Eksport sebagai Fail Markdown</string>
+    <string name="desc_share_content">Kongsi Kandungan</string>
+    <string name="desc_help">Bantuan</string>
+
+    <!-- Additional additions for general hardening -->
+    <string name="label_project_overview">ℹ️ Gambaran Keseluruhan Projek</string>
+    <string name="label_version_format">Versi %1$s</string>
+    <string name="label_problem_mission">🎯 Masalah &amp; Misi</string>
+    <string name="label_key_features">✨ Ciri Utama Projek</string>
+    <string name="label_engineering_challenge">🧠 Cabaran Kejuruteraan &amp; Penyelesaian</string>
+    <string name="label_dev_obstacle">HALANGAN PEMBANGUNAN:</string>
+    <string name="label_resolution_fix">PENYELESAIAN KEJURUTERAAN / PEMBAIKAN:</string>
+    <string name="label_testing_qa">🔬 Ujian &amp; Jaminan Kualiti</string>
+    <string name="label_portfolio_learnings">📋 Pembelajaran Portfolio &amp; Seni Bina</string>
+    <string name="label_portfolio_readiness">📈 Ketersediaan Portfolio</string>
+    <string name="label_analytics_insights">📊 Analitis &amp; Pandangan</string>
+    <string name="help_title_health_insights">Bantuan Kesihatan Projek &amp; Pandangan</string>
+    <string name="help_section_what_does_it_do">Apa yang ia lakukan:</string>
+    <string name="help_desc_what_does_it_do">Metrik ini mengukur kesempurnaan projek portfolio anda. Ia menilai definisi set teknologi anda, kehadiran draf dokumentasi yang dimuktamadkan, dan ketersediaan keseluruhan untuk perekrut.</string>
+    <string name="help_section_when_to_use">Bila untuk menggunakannya:</string>
+    <string name="help_desc_when_to_use">Pantau skor ini semasa membina projek anda untuk memastikan anda mengekalkan piawaian profesional yang tinggi di semua bahagian portfolio.</string>
+    <string name="help_section_next_action">Tindakan Seterusnya:</string>
+    <string name="help_desc_next_action">Kembangkan kad ini untuk melihat pandangan peribadi dan lengkapkan sebarang tindakan yang disyorkan untuk meningkatkan skor anda.</string>
+
+    <!-- Activity Log Actions & Messages -->
+    <string name="activity_action_project_created">Projek dicipta</string>
+    <string name="activity_msg_project_created">Projek berjaya dicipta.</string>
+    <string name="activity_msg_project_created_param">Projek \'%1$s\' berjaya dicipta.</string>
+    <string name="activity_action_project_edited">Projek diedit</string>
+    <string name="activity_msg_project_edited">Butiran projek dikemas kini.</string>
+    <string name="activity_msg_project_edited_param">Butiran projek \'%1$s\' dikemas kini.</string>
+    <string name="activity_action_publish_status_changed">Status penerbitan ditukar</string>
+    <string name="activity_msg_publish_status_changed">Status penerbitan ditukar kepada \'%1$s\'.</string>
+    <string name="activity_action_content_generated">Kandungan dijana</string>
+    <string name="activity_msg_gen_success">Berjaya menjana kandungan %1$s.</string>
+    <string name="activity_msg_gen_offline">Kandungan dijana menggunakan templat luar talian untuk %1$s.</string>
+    <string name="activity_msg_gen_fallback_consent">Menjana sandaran luar talian (keizinan diperlukan) untuk %1$s.</string>
+    <string name="activity_msg_gen_fallback_api_key">Menjana sandaran luar talian (kunci API hilang) untuk %1$s.</string>
+    <string name="activity_msg_gen_fallback_network">Menjana sandaran luar talian (kegagalan rangkaian) untuk %1$s.</string>
+    <string name="activity_msg_gen_fallback_remote">Menjana sandaran luar talian (kegagalan perkhidmatan jauh) untuk %1$s.</string>
+    <string name="activity_msg_gen_fallback">Menjana sandaran luar talian untuk %1$s.</string>
+    <string name="activity_action_content_saved">Kandungan disimpan</string>
+    <string name="activity_msg_content_saved">Dokumen disimpan.</string>
+    <string name="activity_msg_content_saved_param">Dokumen \'%1$s\' disimpan.</string>
+    <string name="activity_action_content_marked_final">Kandungan ditandakan Muktamad</string>
+    <string name="activity_msg_content_final">Dokumen ditandakan sebagai Muktamad.</string>
+    <string name="activity_msg_content_final_param">Dokumen \'%1$s\' ditandakan sebagai Muktamad.</string>
+    <string name="activity_action_content_archived">Kandungan diarkibkan</string>
+    <string name="activity_msg_content_archived">Dokumen dipindahkan ke Arkib.</string>
+    <string name="activity_msg_content_archived_param">Dokumen \'%1$s\' dipindahkan ke Arkib.</string>
+    <string name="activity_action_changelog_generated">Log perubahan dijana</string>
+    <string name="activity_msg_changelog">Berjaya menjana dan menyimpan log perubahan luar talian.</string>
+    <string name="activity_msg_changelog_param">Berjaya menjana dan menyimpan log perubahan luar talian: \'%1$s\'.</string>
+    <string name="activity_action_release_pack_built">Pek pelancaran dibina</string>
+    <string name="activity_msg_release_pack_built">Berjaya mengompil Pek Pelancaran bersatu v%1$s.</string>
+    <string name="activity_action_zip_exported">Muatan ZIP dieksport</string>
+    <string name="activity_msg_zip_exported">Mengeksport dan berkongsi pek pelepasan ZIP untuk v%1$s.</string>
+
+    <!-- Content Types -->
+    <string name="content_type_readme">Master README GitHub</string>
+    <string name="content_type_portfolio_summary">Ringkasan Portfolio</string>
+    <string name="content_type_release_notes">Nota Keluaran</string>
+    <string name="content_type_app_store_desc">Penerangan Kedai Aplikasi</string>
+    <string name="content_type_social_caption">Kapsyen Media Sosial</string>
+    <string name="content_type_demo_script">Skrip Video Demo</string>
+    <string name="content_type_release_pack">Pek Pelancaran</string>
+    <string name="content_type_generic">Spesifikasi Portfolio</string>
+    
+    <!-- User Guide Screen additions -->
+    <string name="guide_practical_steps">Langkah-langkah Praktikal:</string>
+
+    <!-- Backup Activity Event Localizations -->
+    <string name="activity_action_backup_exported">Sandaran ruang kerja dieksport</string>
+    <string name="activity_msg_backup_exported">Berjaya mengeksport sandaran ruang kerja: %1$s.</string>
+    <string name="activity_action_encrypted_backup_exported">Sandaran terdisiplin dieksport</string>
+    <string name="activity_msg_encrypted_backup_exported">Berjaya mengeksport sandaran ruang kerja terdisiplin: %1$s.</string>
+    <string name="activity_action_backup_import_started">Import sandaran dimulakan</string>
+    <string name="activity_msg_backup_import_started">Proses import sandaran ruang kerja dimulakan.</string>
+    <string name="activity_action_backup_struct_passed">Pengesahan struktur sandaran diluluskan</string>
+    <string name="activity_msg_backup_struct_passed">Sandaran biasa berjaya disahkan secara struktur.</string>
+    <string name="activity_action_backup_integrity_passed">Pemeriksaan integriti sandaran diluluskan</string>
+    <string name="activity_msg_backup_integrity_passed">Sandaran terdisiplin berjaya dinyahsulit dan disahkan.</string>
+    <string name="activity_action_backup_restored">Sandaran dipulihkan</string>
+    <string name="activity_msg_backup_restored">Ruang kerja berjaya dipulihkan daripada sandaran.</string>
+    <string name="activity_msg_backup_restored_param">Ruang kerja berjaya dipulihkan daripada sandaran yang dicipta pada %1$s.</string>
+    <string name="activity_action_backup_failed">Operasi sandaran gagal</string>
+    <string name="activity_msg_backup_failed">Operasi sandaran gagal.</string>
+    <string name="activity_msg_backup_failed_param">Operasi sandaran gagal: %1$s</string>
+
+    <!-- Backup Error Reason Strings -->
+    <string name="backup_err_file_read_failed">Gagal membaca fail sandaran.</string>
+    <string name="backup_err_wrong_password">Kata laluan penyahsulitan tidak betul.</string>
+    <string name="backup_err_invalid_iv_length">Panjang parameter IV tidak sah.</string>
+    <string name="backup_err_invalid_salt_length">Panjang parameter Salt tidak sah.</string>
+    <string name="backup_err_invalid_ciphertext">Teks sifar tidak sah atau rosak.</string>
+    <string name="backup_err_unsupported_algorithm">Algoritma penyulitan tidak disokong.</string>
+    <string name="backup_err_unsupported_kdf">Fungsi terbitan kunci tidak disokong.</string>
+    <string name="backup_err_integrity_check_failed">Pengesahan integriti sandaran gagal.</string>
+    <string name="backup_err_restore_failed">Gagal memulihkan sandaran ruang kerja.</string>
+    <string name="backup_err_empty_payload">Muatan sandaran kosong.</string>
+    <string name="backup_err_incomplete_encryption_metadata">Metadata penyulitan tidak lengkap.</string>
+    <string name="backup_err_unsupported_profile">Profil sandaran atau penyulitan tidak disokong.</string>
+    <string name="backup_err_invalid_encryption_params">Parameter penyulitan tidak sah.</string>
+    <string name="backup_err_corrupted_payload">Muatan sandaran rosak.</string>
+    <string name="backup_err_invalid_references">ID atau rujukan tidak sah.</string>
+    <string name="backup_err_unknown_error">Ralat tidak diketahui berlaku.</string>
+
+    <string name="activity_action_generic">Aktiviti direkodkan</string>
+    <string name="activity_msg_generic">Aktiviti projek direkodkan.</string>
+
+    <!-- ProjectDetailComponents Strings -->
+    <string name="title_project_overview">ℹ️ Gambaran Keseluruhan Projek</string>
+    <string name="label_version_prefix">Versi %1$s</string>
+    <string name="label_core_tech_stack">STAK TEKNOLOGI TERAS</string>
+    <string name="title_problem_and_mission">🎯 Masalah &amp; Misi</string>
+    <string name="title_key_project_features">✨ Ciri Teras Projek</string>
+    <string name="title_engineering_challenge_resolution">🧠 Cabaran Kejuruteraan &amp; Penyelesaian</string>
+    <string name="label_development_obstacle">HALANGAN PEMBANGUNAN:</string>
+    <string name="label_engineering_resolution_fix">PENYELESAIAN KEJURUTERAAN / PEMBAIKAN:</string>
+    <string name="title_testing_quality_assurance">🔬 Ujian &amp; Jaminan Kualiti</string>
+    <string name="title_portfolio_learnings">📋 Pembelajaran Portfolio &amp; Seni Bina</string>
+    <string name="title_portfolio_readiness">📈 Ketersediaan Portfolio</string>
+    <string name="title_analytics_insights">📊 Analitis &amp; Pandangan</string>
+    <string name="desc_help_icon">Bantuan</string>
+    <string name="title_health_insights_help">Bantuan Kesihatan &amp; Pandangan Projek</string>
+    <string name="label_what_it_does">Fungsinya:</string>
+    <string name="desc_what_it_does">Metrik ini mengukur kelengkapan projek portfolio anda. Ia memberi skor kepada definisi stak teknologi anda, kewujudan draf dokumentasi yang dimuktamadkan, dan ketersediaan keseluruhan untuk perekrut.</string>
+    <string name="label_when_to_use_it">Bila hendak menggunakannya:</string>
+    <string name="desc_when_to_use_it">Pantau skor ini semasa membina projek anda untuk memastikan anda mengekalkan standard profesional yang tinggi di semua item portfolio.</string>
+    <string name="label_next_action">Tindakan Seterusnya:</string>
+    <string name="desc_next_action">Kembangkan kad ini untuk melihat pandangan diperibadikan dan lengkapkan sebarang tindakan yang disyorkan untuk meningkatkan skor anda.</string>
+    <string name="btn_got_it">Faham</string>
+    <string name="label_actionable_insights">PANDANGAN BOLEH BERTINDAK</string>
+
+    <!-- General UI & Dialog Strings -->
+    <string name="btn_skip">Langkau</string>
+    <string name="btn_load_demo">Muat Demo</string>
+    <string name="btn_start">Mula</string>
+    <string name="btn_forge_project">Tempa Projek</string>
+    <string name="placeholder_search_projects">Cari projek pameran anda…</string>
+    <string name="title_release_pack_studio_help">Bantuan Studio Pek Pelancaran</string>
+    <string name="desc_release_pack_studio_what">Studio Pek Pelancaran menguruskan pengedaran ZIP yang dikompilkan. Pakej pelepasan membalut teks mentah, Markdown berformat, log kod berstruktur, dan metadata pameran ke dalam satu arkib ZIP yang boleh dimuat turun.</string>
+    <string name="desc_release_pack_studio_when">Jana dan eksport pek pelancaran setiap kali anda menyelesaikan pencapaian ciri utama, menerbitkan binaan baharu, atau bersedia untuk berkongsi kerja anda dengan bakal perekrut.</string>
+    <string name="desc_release_pack_studio_next">Pergi ke \'Ruang Kerja\', klik pada kad projek anda, skrol ke bawah ke \'Pek Pelancaran\', kompil keluaran baharu, dan eksport sebagai arkib ZIP yang selamat.</string>
+    <string name="msg_no_release_packs_or_docs">Tiada pek pelancaran atau dokumen akhir ditemui.\nPilih ruang kerja projek untuk mengkompil dokumentasi.</string>
+    <string name="title_release_packs">📦 Pek Pelancaran</string>
+    <string name="label_project_prefix">Projek: %1$s</string>
+    <string name="title_finalized_portfolio_docs">🎯 Dokumen Portfolio Dimuktamadkan</string>
+    <string name="label_quality_score">Kualiti: %1$d%%</string>
+    <string name="title_showcase_mode">Mod Pameran</string>
+    <string name="desc_showcase_mode">Dayakan tangkapan skrin bersih &amp; selamat</string>
+    <string name="title_demo_walkthrough_mode">Mod Panduan Demo</string>
+    <string name="desc_demo_walkthrough_mode">Tunjuk petunjuk pengajaran &amp; sembunyi log teknikal</string>
+    <string name="title_gemini_api_connection">Sambungan Gemini API</string>
+    <string name="label_api_key_configured_status">Status Konfigurasi Kunci API:</string>
+    <string name="desc_offline_room_engine">Semua metadata projek, templat, dan pek pelancaran yang dikompilkan disimpan dengan selamat di dalam pangkalan data SQLite Room tempatan.</string>
+    <string name="status_enabled">didayakan</string>
+    <string name="status_disabled">dinyahdayakan</string>
+    <string name="status_connected">Tersambung</string>
+    <string name="status_showcase_connected">Pameran Tersambung</string>
+    <string name="status_offline_mock">Luar Talian Acah</string>
+    <string name="title_offline_room_engine">Enjin Room Utamakan Luar Talian</string>
+    <string name="btn_reset_local_database">Set Semula Pangkalan Data Tempatan</string>
+    <string name="title_reset_database_dialog">Set semula pangkalan data?</string>
+    <string name="msg_reset_database_confirm">Adakah anda benar-benar pasti? Semua projek dan sejarah yang ditempa akan dipadamkan secara kekal.</string>
+    <string name="title_delete_project_dialog">Padam Projek?</string>
+    <string name="msg_delete_project_confirm">Adakah anda pasti ingin memadam \'%1$s\'? Ini tidak boleh dibatalkan.</string>
+    <string name="title_revision_highlights">🔧 Sorotan Semakan</string>
+    <string name="label_add_count">+%1$d</string>
+    <string name="label_remove_count">-%1$d</string>
+    <string name="label_unchanged_count">=%1$d</string>
+    <string name="settings_title_top_bar">Tetapan &amp; Rahsia Aplikasi</string>
+    <string name="title_user_guide_hub_card">Panduan Pengguna &amp; Alir Kerja Terbimbing</string>
+    <string name="desc_user_guide_hub_card">Akses dokumentasi, penjejakan senarai semak, dan siaran semula tutorial orientasi.</string>
+    <string name="title_language_settings">Tetapan Bahasa</string>
+    <string name="desc_app_language">Tukar bahasa antara muka aplikasi</string>
+    <string name="desc_content_language">Bahasa sasaran untuk menjana spesifikasi portfolio</string>
+    <string name="label_api_key_configuration_state">Keadaan Konfigurasi Kunci API:</string>
+    <string name="status_enabled_connected">Didayakan (Tersambung)</string>
+    <string name="status_disabled_offline_mock">Dinyahdayakan (Luar Talian Acah)</string>
+    <string name="status_connected_showcase">Tersambung (Mod Pameran)</string>
+    <string name="title_security_warning">Amaran Keselamatan</string>
+    <string name="desc_security_warning">Saya telah menyertakan kunci API anda dalam fail APK yang dijana untuk prototaip ini. Sila maklum bahawa APK Android boleh dinyahhimpun dengan mudah, dan kunci ini boleh diekstrak oleh sesiapa sahaja yang mempunyai akses kepada fail tersebut. Jangan kongsi fail APK ini secara awam atau dengan individu yang tidak dibenarkan untuk mengelakkan potensi penyalahgunaan.</string>
+    <string name="title_how_to_configure_gemini">Cara mengkonfigurasi Gemini:</string>
+    <string name="title_data_transmission_disclosure">Pendedahan Penghantaran Data:</string>
+    <string name="label_consent_status">Status Kebenaran:</string>
+    <string name="desc_showcase_api_options_hidden">Pilihan API dan arahan selamat disembunyikan dalam Mod Pameran untuk memastikan keselamatan tangkapan skrin.</string>
+    <string name="desc_offline_room_database_info">Semua data projek disimpan secara tempatan dalam pangkalan data SQLite Room standard pada peranti Android anda. Hanya sandaran yang dieksport (.pfbackup) menggunakan penyulitan AES-GCM berasaskan kata laluan. Ini membolehkan paparan, penyuntingan, dan perhimpunan kandungan sepenuhnya walaupun dalam mod luar talian.</string>
+    <string name="title_backup_data_portability">Sandaran &amp; Kebolehalihan Data</string>
+    <string name="desc_backup_data_portability">Eksport seluruh ruang kerja anda (projek, sejarah dokumentasi, dan log aktiviti) ke fail tempatan dengan selamat, atau pulihkan sandaran yang disimpan sebelum ini. Semuanya dilakukan 100% luar talian.</string>
+</resources>

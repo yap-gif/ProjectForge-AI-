@@ -1,3 +1,548 @@
 <resources>
     <string name="app_name">ProjectForge AI</string>
+    
+    <!-- Bottom Navigation -->
+    <string name="nav_dashboard">Dashboard</string>
+    <string name="nav_workspace">Workspace</string>
+    <string name="nav_release_studio">Release Studio</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_title">Welcome to ProjectForge AI</string>
+    <string name="onboarding_desc">Your offline-first, private native portfolio documentation compiler and release manager.</string>
+    <string name="onboarding_get_started">Get Started</string>
+
+    <!-- Dashboard -->
+    <string name="dashboard_title">Portfolio Analytics</string>
+    <string name="dashboard_readiness">Readiness Level</string>
+    <string name="dashboard_suggestions">Strategic Suggestions</string>
+    <string name="dashboard_health">Project Health Score</string>
+    <string name="dashboard_total_projects">Total Projects</string>
+    <string name="dashboard_draft_specs">Draft Specs</string>
+    <string name="dashboard_final_specs">Final Specs</string>
+    <string name="dashboard_load_demo">Load Demo Project</string>
+    <string name="dashboard_demo_loaded">Demo Project Loaded Successfully</string>
+
+    <!-- Workspace -->
+    <string name="workspace_create_project">Create Project</string>
+    <string name="workspace_edit_project">Edit Project</string>
+    <string name="workspace_delete_project">Delete Project</string>
+    <string name="workspace_search">Search Projects</string>
+    <string name="workspace_all_projects">All Projects</string>
+    <string name="workspace_tap_view">Tap to view and manage workspace</string>
+    <string name="workspace_no_projects">No portfolio projects found. Create one to get started!</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Workspace Settings</string>
+    <string name="settings_app_language">App Language</string>
+    <string name="settings_content_language">Generated Content Language</string>
+    <string name="settings_showcase_mode">Showcase Mode</string>
+    <string name="settings_demo_walkthrough">Demo Walkthrough Mode</string>
+    <string name="settings_backup_health">Backup Health &amp; Security</string>
+    
+    <!-- Backup and Security (Precise wording) -->
+    <string name="backup_export_encrypted">Export Password-Based Encrypted Backup</string>
+    <string name="backup_import_encrypted">Import Password-Based Encrypted Backup</string>
+    <string name="backup_export_plain">Export Plain JSON Backup</string>
+    <string name="backup_import_plain">Import Plain JSON Backup</string>
+    <string name="backup_dry_run">Dry Run Restore Validation</string>
+    <string name="security_description">Secured using AES-GCM authenticated encryption and PBKDF2-HMAC-SHA256 key derivation. Integrity is verified with SHA-256 validation.</string>
+    <string name="backup_status_safe">Safe &amp; Verified</string>
+    <string name="backup_status_none">No Backup Found</string>
+    
+    <!-- Generate Content screen -->
+    <string name="generate_title">Generate Portfolio Specs</string>
+    <string name="generate_choose_template">Choose Template</string>
+    <string name="generate_tone_selection">Tone Selection</string>
+    <string name="generate_output_language">Output Language</string>
+    <string name="generate_section_toggles">Section Toggles</string>
+    <string name="generate_markdown_preview">Markdown Preview</string>
+    <string name="generate_prompt_preview">Prompt Preview</string>
+    <string name="generate_button">Generate Content</string>
+    
+    <!-- Quality & Diff Studio -->
+    <string name="quality_score">Documentation Quality Score</string>
+    <string name="diff_studio_title">⚖️ Diff Studio &amp; Version Review</string>
+    <string name="diff_interactive">Interactive Line Diff</string>
+    <string name="diff_older">Older Draft</string>
+    <string name="diff_newer">Newer Draft</string>
+    <string name="diff_help_title">Diff Studio Help</string>
+    <string name="diff_help_text">Select an older draft on the left and a newer draft on the right, then scroll down to inspect interactive colored additions and deletions.</string>
+    <string name="got_it">Got It</string>
+
+    <!-- Release Pack Studio -->
+    <string name="release_pack_studio">Release Pack Studio</string>
+    <string name="release_central_releases">Central Compiled Releases</string>
+    <string name="release_compile_new">Compile New Release Bundle (ZIP)</string>
+    <string name="release_social_post">Social Post Generator</string>
+    <string name="release_changelog">Changelog Generator</string>
+    <string name="release_export_zip">Export ZIP Bundle</string>
+    
+    <!-- User Guide Hub -->
+    <string name="user_guide_hub_title">User Guide Hub</string>
+    <string name="guide_getting_started_title">Getting Started with ProjectForge AI</string>
+    <string name="guide_getting_started_desc">Learn the basics of offline project management and showcase building.</string>
+    <string name="guide_generate_doc_title">Generate Documentation</string>
+    <string name="guide_generate_doc_desc">Utilize AI templates and custom sections to draft rich portfolio documentation.</string>
+    <string name="guide_edit_markdown_title">Edit &amp; Preview Markdown</string>
+    <string name="guide_edit_markdown_desc">Write clean documentation with real-time rendering and quality evaluation.</string>
+    <string name="guide_release_pack_title">Release Pack Studio</string>
+    <string name="guide_release_pack_desc">Compile raw text and showcase metadata into a secure downloadable ZIP archive.</string>
+    <string name="guide_backup_restore_title">Backup &amp; Restore Operations</string>
+    <string name="guide_backup_restore_desc">Perform plain or encrypted backup exports to secure database integrity.</string>
+    <string name="guide_secure_backup_title">Secure Encrypted Backup Guide</string>
+    <string name="guide_secure_backup_desc">Learn how AES-GCM and PBKDF2 safeguard your offline data backups.</string>
+
+    <!-- Interactive User Guide Hub Additions -->
+    <string name="guide_hub_welcome_title">Welcome to your ProjectForge Workspace</string>
+    <string name="guide_hub_welcome_desc">Track your portfolio development progress and master each feature with our interactive guide.</string>
+    <string name="guide_hub_title_text">User Guide &amp; Guided Workflow</string>
+    <string name="guide_hub_checklist_title">Guided Portfolio Checklist</string>
+    <string name="guide_hub_checklist_desc">This checklist automatically updates as you complete tasks in your workspace.</string>
+    <string name="guide_hub_feature_guides_title">Feature Documentation Guides</string>
+    <string name="guide_hub_replay_tutorial_title">Replay Onboarding Tutorial</string>
+    <string name="guide_hub_replay_tutorial_desc">Launch the interactive welcome onboarding overlay to review core workspace pipelines.</string>
+
+    <string name="guide_checklist_create_project">Create a project card</string>
+    <string name="guide_checklist_add_details">Add rich project details</string>
+    <string name="guide_checklist_generate_readme">Generate a master README</string>
+    <string name="guide_checklist_edit_markdown">Edit and preview your Markdown</string>
+    <string name="guide_checklist_mark_final">Mark document versions as \'Final\'</string>
+    <string name="guide_checklist_generate_changelog">Generate a changelog history</string>
+    <string name="guide_checklist_build_release">Compile documents into a Release Pack</string>
+    <string name="guide_checklist_export_zip">Export release as a ZIP bundle</string>
+    <string name="guide_checklist_encrypted_backup">Secure your workspace with an Encrypted Backup</string>
+
+    <!-- Guide Cards (12 items) -->
+    <string name="guide_card_1_title">Getting Started</string>
+    <string name="guide_card_1_exp">ProjectForge AI is designed to help software engineers document and package their projects into professional showcase-ready assets.</string>
+    <string name="guide_card_1_step_1">Familiarize yourself with the bottom navigation tabs.</string>
+    <string name="guide_card_1_step_2">Ensure your workspace has some demo data or start from scratch.</string>
+    <string name="guide_card_1_step_3">Configure your Gemini API key in Settings if you want live AI drafts.</string>
+
+    <string name="guide_card_2_title">Create Your First Project</string>
+    <string name="guide_card_2_exp">Create a detailed entity representing your engineering project. This details your tech stack, architecture, challenges, and testing strategies.</string>
+    <string name="guide_card_2_step_1">Navigate to the Workspace tab and tap the \'+\' FAB.</string>
+    <string name="guide_card_2_step_2">Fill in critical details: Name, Problem, Features, Challenges, and Fixes.</string>
+    <string name="guide_card_2_step_3">Hit save to generate your first portfolio project card.</string>
+
+    <string name="guide_card_3_title">Generate Documentation</string>
+    <string name="guide_card_3_exp">Generate rich developer assets using Gemini API or high-fidelity offline context templates.</string>
+    <string name="guide_card_3_step_1">Tap on your project in the Workspace to open details.</string>
+    <string name="guide_card_3_step_2">Tap \'Generate Content\' and select your document type (README, Social Post, Script).</string>
+    <string name="guide_card_3_step_3">Choose writing tone and section configurations before generating.</string>
+
+    <string name="guide_card_4_title">Use Template Studio</string>
+    <string name="guide_card_4_exp">Template Studio lets you select pre-designed professional structures for your architectural and system docs.</string>
+    <string name="guide_card_4_step_1">In the Generate Screen, browse available templates.</string>
+    <string name="guide_card_4_step_2">Choose \'Technical Deep Dive\', \'System Overview\', or \'Standard Portfolio\'.</string>
+    <string name="guide_card_4_step_3">The templates dynamically fill details to produce bespoke outputs.</string>
+
+    <string name="guide_card_5_title">Edit and Preview Markdown</string>
+    <string name="guide_card_5_exp">Read and refine your document structures side-by-side using a clean, rich markdown-enabled editor.</string>
+    <string name="guide_card_5_step_1">Open any generated document draft in the detail screen.</string>
+    <string name="guide_card_5_step_2">Use the editor to manually refine headings, lists, or code snippets.</string>
+    <string name="guide_card_5_step_3">Switch tabs to view real-time rendered Markdown styling.</string>
+
+    <string name="guide_card_6_title">Check Documentation Quality</string>
+    <string name="guide_card_6_exp">Review your writing for structure, tone, readability, and completeness using the local quality analyzer.</string>
+    <string name="guide_card_6_step_1">Inside a draft\'s preview, inspect the Quality score badge.</string>
+    <string name="guide_card_6_step_2">View automated suggestions pointing out gaps or issues.</string>
+    <string name="guide_card_6_step_3">Improve content density to boost your overall Project Health Score.</string>
+
+    <string name="guide_card_7_title">Mark Final Documents</string>
+    <string name="guide_card_7_exp">Lock in your drafts by marking them as \'Final\' to build the baseline of your showcase materials.</string>
+    <string name="guide_card_7_step_1">Review your document draft thoroughly.</string>
+    <string name="guide_card_7_step_2">Tap \'Mark as Final\' to freeze changes and record the version timestamp.</string>
+    <string name="guide_card_7_step_3">Final documents automatically sync with the Release Pack compiler.</string>
+
+    <string name="guide_card_8_title">Compare Versions in Diff Studio</string>
+    <string name="guide_card_8_exp">Track modifications over time. Diff Studio lets you compare older drafts side-by-side with your active files.</string>
+    <string name="guide_card_8_step_1">Navigate to any document version history card in Project Details.</string>
+    <string name="guide_card_8_step_2">Tap \'Compare\' or \'Diff\' on an older draft.</string>
+    <string name="guide_card_8_step_3">View exact line additions and deletions highlighted clearly.</string>
+
+    <string name="guide_card_9_title">Build Release Pack</string>
+    <string name="guide_card_9_exp">Package your markdown specifications, scripts, and logs into a complete, ready-to-publish workspace bundle.</string>
+    <string name="guide_card_9_step_1">Go to the Release Studio tab.</string>
+    <string name="guide_card_9_step_2">Review the Release Readiness checklist to ensure critical docs are \'Final\'.</string>
+    <string name="guide_card_9_step_3">Tap \'Build Release Pack\' to compile all files into a structured project pack.</string>
+
+    <string name="guide_card_10_title">Export ZIP Bundle</string>
+    <string name="guide_card_10_exp">Distribute your documentation files securely using native Android sharing paths.</string>
+    <string name="guide_card_10_step_1">Tap \'Export ZIP\' on a compiled Release Pack.</string>
+    <string name="guide_card_10_step_2">The pack is prepared inside a secure private application cache.</string>
+    <string name="guide_card_10_step_3">An ephemeral FileProvider content URI is generated for safe sharing with external apps.</string>
+
+    <string name="guide_card_11_title">Backup and Restore Workspace</string>
+    <string name="guide_card_11_exp">Keep your entire database safe by exporting a raw portability backup.</string>
+    <string name="guide_card_11_step_1">Navigate to Settings > Data Portability &amp; Backup.</string>
+    <string name="guide_card_11_step_2">Choose \'Export Plain Backup\' to save a JSON file locally.</string>
+    <string name="guide_card_11_step_3">To restore, tap \'Restore Backup\' and select your saved JSON file.</string>
+
+    <string name="guide_card_12_title">Create Encrypted Backup</string>
+    <string name="guide_card_12_exp">Encrypt workspace records with secure AES-GCM and PBKDF2 cryptography to help protect your backup payload against unauthorized access.</string>
+    <string name="guide_card_12_step_1">In Settings, select \'Export Encrypted Backup\'.</string>
+    <string name="guide_card_12_step_2">Enter a custom backup password (minimum 12 characters to ensure high security).</string>
+    <string name="guide_card_12_step_3">The app derives a 256-bit key using 250,000 PBKDF2 iterations to lock your backup payload.</string>
+    
+    <!-- Accessibility Labels -->
+    <string name="show_password">Show password</string>
+    <string name="hide_password">Hide password</string>
+    <string name="expand_section">Expand section</string>
+    <string name="collapse_section">Collapse section</string>
+
+    <!-- Dynamic Feedbacks -->
+    <string name="toast_copied_markdown">Copied as Markdown!</string>
+    <string name="toast_saved_history">Saved to local history!</string>
+    <string name="toast_exported">Exported: %1$s</string>
+    <string name="toast_export_failed">Export failed</string>
+    <string name="toast_share_error_compiling">Error compiling sharing file: %1$s</string>
+    <string name="toast_share_error_exporting">Error exporting file: %1$s</string>
+    <string name="toast_share_unable_launch">Unable to launch share interface.</string>
+    <string name="snackbar_demo_loaded">Demo project loaded successfully!</string>
+    <string name="snackbar_deleted">Project \'%1$s\' successfully deleted.</string>
+    <string name="snackbar_sharing_zip">Sharing release bundle zip...</string>
+    <string name="snackbar_showcase_mode">Showcase Mode %1$s</string>
+    <string name="snackbar_demo_walkthrough">Demo Walkthrough Mode %1$s</string>
+    <string name="snackbar_db_cleared">All local database items cleared.</string>
+    <string name="snackbar_validation_failed">Validation Failed: %1$s</string>
+    <string name="snackbar_backup_exported">Backup successfully compiled and exported!</string>
+    <string name="snackbar_backup_export_failed">Failed to export workspace backup.</string>
+    <string name="snackbar_password_length">Password must be at least 12 characters long.</string>
+    <string name="snackbar_passwords_dont_match">Passwords do not match.</string>
+    <string name="snackbar_encrypted_backup_exported">Encrypted backup exported successfully!</string>
+    <string name="snackbar_encrypted_export_failed">Failed to export encrypted backup.</string>
+    <string name="snackbar_decryption_failed">Decryption/Validation Failed: %1$s</string>
+    <string name="snackbar_restored">Workspace restored successfully!</string>
+    <string name="snackbar_restore_failed">Restore operation failed.</string>
+    <string name="snackbar_release_saved">Release Pack Compiled &amp; Saved!</string>
+    <string name="snackbar_compiling_zip">Compiling Zip Bundle...</string>
+    <string name="snackbar_generated_changelog">Generated Offline Changelog!</string>
+    <string name="snackbar_sharing_project_pack">Sharing Project Pack...</string>
+    <string name="snackbar_status_set">Status set to %1$s</string>
+    <string name="snackbar_saved_changes">Saved changes to document!</string>
+    <string name="snackbar_deleted_draft">Deleted documentation draft</string>
+    <string name="enabled">enabled</string>
+    <string name="disabled">disabled</string>
+
+    <!-- Gemini Connection & Privacy Wording (Accurate) -->
+    <string name="gemini_connection_desc">The Gemini API key is excluded from source control and injected through BuildConfig during compilation. API keys embedded in distributed Android applications cannot be guaranteed to remain secret.</string>
+    <string name="gemini_privacy_desc">ProjectForge AI is offline-first. When Gemini mode is explicitly enabled, the project fields included in the generation request are transmitted to the configured Gemini service.</string>
+
+    <!-- Gemini Disclosure Dialog -->
+    <string name="gemini_disclosure_title">Gemini API Privacy Disclosure</string>
+    <string name="gemini_disclosure_message">ProjectForge AI is offline-first. When Gemini mode is explicitly enabled, the project fields included in the generation request are transmitted to the configured Gemini service.\n\nThe following active project fields and generation parameters may be transmitted:\n• Project name\n• Project description\n• Problem statement\n• Features\n• Technology stack\n• Architecture notes\n• Challenges\n• Fixes\n• Testing notes\n• Portfolio notes\n• Project version\n• Project status\n• Requested document type\n• Selected document sections\n• Template style\n• Writing tone\n• Output language\n\nPlease note:\n- No backup passwords, encryption metadata, or unrelated projects are ever sent.\n- The local database file is never uploaded.\n- The Gemini API key is not sent inside the prompt body.\n\nYou can decline to continue using secure offline generation only.</string>
+    <string name="gemini_disclosure_accept">Accept</string>
+    <string name="gemini_disclosure_cancel">Decline &amp; Use Offline</string>
+    <string name="gemini_disclosure_review">Review Consent</string>
+    <string name="gemini_disclosure_reset">Reset Consent</string>
+    <string name="gemini_disclosure_status_accepted">Consent Accepted (v%1$d)</string>
+    <string name="gemini_disclosure_status_not_accepted">Consent Pending/Declined</string>
+    <string name="gemini_disclosure_reset_success">Gemini consent reset successfully.</string>
+
+    <!-- Backup Validation Errors -->
+    <string name="err_missing_iteration_count">Missing PBKDF2 iteration count in backup metadata.</string>
+    <string name="err_iteration_out_of_range">PBKDF2 iteration count is out of allowed range.</string>
+    <string name="err_unsupported_algorithm">Unsupported encryption algorithm or scheme mismatch.</string>
+    <string name="err_unsupported_kdf">Unsupported key derivation function.</string>
+    <string name="err_invalid_key_length">Invalid encryption key length.</string>
+    <string name="err_invalid_tag_length">Invalid authenticated encryption tag length.</string>
+    <string name="err_invalid_salt_encoding">Invalid cryptographic salt format.</string>
+    <string name="err_invalid_salt_length">Invalid cryptographic salt length.</string>
+    <string name="err_invalid_iv_encoding">Invalid initialization vector format.</string>
+    <string name="err_invalid_iv_length">Invalid initialization vector length.</string>
+    <string name="err_invalid_ciphertext_encoding">Corrupted ciphertext encoding.</string>
+    <string name="err_wrong_password">Incorrect password or validation payload mismatch.</string>
+    <string name="err_unsupported_backup_version">Unsupported backup profile version.</string>
+    <string name="err_duplicate_project_id">Duplicate project entities detected within backup.</string>
+    <string name="err_invalid_reference">Invalid relational schema reference in backup dataset.</string>
+    <string name="err_integrity_check_failed">Cryptographic integrity validation failed.</string>
+    <string name="err_corrupted_json">Failed to parse backup metadata JSON.</string>
+    <string name="err_empty_payload">Backup payload is empty or invalid.</string>
+    <string name="err_profile_version_mismatch">Encryption profile version mismatch.</string>
+    <string name="err_unsupported_encryption_profile">Unsupported encryption profile.</string>
+
+    <!-- Generation Errors -->
+    <string name="err_gen_consent_required">Consent is required to use Gemini remote generation.</string>
+    <string name="err_gen_api_key_missing">Gemini API Key is missing. Please configure it in Settings.</string>
+    <string name="err_gen_empty_remote_response">Empty response received from Gemini service.</string>
+    <string name="err_gen_network_failure">Network connection failure. Please check your internet settings.</string>
+    <string name="err_gen_remote_service_failure">Gemini remote service failure.</string>
+
+    <!-- Export and Share Toasts -->
+    <string name="toast_err_sharing_file">Error compiling sharing file: %1$s</string>
+    <string name="toast_err_exporting_file">Error exporting file: %1$s</string>
+    <string name="toast_err_share_interface">Unable to launch share interface.</string>
+
+    <!-- Add/Edit Project Screen Strings -->
+    <string name="add_project_title_new">Forge New Project</string>
+    <string name="add_project_title_edit">Edit Project Details</string>
+    <string name="add_project_header_general">1. General Project Details</string>
+    <string name="add_project_name_label">Project Name *</string>
+    <string name="add_project_name_placeholder">e.g. ProjectForge AI</string>
+    <string name="add_project_name_error">Project name is required</string>
+    <string name="add_project_desc_label">Short Description *</string>
+    <string name="add_project_desc_placeholder">Briefly explain what this project does...</string>
+    <string name="add_project_desc_error">Short description is required</string>
+    <string name="add_project_version_label">Release Version</string>
+    <string name="add_project_version_placeholder">e.g. 1.0.0</string>
+    <string name="add_project_status_header">Project Status *</string>
+    <string name="status_draft">Draft</string>
+    <string name="status_in_progress">In Progress</string>
+    <string name="status_completed">Completed</string>
+    <string name="status_showcase_ready">Showcase Ready</string>
+    <string name="status_docs_ready">Docs Ready</string>
+    <string name="status_release_pack_ready">Release Pack Ready</string>
+    <string name="status_published">Published</string>
+    <string name="add_project_header_technical">2. Technical Specifications</string>
+    <string name="add_project_tech_stack_label">Tech Stack (comma-separated)</string>
+    <string name="add_project_tech_stack_placeholder">e.g. Kotlin, Jetpack Compose, Room DB, Retrofit</string>
+    <string name="add_project_tech_stack_supporting">Separate tech nodes with commas</string>
+    <string name="add_project_problem_label">Problem Solved</string>
+    <string name="add_project_problem_placeholder">What engineering or business problem does this solve?</string>
+    <string name="add_project_features_label">Main Features (comma-separated)</string>
+    <string name="add_project_features_placeholder">e.g. Offline support, Room persistence, Dynamic theme</string>
+    <string name="add_project_header_showcase">3. Portfolio Showcase Details</string>
+    <string name="add_project_challenges_label">Development Challenges</string>
+    <string name="add_project_challenges_placeholder">What obstacles or difficult bugs did you face?</string>
+    <string name="add_project_fixes_label">Fixes &amp; Engineering Solutions</string>
+    <string name="add_project_fixes_placeholder">How did you solve those obstacles?</string>
+    <string name="add_project_test_notes_label">Test Results &amp; QA Notes</string>
+    <string name="add_project_test_notes_placeholder">e.g. Tested locally, unit tests passing, UI behaves smoothly</string>
+    <string name="add_project_portfolio_notes_label">General Portfolio Notes</string>
+    <string name="add_project_portfolio_notes_placeholder">e.g. Built as a showcase for Google Play, highlights architecture</string>
+    <string name="add_project_save_button">Forge and Save Project</string>
+    
+    <!-- UI Buttons & Labels -->
+    <string name="btn_close">Close</string>
+    <string name="btn_delete">Delete</string>
+    <string name="btn_cancel">Cancel</string>
+    <string name="btn_confirm_replace">Confirm &amp; Replace</string>
+    <string name="btn_diff_studio">Diff Studio</string>
+    <string name="btn_generate_changelog">Generate Changelog</string>
+    <string name="label_generate_with_ai">Generate with AI</string>
+    <string name="label_export_pack">Export Pack</string>
+    <string name="label_share_pack">Share Pack</string>
+    <string name="label_raw_markdown">Raw Markdown</string>
+    <string name="label_preview">Preview</string>
+    <string name="label_baseline">Baseline (Older Document):</string>
+    <string name="label_comparison">Comparison (Newer Document):</string>
+    <string name="tbl_metrics">METRICS</string>
+    <string name="tbl_baseline">BASELINE</string>
+    <string name="tbl_comparison">COMPARISON</string>
+    <string name="tbl_word_count">Word Count</string>
+    <string name="desc_back">Back</string>
+    <string name="desc_save_project">Save Project</string>
+
+    <!-- New Localizations -->
+    <string name="title_showcase_case_study">Showcase Case Study</string>
+    <string name="badge_detail_walkthrough_active">💡 Detail Walkthrough Mode Active</string>
+    <string name="badge_detail_walkthrough_desc">Toggle individual sections to review readiness metrics, analyze health insights, or draft new portfolio resources.</string>
+    <string name="title_forge_portfolio_assets">Forge Portfolio Assets</string>
+    <string name="title_release_pack_studio">📦 Release Pack Studio</string>
+    <string name="label_publish_status">PUBLISH STATUS</string>
+    <string name="title_release_readiness_checklist">RELEASE READINESS CHECKLIST</string>
+    <string name="title_final_documentation_set">🎯 Final Documentation Set</string>
+    <string name="title_document_version_timeline">📜 Document Version Timeline</string>
+    <string name="title_portfolio_export_center">📦 Portfolio Export Center</string>
+    <string name="title_project_activity_log">🕒 Project Activity Log</string>
+    <string name="title_diff_studio_version_review">⚖️ Diff Studio &amp; Version Review</string>
+    <string name="label_revision_highlights">🔧 Revision Highlights</string>
+    <string name="empty_no_final_documents">No final documents yet. Mark a draft as Final to build your release set.</string>
+    <string name="empty_no_matching_versions">No matching versions found.</string>
+    <string name="empty_no_activities">No activities recorded yet. Complete some actions to generate logs.</string>
+    <string name="desc_back_action">Back</string>
+    <string name="desc_edit_project">Edit Project</string>
+    <string name="desc_copy_content">Copy Content</string>
+    <string name="desc_export_markdown_file">Export as Markdown File</string>
+    <string name="desc_share_content">Share Content</string>
+    <string name="desc_help">Help</string>
+
+    <!-- Additional additions for general hardening -->
+    <string name="label_project_overview">ℹ️ Project Overview</string>
+    <string name="label_version_format">Version %1$s</string>
+    <string name="label_problem_mission">🎯 The Problem &amp; Mission</string>
+    <string name="label_key_features">✨ Key Project Features</string>
+    <string name="label_engineering_challenge">🧠 Engineering Challenge &amp; Resolution</string>
+    <string name="label_dev_obstacle">DEVELOPMENT OBSTACLE:</string>
+    <string name="label_resolution_fix">ENGINEERING RESOLUTION / FIX:</string>
+    <string name="label_testing_qa">🔬 Testing &amp; Quality Assurance</string>
+    <string name="label_portfolio_learnings">📋 Portfolio &amp; Architectural Learnings</string>
+    <string name="label_portfolio_readiness">📈 Portfolio Readiness</string>
+    <string name="label_analytics_insights">📊 Analytics &amp; Insights</string>
+    <string name="help_title_health_insights">Project Health &amp; Insights Help</string>
+    <string name="help_section_what_does_it_do">What it does:</string>
+    <string name="help_desc_what_does_it_do">This metric measures the completeness of your portfolio project. It scores your tech stack definitions, the presence of finalized documentation drafts, and overall readiness for recruiters.</string>
+    <string name="help_section_when_to_use">When to use it:</string>
+    <string name="help_desc_when_to_use">Monitor this score while building your projects to ensure you maintain high professional standards across all portfolio pieces.</string>
+    <string name="help_section_next_action">Next Action:</string>
+    <string name="help_desc_next_action">Expand this card to view personalized insights and complete any recommended actions to increase your score.</string>
+
+    <!-- Activity Log Actions & Messages -->
+    <string name="activity_action_project_created">Project created</string>
+    <string name="activity_msg_project_created">Project successfully created.</string>
+    <string name="activity_msg_project_created_param">Project \'%1$s\' successfully created.</string>
+    <string name="activity_action_project_edited">Project edited</string>
+    <string name="activity_msg_project_edited">Project details updated.</string>
+    <string name="activity_msg_project_edited_param">Project \'%1$s\' details updated.</string>
+    <string name="activity_action_publish_status_changed">Publish status changed</string>
+    <string name="activity_msg_publish_status_changed">Publish status changed to \'%1$s\'.</string>
+    <string name="activity_action_content_generated">Content generated</string>
+    <string name="activity_msg_gen_success">Generated %1$s content successfully.</string>
+    <string name="activity_msg_gen_offline">Content generated using offline templates for %1$s.</string>
+    <string name="activity_msg_gen_fallback_consent">Generated offline fallback (consent required) for %1$s.</string>
+    <string name="activity_msg_gen_fallback_api_key">Generated offline fallback (API key missing) for %1$s.</string>
+    <string name="activity_msg_gen_fallback_network">Generated offline fallback (network failure) for %1$s.</string>
+    <string name="activity_msg_gen_fallback_remote">Generated offline fallback (remote failure) for %1$s.</string>
+    <string name="activity_msg_gen_fallback">Generated offline fallback for %1$s.</string>
+    <string name="activity_action_content_saved">Content saved</string>
+    <string name="activity_msg_content_saved">Saved document.</string>
+    <string name="activity_msg_content_saved_param">Saved document \'%1$s\'.</string>
+    <string name="activity_action_content_marked_final">Content marked Final</string>
+    <string name="activity_msg_content_final">Document marked as Final.</string>
+    <string name="activity_msg_content_final_param">Document \'%1$s\' marked as Final.</string>
+    <string name="activity_action_content_archived">Content archived</string>
+    <string name="activity_msg_content_archived">Document moved to Archive.</string>
+    <string name="activity_msg_content_archived_param">Document \'%1$s\' moved to Archive.</string>
+    <string name="activity_action_changelog_generated">Changelog generated</string>
+    <string name="activity_msg_changelog">Generated and saved local changelog.</string>
+    <string name="activity_msg_changelog_param">Generated and saved local changelog: \'%1$s\'.</string>
+    <string name="activity_action_release_pack_built">Release pack built</string>
+    <string name="activity_msg_release_pack_built">Compiled unified Release Pack v%1$s.</string>
+    <string name="activity_action_zip_exported">ZIP bundle exported</string>
+    <string name="activity_msg_zip_exported">Exported and shared release bundle ZIP for v%1$s.</string>
+
+    <!-- Content Types -->
+    <string name="content_type_readme">GitHub README</string>
+    <string name="content_type_portfolio_summary">Portfolio Summary</string>
+    <string name="content_type_release_notes">Release Notes</string>
+    <string name="content_type_app_store_desc">App Store Description</string>
+    <string name="content_type_social_caption">Social Media Caption</string>
+    <string name="content_type_demo_script">Demo Video Script</string>
+    <string name="content_type_release_pack">Release Pack</string>
+    <string name="content_type_generic">Portfolio Spec</string>
+    
+    <!-- User Guide Screen additions -->
+    <string name="guide_practical_steps">Practical Steps:</string>
+
+    <!-- Backup Activity Event Localizations -->
+    <string name="activity_action_backup_exported">Workspace backup exported</string>
+    <string name="activity_msg_backup_exported">Successfully exported workspace backup: %1$s.</string>
+    <string name="activity_action_encrypted_backup_exported">Encrypted backup exported</string>
+    <string name="activity_msg_encrypted_backup_exported">Successfully exported encrypted workspace backup: %1$s.</string>
+    <string name="activity_action_backup_import_started">Backup import started</string>
+    <string name="activity_msg_backup_import_started">Workspace backup import process initiated.</string>
+    <string name="activity_action_backup_struct_passed">Backup structural validation passed</string>
+    <string name="activity_msg_backup_struct_passed">Plain backup successfully validated structurally.</string>
+    <string name="activity_action_backup_integrity_passed">Backup integrity check passed</string>
+    <string name="activity_msg_backup_integrity_passed">Encrypted backup successfully decrypted and verified.</string>
+    <string name="activity_action_backup_restored">Backup restored</string>
+    <string name="activity_msg_backup_restored">Workspace successfully restored from backup.</string>
+    <string name="activity_msg_backup_restored_param">Workspace successfully restored from backup created at %1$s.</string>
+    <string name="activity_action_backup_failed">Backup operation failed</string>
+    <string name="activity_msg_backup_failed">Backup operation failed.</string>
+    <string name="activity_msg_backup_failed_param">Backup operation failed: %1$s</string>
+
+    <!-- Backup Error Reason Strings -->
+    <string name="backup_err_file_read_failed">Failed to read backup file.</string>
+    <string name="backup_err_wrong_password">Incorrect decryption password.</string>
+    <string name="backup_err_invalid_iv_length">Invalid IV parameter length.</string>
+    <string name="backup_err_invalid_salt_length">Invalid Salt parameter length.</string>
+    <string name="backup_err_invalid_ciphertext">Corrupted or invalid ciphertext.</string>
+    <string name="backup_err_unsupported_algorithm">Unsupported encryption algorithm.</string>
+    <string name="backup_err_unsupported_kdf">Unsupported key derivation function.</string>
+    <string name="backup_err_integrity_check_failed">Backup integrity verification failed.</string>
+    <string name="backup_err_restore_failed">Failed to restore workspace backup.</string>
+    <string name="backup_err_empty_payload">Backup payload is empty.</string>
+    <string name="backup_err_incomplete_encryption_metadata">Incomplete encryption metadata.</string>
+    <string name="backup_err_unsupported_profile">Unsupported backup or encryption profile.</string>
+    <string name="backup_err_invalid_encryption_params">Invalid encryption parameters.</string>
+    <string name="backup_err_corrupted_payload">Corrupted backup payload.</string>
+    <string name="backup_err_invalid_references">Invalid IDs or references.</string>
+    <string name="backup_err_unknown_error">An unknown error occurred.</string>
+
+    <string name="activity_action_generic">Activity recorded</string>
+    <string name="activity_msg_generic">Project activity recorded.</string>
+
+    <!-- ProjectDetailComponents Strings -->
+    <string name="title_project_overview">ℹ️ Project Overview</string>
+    <string name="label_version_prefix">Version %1$s</string>
+    <string name="label_core_tech_stack">CORE TECH STACK</string>
+    <string name="title_problem_and_mission">🎯 The Problem &amp; Mission</string>
+    <string name="title_key_project_features">✨ Key Project Features</string>
+    <string name="title_engineering_challenge_resolution">🧠 Engineering Challenge &amp; Resolution</string>
+    <string name="label_development_obstacle">DEVELOPMENT OBSTACLE:</string>
+    <string name="label_engineering_resolution_fix">ENGINEERING RESOLUTION / FIX:</string>
+    <string name="title_testing_quality_assurance">🔬 Testing &amp; Quality Assurance</string>
+    <string name="title_portfolio_learnings">📋 Portfolio &amp; Architectural Learnings</string>
+    <string name="title_portfolio_readiness">📈 Portfolio Readiness</string>
+    <string name="title_analytics_insights">📊 Analytics &amp; Insights</string>
+    <string name="desc_help_icon">Help</string>
+    <string name="title_health_insights_help">Project Health &amp; Insights Help</string>
+    <string name="label_what_it_does">What it does:</string>
+    <string name="desc_what_it_does">This metric measures the completeness of your portfolio project. It scores your tech stack definitions, the presence of finalized documentation drafts, and overall readiness for recruiters.</string>
+    <string name="label_when_to_use_it">When to use it:</string>
+    <string name="desc_when_to_use_it">Monitor this score while building your projects to ensure you maintain high professional standards across all portfolio pieces.</string>
+    <string name="label_next_action">Next Action:</string>
+    <string name="desc_next_action">Expand this card to view personalized insights and complete any recommended actions to increase your score.</string>
+    <string name="btn_got_it">Got It</string>
+    <string name="label_actionable_insights">ACTIONABLE INSIGHTS</string>
+
+    <!-- General UI & Dialog Strings -->
+    <string name="btn_skip">Skip</string>
+    <string name="btn_load_demo">Load Demo</string>
+    <string name="btn_start">Start</string>
+    <string name="btn_forge_project">Forge Project</string>
+    <string name="placeholder_search_projects">Search your showcase projects…</string>
+    <string name="title_release_pack_studio_help">Release Pack Studio Help</string>
+    <string name="desc_release_pack_studio_what">Release Pack Studio manages your compiled ZIP distributions. A release package bundles your raw text, formatted Markdown, structured code logs, and showcase metadata into a single downloadable ZIP archive.</string>
+    <string name="desc_release_pack_studio_when">Generate and export a release pack whenever you complete a major feature milestone, publish a new build, or prepare to share your work with potential recruiters.</string>
+    <string name="desc_release_pack_studio_next">Go to \'Workspace\', click on your project card, scroll down to \'Release Packs\', compile a new release, and export it as a secure ZIP archive.</string>
+    <string name="msg_no_release_packs_or_docs">No compiled release packs or final documents found.\nSelect a project workspace to compile documentation.</string>
+    <string name="title_release_packs">📦 Release Packs</string>
+    <string name="label_project_prefix">Project: %1$s</string>
+    <string name="title_finalized_portfolio_docs">🎯 Finalized Portfolio Docs</string>
+    <string name="label_quality_score">Quality: %1$d%%</string>
+    <string name="title_showcase_mode">Showcase Mode</string>
+    <string name="desc_showcase_mode">Enable clean, demo-safe screenshots</string>
+    <string name="title_demo_walkthrough_mode">Demo Walkthrough Mode</string>
+    <string name="desc_demo_walkthrough_mode">Show teaching hints &amp; hide technical logs</string>
+    <string name="title_gemini_api_connection">Gemini API Connection</string>
+    <string name="label_api_key_configured_status">API Key Configured Status:</string>
+    <string name="desc_offline_room_engine">All project metadata, templates, and compiled release packs are securely persisted inside a local SQLite Room database.</string>
+    <string name="status_enabled">enabled</string>
+    <string name="status_disabled">disabled</string>
+    <string name="status_connected">Connected</string>
+    <string name="status_showcase_connected">Showcase Connected</string>
+    <string name="status_offline_mock">Offline Mock</string>
+    <string name="title_offline_room_engine">Offline-First Room Engine</string>
+    <string name="btn_reset_local_database">Reset Local Database</string>
+    <string name="title_reset_database_dialog">Reset database?</string>
+    <string name="msg_reset_database_confirm">Are you absolutely sure? All forged projects and history will be permanently deleted.</string>
+    <string name="title_delete_project_dialog">Delete Project?</string>
+    <string name="msg_delete_project_confirm">Are you sure you want to delete \'%1$s\'? This cannot be undone.</string>
+    <string name="title_revision_highlights">🔧 Revision Highlights</string>
+    <string name="label_add_count">+%1$d</string>
+    <string name="label_remove_count">-%1$d</string>
+    <string name="label_unchanged_count">=%1$d</string>
+    <string name="settings_title_top_bar">App Settings &amp; Secrets</string>
+    <string name="title_user_guide_hub_card">User Guide &amp; Guided Workflow</string>
+    <string name="desc_user_guide_hub_card">Access documentation, checklist tracking, and onboarding tutorial replays.</string>
+    <string name="title_language_settings">Language Settings</string>
+    <string name="desc_app_language">Change the language of the application interface</string>
+    <string name="desc_content_language">Target language for generating portfolio specifications</string>
+    <string name="label_api_key_configuration_state">API Key Configuration State:</string>
+    <string name="status_enabled_connected">Enabled (Connected)</string>
+    <string name="status_disabled_offline_mock">Disabled (Offline Mock)</string>
+    <string name="status_connected_showcase">Connected (Showcase Mode)</string>
+    <string name="title_security_warning">Security Warning</string>
+    <string name="desc_security_warning">I have included your API keys in the generated APK file for this prototype. Please be aware that Android APKs can be easily decompiled, and these keys can be extracted by anyone who has access to the file. Do not share this APK file publicly or with unauthorized individuals to prevent potential misuse.</string>
+    <string name="title_how_to_configure_gemini">How to configure Gemini:</string>
+    <string name="title_data_transmission_disclosure">Data Transmission Disclosure:</string>
+    <string name="label_consent_status">Consent Status:</string>
+    <string name="desc_showcase_api_options_hidden">API options and secure instructions are hidden in Showcase Mode to ensure screenshot safety.</string>
+    <string name="desc_offline_room_database_info">All project data is stored locally in a standard SQLite Room database on your Android device. Only exported backups (.pfbackup) use password-based AES-GCM encryption. This allows full viewing, editing, and content assembly even while in offline mode.</string>
+    <string name="title_backup_data_portability">Backup &amp; Data Portability</string>
+    <string name="desc_backup_data_portability">Securely export your entire workspace (projects, documentation history, and activity logs) to a local file, or restore a previously saved backup. Everything is performed 100% offline.</string>
 </resources>

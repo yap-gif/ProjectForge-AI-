@@ -16,7 +16,9 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import com.example.R
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -82,13 +84,13 @@ fun AddEditProjectScreen(
             TopAppBar(
                 title = {
                     Text(
-                        text = if (projectId == 0) "Forge New Project" else "Edit Project Details",
+                        text = stringResource(id = if (projectId == 0) R.string.add_project_title_new else R.string.add_project_title_edit),
                         fontWeight = FontWeight.Bold
                     )
                 },
                 navigationIcon = {
                     IconButton(onClick = onNavigateBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(id = R.string.desc_back))
                     }
                 },
                 actions = {
@@ -121,7 +123,7 @@ fun AddEditProjectScreen(
                     ) {
                         Icon(
                             imageVector = Icons.Default.Done,
-                            contentDescription = "Save Project",
+                            contentDescription = stringResource(id = R.string.desc_save_project),
                             tint = MaterialTheme.colorScheme.primary
                         )
                     }
@@ -142,7 +144,7 @@ fun AddEditProjectScreen(
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             // General Info Section
-            SectionHeader(title = "1. General Project Details")
+            SectionHeader(title = stringResource(id = R.string.add_project_header_general))
             
             OutlinedTextField(
                 value = name,
@@ -150,14 +152,14 @@ fun AddEditProjectScreen(
                     name = it
                     nameError = it.isBlank()
                 },
-                label = { Text("Project Name *") },
-                placeholder = { Text("e.g. ProjectForge AI") },
+                label = { Text(stringResource(id = R.string.add_project_name_label)) },
+                placeholder = { Text(stringResource(id = R.string.add_project_name_placeholder)) },
                 modifier = Modifier
                     .fillMaxWidth()
                     .testTag("project_name_input"),
                 isError = nameError,
                 supportingText = {
-                    if (nameError) Text("Project name is required", color = MaterialTheme.colorScheme.error)
+                    if (nameError) Text(stringResource(id = R.string.add_project_name_error), color = MaterialTheme.colorScheme.error)
                 },
                 singleLine = true,
                 shape = RoundedCornerShape(12.dp)
@@ -169,15 +171,15 @@ fun AddEditProjectScreen(
                     description = it
                     descriptionError = it.isBlank()
                 },
-                label = { Text("Short Description *") },
-                placeholder = { Text("Briefly explain what this project does...") },
+                label = { Text(stringResource(id = R.string.add_project_desc_label)) },
+                placeholder = { Text(stringResource(id = R.string.add_project_desc_placeholder)) },
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(100.dp)
                     .testTag("project_desc_input"),
                 isError = descriptionError,
                 supportingText = {
-                    if (descriptionError) Text("Short description is required", color = MaterialTheme.colorScheme.error)
+                    if (descriptionError) Text(stringResource(id = R.string.add_project_desc_error), color = MaterialTheme.colorScheme.error)
                 },
                 shape = RoundedCornerShape(12.dp)
             )
@@ -185,15 +187,15 @@ fun AddEditProjectScreen(
             OutlinedTextField(
                 value = version,
                 onValueChange = { version = it },
-                label = { Text("Release Version") },
-                placeholder = { Text("e.g. 1.0.0") },
+                label = { Text(stringResource(id = R.string.add_project_version_label)) },
+                placeholder = { Text(stringResource(id = R.string.add_project_version_placeholder)) },
                 modifier = Modifier.fillMaxWidth(),
                 singleLine = true,
                 shape = RoundedCornerShape(12.dp)
             )
 
             Text(
-                text = "Project Status *",
+                text = stringResource(id = R.string.add_project_status_header),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.primary,
@@ -227,15 +229,22 @@ fun AddEditProjectScreen(
                         border = BorderStroke(1.dp, borderCol),
                         modifier = Modifier
                             .weight(1f)
-                            .height(44.dp)
+                            .heightIn(min = 48.dp)
                             .testTag("status_option_$opt")
                     ) {
                         Box(
                             contentAlignment = Alignment.Center,
                             modifier = Modifier.fillMaxSize()
                         ) {
+                            val labelRes = when (opt) {
+                                "Draft" -> R.string.status_draft
+                                "In Progress" -> R.string.status_in_progress
+                                "Completed" -> R.string.status_completed
+                                "Showcase Ready" -> R.string.status_showcase_ready
+                                else -> R.string.status_draft
+                            }
                             Text(
-                                text = opt,
+                                text = stringResource(id = labelRes),
                                 style = MaterialTheme.typography.bodySmall,
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 10.sp
@@ -246,15 +255,15 @@ fun AddEditProjectScreen(
             }
 
             // Technical Specifications Section
-            SectionHeader(title = "2. Technical Specifications")
+            SectionHeader(title = stringResource(id = R.string.add_project_header_technical))
 
             OutlinedTextField(
                 value = techStack,
                 onValueChange = { techStack = it },
-                label = { Text("Tech Stack (comma-separated)") },
-                placeholder = { Text("e.g. Kotlin, Jetpack Compose, Room DB, Retrofit") },
+                label = { Text(stringResource(id = R.string.add_project_tech_stack_label)) },
+                placeholder = { Text(stringResource(id = R.string.add_project_tech_stack_placeholder)) },
                 modifier = Modifier.fillMaxWidth(),
-                supportingText = { Text("Separate tech nodes with commas") },
+                supportingText = { Text(stringResource(id = R.string.add_project_tech_stack_supporting)) },
                 singleLine = true,
                 shape = RoundedCornerShape(12.dp)
             )
@@ -262,8 +271,8 @@ fun AddEditProjectScreen(
             OutlinedTextField(
                 value = problemSolved,
                 onValueChange = { problemSolved = it },
-                label = { Text("Problem Solved") },
-                placeholder = { Text("What engineering or business problem does this solve?") },
+                label = { Text(stringResource(id = R.string.add_project_problem_label)) },
+                placeholder = { Text(stringResource(id = R.string.add_project_problem_placeholder)) },
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(110.dp),
@@ -273,8 +282,8 @@ fun AddEditProjectScreen(
             OutlinedTextField(
                 value = features,
                 onValueChange = { features = it },
-                label = { Text("Main Features (comma-separated)") },
-                placeholder = { Text("e.g. Offline support, Room persistence, Dynamic theme") },
+                label = { Text(stringResource(id = R.string.add_project_features_label)) },
+                placeholder = { Text(stringResource(id = R.string.add_project_features_placeholder)) },
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(100.dp),
@@ -282,13 +291,13 @@ fun AddEditProjectScreen(
             )
 
             // Showcase / Challenge Section
-            SectionHeader(title = "3. Portfolio Showcase Details")
+            SectionHeader(title = stringResource(id = R.string.add_project_header_showcase))
 
             OutlinedTextField(
                 value = challenges,
                 onValueChange = { challenges = it },
-                label = { Text("Development Challenges") },
-                placeholder = { Text("What obstacles or difficult bugs did you face?") },
+                label = { Text(stringResource(id = R.string.add_project_challenges_label)) },
+                placeholder = { Text(stringResource(id = R.string.add_project_challenges_placeholder)) },
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(110.dp),
@@ -298,8 +307,8 @@ fun AddEditProjectScreen(
             OutlinedTextField(
                 value = fixes,
                 onValueChange = { fixes = it },
-                label = { Text("Fixes & Engineering Solutions") },
-                placeholder = { Text("How did you solve those obstacles?") },
+                label = { Text(stringResource(id = R.string.add_project_fixes_label)) },
+                placeholder = { Text(stringResource(id = R.string.add_project_fixes_placeholder)) },
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(110.dp),
@@ -309,8 +318,8 @@ fun AddEditProjectScreen(
             OutlinedTextField(
                 value = testNotes,
                 onValueChange = { testNotes = it },
-                label = { Text("Test Results & QA Notes") },
-                placeholder = { Text("e.g. Tested locally, unit tests passing, UI behaves smoothly") },
+                label = { Text(stringResource(id = R.string.add_project_test_notes_label)) },
+                placeholder = { Text(stringResource(id = R.string.add_project_test_notes_placeholder)) },
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(100.dp),
@@ -320,8 +329,8 @@ fun AddEditProjectScreen(
             OutlinedTextField(
                 value = portfolioNotes,
                 onValueChange = { portfolioNotes = it },
-                label = { Text("General Portfolio Notes") },
-                placeholder = { Text("e.g. Built as a showcase for Google Play, highlights architecture") },
+                label = { Text(stringResource(id = R.string.add_project_portfolio_notes_label)) },
+                placeholder = { Text(stringResource(id = R.string.add_project_portfolio_notes_placeholder)) },
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(100.dp),
@@ -364,7 +373,7 @@ fun AddEditProjectScreen(
             ) {
                 Icon(Icons.Default.Done, contentDescription = null)
                 Spacer(modifier = Modifier.width(8.dp))
-                Text("Forge and Save Project", fontWeight = FontWeight.Bold, fontSize = 16.sp)
+                Text(stringResource(id = R.string.add_project_save_button), fontWeight = FontWeight.Bold, fontSize = 16.sp)
             }
 
             Spacer(modifier = Modifier.height(48.dp))
